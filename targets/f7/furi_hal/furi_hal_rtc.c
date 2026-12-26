@@ -28,8 +28,8 @@ typedef struct {
 } FuriHalRtcHeader;
 
 typedef struct {
-    uint8_t log_level    : 4;
-    uint8_t log_reserved : 4;
+    uint8_t log_level       : 4;
+    uint8_t locale_language : 4;
     uint8_t flags;
     FuriHalRtcBootMode boot_mode                 : 4;
     FuriHalRtcHeapTrackMode heap_track_mode      : 2;
@@ -367,6 +367,20 @@ FuriHalRtcLocaleUnits furi_hal_rtc_get_locale_units(void) {
     uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
     SystemReg* data = (SystemReg*)&data_reg;
     return data->locale_units;
+}
+
+void furi_hal_rtc_set_locale_language(uint8_t value) {
+    furi_check(value <= FURI_HAL_RTC_LOCALE_LANGUAGE_MAX);
+    uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
+    SystemReg* data = (SystemReg*)&data_reg;
+    data->locale_language = value;
+    furi_hal_rtc_set_register(FuriHalRtcRegisterSystem, data_reg);
+}
+
+uint8_t furi_hal_rtc_get_locale_language(void) {
+    uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
+    SystemReg* data = (SystemReg*)&data_reg;
+    return data->locale_language;
 }
 
 void furi_hal_rtc_set_locale_timeformat(FuriHalRtcLocaleTimeFormat value) {

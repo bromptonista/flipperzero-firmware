@@ -133,6 +133,7 @@ def CompileIcons(env, target_dir, source_dir, *, icon_bundle_name="assets_icons"
 def generate(env):
     env.SetDefault(
         ASSETS_COMPILER="${FBT_SCRIPT_DIR}/assets.py",
+        TRANSLATION_COMPILER="${FBT_SCRIPT_DIR}/translate.py",
         NANOPB_COMPILER="${ROOT_DIR}/lib/nanopb/generator/nanopb_generator.py",
     )
     env.AddMethod(CompileIcons)
@@ -143,6 +144,7 @@ def generate(env):
             PROTOCOMSTR="\tPROTO\t${SOURCE}",
             DOLPHINCOMSTR="\tDOLPHIN\t${DOLPHIN_RES_TYPE}",
             PBVERCOMSTR="\tPBVER\t${TARGET}",
+            TRANSLATIONCOMSTR="\tLOCALE\t${TARGET}",
         )
 
     env.Append(
@@ -213,6 +215,20 @@ def generate(env):
                     "${DOLPHINCOMSTR}",
                 ),
                 emitter=_dolphin_emitter,
+            ),
+            "TranslationBuilder": Builder(
+                action=Action(
+                    [
+                        [
+                            "${PYTHON3}",
+                            "${TRANSLATION_COMPILER}",
+                            "compile",
+                            "${SOURCE.dir.srcnode()}",
+                            "${TARGET}",
+                        ],
+                    ],
+                    "${TRANSLATIONCOMSTR}",
+                ),
             ),
             "ProtoVerBuilder": Builder(
                 action=Action(

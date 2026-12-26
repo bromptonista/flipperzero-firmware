@@ -1,0 +1,3681 @@
+# Greek translation of Flipper Zero interface
+#
+# Checked and compiled by scripts/translate.py, see documentation/Translations.md
+msgid ""
+msgstr ""
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: applications/main/archive/application.fam
+#: applications/main/archive/helpers/archive_files.c
+msgid "Archive"
+msgstr "Αρχείο"
+
+#: applications/main/archive/helpers/archive_favorites.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+#: applications/system/js_app/js_modules.c
+msgid "Go back"
+msgstr "Πίσω"
+
+#: applications/main/archive/helpers/archive_favorites.c
+msgid ""
+"It will be accessible from the\n"
+"Favorites menu"
+msgstr ""
+"Θα τη βρίσκεις στα\n"
+"Αγαπημένα"
+
+#: applications/main/archive/helpers/archive_favorites.c
+msgid ""
+"It will no longer be\n"
+"accessible from the\n"
+"Favorites menu"
+msgstr ""
+"Δεν θα υπάρχει πια\n"
+"στα Αγαπημένα"
+
+#: applications/main/archive/helpers/archive_favorites.c
+msgid "Keep pinned"
+msgstr "Να μείνει"
+
+#: applications/main/archive/helpers/archive_favorites.c
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Pin"
+msgstr "Καρφίτσωσε"
+
+#: applications/main/archive/helpers/archive_favorites.c
+msgid "Pin This Setting?"
+msgstr "Καρφίτσωμα ρύθμισης;"
+
+#: applications/main/archive/helpers/archive_favorites.c
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Unpin"
+msgstr "Αφαίρεση"
+
+#: applications/main/archive/helpers/archive_favorites.c
+msgid "Unpin This Setting?"
+msgstr "Ξεκαρφίτσωμα;"
+
+#: applications/main/archive/scenes/archive_scene_browser.c
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/main/infrared/application.fam
+#: applications/main/infrared/scenes/infrared_scene_rpc.c
+msgid "Infrared"
+msgstr "Υπέρυθρες"
+
+#: applications/main/archive/scenes/archive_scene_browser.c
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/main/subghz/application.fam
+#: applications/main/subghz/scenes/subghz_scene_rpc.c
+msgid "Sub-GHz"
+msgstr ""
+
+#: applications/main/archive/scenes/archive_scene_delete.c
+#: applications/main/nfc/scenes/nfc_scene_delete.c
+msgid "\033#Delete %s?\033#"
+msgstr "\033#Διαγραφή %s;\033#"
+
+#: applications/main/archive/scenes/archive_scene_delete.c
+#: applications/main/bad_usb/scenes/bad_usb_scene_confirm_unpair.c
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_delete_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_delete.c
+#: applications/main/nfc/scenes/nfc_scene_des_auth_unlock_warn.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_delete.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_delete.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+#: applications/main/nfc/scenes/nfc_scene_restore_original_confirm.c
+#: applications/main/subghz/scenes/subghz_scene_delete.c
+#: applications/main/subghz/scenes/subghz_scene_delete_raw.c
+#: applications/services/bt/bt_service/bt.c
+#: applications/services/power/power_service/views/power_off.c
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_forget_dev_confirm.c
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto2.c
+#: applications/settings/power_settings_app/scenes/power_settings_scene_power_off.c
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_factory_reset.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+#: applications/system/updater/scenes/updater_scene_loadcfg.c
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: applications/main/archive/scenes/archive_scene_delete.c
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/main/ibutton/scenes/ibutton_scene_delete_confirm.c
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_delete_confirm.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/scenes/nfc_scene_delete.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_delete.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_delete.c
+#: applications/main/subghz/scenes/subghz_scene_delete.c
+#: applications/main/subghz/scenes/subghz_scene_delete_raw.c
+#: applications/main/subghz/scenes/subghz_scene_more_raw.c
+#: applications/main/subghz/scenes/subghz_scene_saved_menu.c
+#: applications/services/rpc/rpc_storage.c
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: applications/main/archive/scenes/archive_scene_rename.c
+msgid "Rename:"
+msgstr "Μετονομασία:"
+
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/services/loader/loader.h
+msgid "Apps"
+msgstr "Εφαρμογές"
+
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Browser"
+msgstr "Περιήγηση"
+
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/services/gui/modules/menu.c
+msgid "Empty"
+msgstr "Κενό"
+
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Favorites"
+msgstr "Αγαπημ."
+
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Move"
+msgstr "Μετακίνηση"
+
+#: applications/main/archive/views/archive_browser_view.c
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/subghz/scenes/subghz_scene_more_raw.c
+#: applications/main/subghz/scenes/subghz_scene_saved_menu.c
+#: applications/services/rpc/rpc_storage.c
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: applications/main/archive/views/archive_browser_view.c
+msgid "Run in app"
+msgstr "Άνοιγμα"
+
+#: applications/main/bad_usb/helpers/ducky_script.c
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/u2f/u2f_hid.c
+#: applications/services/gui/modules/file_browser_worker.c
+msgid "End"
+msgstr "Τέλος"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Connection"
+msgstr "Σύνδεση"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Keyboard Layout (global)"
+msgstr "Διάταξη πληκτρολογίου"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+#: applications/main/gpio/scenes/gpio_scene_start.c
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_start.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+#: applications/settings/notification_settings/notification_settings_app.c
+#: applications/settings/system/system_settings.c
+msgid "OFF"
+msgstr "Όχι"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+#: applications/main/gpio/scenes/gpio_scene_start.c
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_start.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+#: applications/settings/notification_settings/notification_settings_app.c
+#: applications/settings/system/system_settings.c
+msgid "ON"
+msgstr "Ναι"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "PIN Type"
+msgstr "Με PIN"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "PIN Y/N"
+msgstr "PIN Ν/Ο"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Pairing Mode"
+msgstr "Σύζευξη"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Persist Pairing"
+msgstr "Μόνιμη ζεύξη"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Randomize MAC Address"
+msgstr "Τυχαία διεύθυνση MAC"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Randomize VID and PID"
+msgstr "Τυχαία VID και PID"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Remove BLE Pairing"
+msgstr "Διαγραφή σύζευξης BLE"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Restore BLE Defaults"
+msgstr "Αρχικές ρυθμίσεις BLE"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Restore USB Defaults"
+msgstr "Αρχικές ρυθμίσεις USB"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Set Device Name"
+msgstr "Όνομα συσκευής"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Set MAC Address"
+msgstr "Διεύθυνση MAC"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Set Manufacturer Name"
+msgstr "Όνομα κατασκευαστή"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Set Product Name"
+msgstr "Όνομα προϊόντος"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "Set VID and PID"
+msgstr "VID και PID"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config.c
+msgid "YesNo"
+msgstr "Ναι/Όχι"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config_ble_mac.c
+msgid "Set BLE MAC address"
+msgstr "Διεύθυνση MAC BLE"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config_ble_name.c
+msgid "Set BLE device name"
+msgstr "Όνομα συσκευής BLE"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config_usb_name.c
+msgid "Set USB manufacturer name"
+msgstr "Κατασκευαστής USB"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config_usb_name.c
+msgid "Set USB product name"
+msgstr "Όνομα προϊόντος USB"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_config_usb_vidpid.c
+msgid "Set USB VID:PID"
+msgstr "USB VID:PID"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_confirm_unpair.c
+msgid "\033#Unpair the Device?\033#\n"
+msgstr "\033#Διαγραφή σύζευξης;\033#\n"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_confirm_unpair.c
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_forget_dev_confirm.c
+#: applications/system/hid_app/scenes/hid_scene_unpair.c
+msgid "Unpair"
+msgstr "Διαγραφή"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_done.c
+#: applications/main/nfc/views/detect_reader.c
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_forget_dev_success.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup_done.c
+#: applications/system/hid_app/scenes/hid_scene_unpair.c
+msgid "Done"
+msgstr "Έτοιμο"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_error.c
+#: applications/main/ibutton/scenes/ibutton_scene_delete_confirm.c
+#: applications/main/subghz/scenes/subghz_scene_show_error.c
+#: applications/main/u2f/scenes/u2f_scene_error.c
+#: applications/services/dialogs/dialogs_api.c
+#: applications/system/hid_app/scenes/hid_scene_unpair.c
+#: applications/system/hid_app/views/hid_keynote.c
+msgid "Back"
+msgstr "Πίσω"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_error.c
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_close_rpc.c
+#: applications/main/u2f/scenes/u2f_scene_error.c
+msgid ""
+"Connection\n"
+"Is Active!"
+msgstr ""
+"Ενεργή\n"
+"σύνδεση!"
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_error.c
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_close_rpc.c
+#: applications/main/u2f/scenes/u2f_scene_error.c
+msgid ""
+"Disconnect from\n"
+"PC or phone to\n"
+"use this function."
+msgstr ""
+"Αποσύνδεσε το\n"
+"PC ή κινητό\n"
+"για συνέχεια."
+
+#: applications/main/bad_usb/scenes/bad_usb_scene_error.c
+#: applications/main/u2f/scenes/u2f_scene_error.c
+msgid ""
+"No SD card or\n"
+"app data found.\n"
+"This app will not\n"
+"work without\n"
+"required files."
+msgstr ""
+"Λείπει η κάρτα SD\n"
+"ή τα αρχεία της\n"
+"εφαρμογής. Χωρίς\n"
+"αυτά δεν μπορεί\n"
+"να λειτουργήσει."
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "(default)"
+msgstr "(αρχική)"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/gpio/views/gpio_usb_uart.c
+#: applications/main/subghz/views/receiver.c
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "Config"
+msgstr "Ρύθμ."
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/u2f/u2f_hid.c
+msgid "Connect"
+msgstr "Σύνδεσε"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "Delay %lus"
+msgstr "Αναμονή %luδ"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "ERROR"
+msgstr "ΣΦΑΛΜΑ"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "ERROR:"
+msgstr "ΣΦΑΛΜΑ:"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "File"
+msgstr "Αρχείο"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/infrared/scenes/infrared_scene_universal_audio.c
+msgid "Pause"
+msgstr "Παύση"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "Paused"
+msgstr "Παύση"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "Press to continue"
+msgstr "Πάτα για συνέχεια"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "Resume"
+msgstr "Συνέχ."
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_complete.c
+msgid "Run"
+msgstr "Τρέξε"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+#: applications/main/subghz/views/subghz_read_raw.c
+#: applications/system/hid_app/views/hid_mouse_clicker.c
+#: applications/system/hid_app/views/hid_mouse_jiggler.c
+msgid "Stop"
+msgstr "Στοπ"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "Will run"
+msgstr "Αναμονή"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "line %zu"
+msgstr "γραμμή %zu"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "on connect"
+msgstr "σύνδεσης"
+
+#: applications/main/bad_usb/views/bad_usb_view.c
+msgid "to device"
+msgstr "συσκευή"
+
+#: applications/main/gpio/gpio_items.c
+msgid "ALL"
+msgstr "ΟΛΑ"
+
+#: applications/main/gpio/scenes/gpio_scene_start.c
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+msgid "5V on GPIO"
+msgstr "5V στο GPIO"
+
+#: applications/main/gpio/scenes/gpio_scene_start.c
+msgid "GPIO Manual Control"
+msgstr "Έλεγχος GPIO"
+
+#: applications/main/gpio/scenes/gpio_scene_start.c
+msgid "USB-UART Bridge"
+msgstr "Γέφυρα USB-UART"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart.c
+#: applications/main/ibutton/scenes/ibutton_scene_exit_confirm.c
+#: applications/main/infrared/scenes/infrared_scene_ask_back.c
+#: applications/main/infrared/scenes/infrared_scene_ask_retry.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_exit_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_exit_confirm.c
+#: applications/main/subghz/scenes/subghz_scene_need_saving.c
+#: applications/system/hid_app/views/hid_mouse_clicker.c
+#: applications/system/hid_app/views/hid_mouse_jiggler.c
+#: applications/system/updater/scenes/updater_scene_error.c
+msgid "Exit"
+msgstr "Έξοδος"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart.c
+msgid "Exit USB-UART?"
+msgstr "Έξοδος UART;"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart.c
+#: applications/main/ibutton/scenes/ibutton_scene_exit_confirm.c
+#: applications/main/ibutton/scenes/ibutton_scene_retry_confirm.c
+#: applications/main/infrared/scenes/infrared_scene_ask_back.c
+#: applications/main/infrared/scenes/infrared_scene_ask_retry.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_exit_confirm.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_retry_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_exit_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_retry_confirm.c
+#: applications/main/subghz/scenes/subghz_scene_need_saving.c
+msgid "Stay"
+msgstr "Παραμονή"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+msgid "DE/RE Pin"
+msgstr "Pin DE/RE"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+#: applications/services/cli/commands/neofetch.c
+msgid "Host"
+msgstr "Από PC"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+#: applications/main/nfc/cli/commands/apdu/nfc_cli_command_apdu.c
+#: applications/main/nfc/cli/commands/raw/nfc_cli_command_raw.c
+#: applications/settings/expansion_settings_app/expansion_settings_app.c
+#: applications/settings/system/system_settings.c
+msgid "None"
+msgstr "Κανένα"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+msgid "RTS/DTR Pins"
+msgstr "Pin RTS/DTR"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+msgid "UART Pins"
+msgstr "Pin UART"
+
+#: applications/main/gpio/scenes/gpio_scene_usb_uart_config.c
+msgid "USB Channel"
+msgstr "Κανάλι USB"
+
+#: applications/main/gpio/views/gpio_test.c
+msgid "GPIO Output Mode Test"
+msgstr "Δοκιμή εξόδων GPIO"
+
+#: applications/main/gpio/views/gpio_test.c
+msgid "Press < or > to change pin"
+msgstr "Πάτα < ή > για αλλαγή pin"
+
+#: applications/main/ibutton/ibutton.c
+#: applications/main/infrared/infrared_app.c
+#: applications/main/lfrfid/lfrfid.c
+#: applications/main/nfc/nfc_app.c
+msgid ""
+"Cannot create\n"
+"app folder"
+msgstr ""
+"Δεν δημιουργείται\n"
+"ο φάκελος"
+
+#: applications/main/ibutton/ibutton.c
+#: applications/main/lfrfid/lfrfid.c
+#: applications/main/nfc/nfc_app.c
+msgid ""
+"Cannot load\n"
+"key file"
+msgstr ""
+"Το κλειδί\n"
+"δεν φορτώνεται"
+
+#: applications/main/ibutton/ibutton.c
+#: applications/main/lfrfid/lfrfid.c
+#: applications/main/nfc/nfc_app.c
+msgid ""
+"Cannot save\n"
+"key file"
+msgstr ""
+"Το κλειδί\n"
+"δεν αποθηκεύεται"
+
+#: applications/main/ibutton/scenes/ibutton_scene_add_value.c
+msgid "Enter the key"
+msgstr "Δώσε το κλειδί"
+
+#: applications/main/ibutton/scenes/ibutton_scene_delete_confirm.c
+#: applications/main/subghz/scenes/subghz_scene_delete.c
+msgid "\033#Delete %s?\033#\n"
+msgstr "\033#Διαγραφή %s;\033#\n"
+
+#: applications/main/ibutton/scenes/ibutton_scene_delete_confirm.c
+msgid ""
+"Cannot delete\n"
+"key file"
+msgstr ""
+"Το κλειδί\n"
+"δεν διαγράφεται"
+
+#: applications/main/ibutton/scenes/ibutton_scene_delete_success.c
+#: applications/main/infrared/scenes/infrared_scene_edit_delete_done.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_delete_success.c
+#: applications/main/nfc/scenes/nfc_scene_delete_success.c
+#: applications/main/subghz/scenes/subghz_scene_delete_success.c
+msgid "Deleted"
+msgstr "Έσβησε"
+
+#: applications/main/ibutton/scenes/ibutton_scene_emulate.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Emulating"
+msgstr "Προσομοίωση"
+
+#: applications/main/ibutton/scenes/ibutton_scene_emulate.c
+#: applications/main/ibutton/scenes/ibutton_scene_write.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid ""
+"Unsaved\n"
+"%s"
+msgstr ""
+"Δεν σώθηκε\n"
+"%s"
+
+#: applications/main/ibutton/scenes/ibutton_scene_exit_confirm.c
+#: applications/main/ibutton/scenes/ibutton_scene_retry_confirm.c
+msgid "All unsaved data will be lost!"
+msgstr "Ό,τι δεν σώθηκε θα χαθεί!"
+
+#: applications/main/ibutton/scenes/ibutton_scene_exit_confirm.c
+msgid "Exit to iButton Menu?"
+msgstr "Έξοδος στο iButton;"
+
+#: applications/main/ibutton/scenes/ibutton_scene_info.c
+#: applications/main/ibutton/scenes/ibutton_scene_read_error.c
+#: applications/main/ibutton/scenes/ibutton_scene_read_success.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_read_success.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/scenes/nfc_scene_generate_info.c
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_success.c
+#: applications/main/nfc/scenes/nfc_scene_supported_card.c
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "More"
+msgstr "Άλλα"
+
+#: applications/main/ibutton/scenes/ibutton_scene_info.c
+msgid ""
+"Name:%s\n"
+"\033#%s %s\033#\n"
+msgstr ""
+"Όνομα:%s\n"
+"\033#%s %s\033#\n"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read.c
+msgid ""
+"Connect key\n"
+"with pogo pins"
+msgstr ""
+"Κλειδί πάνω\n"
+"στις επαφές"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read.c
+#: applications/main/lfrfid/views/lfrfid_view_read.c
+#: applications/main/nfc/scenes/nfc_scene_detect.c
+msgid "Reading"
+msgstr "Ανάγνωση"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_error.c
+#: applications/main/ibutton/scenes/ibutton_scene_read_success.c
+#: applications/main/ibutton/scenes/ibutton_scene_retry_confirm.c
+#: applications/main/infrared/scenes/infrared_scene_learn_success.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_read_success.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_retry_confirm.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial_wrong_card.c
+#: applications/main/nfc/scenes/nfc_scene_retry_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_success.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_error.c
+msgid "Retry"
+msgstr "Ξανά"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_key_menu.c
+msgid "Data Info"
+msgstr "Πληροφορίες"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_key_menu.c
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_read_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/subghz/scenes/subghz_scene_saved_menu.c
+msgid "Emulate"
+msgstr "Προσομοίωση"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_key_menu.c
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+msgid "Full Write on Same Type"
+msgstr "Πλήρης σε ίδιο τύπο"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_read_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/services/gui/modules/byte_input.c
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: applications/main/ibutton/scenes/ibutton_scene_read_key_menu.c
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+msgid "Write ID"
+msgstr "Εγγραφή ID"
+
+#: applications/main/ibutton/scenes/ibutton_scene_retry_confirm.c
+#: applications/main/infrared/scenes/infrared_scene_ask_retry.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_retry_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_retry_confirm.c
+msgid "Retry Reading?"
+msgstr "Νέα ανάγνωση;"
+
+#: applications/main/ibutton/scenes/ibutton_scene_save_name.c
+msgid "Name the key"
+msgstr "Όνομα κλειδιού"
+
+#: applications/main/ibutton/scenes/ibutton_scene_save_success.c
+#: applications/main/infrared/scenes/infrared_scene_edit_rename_done.c
+#: applications/main/infrared/scenes/infrared_scene_learn_done.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_save_success.c
+#: applications/main/nfc/scenes/nfc_scene_save_success.c
+#: applications/main/subghz/scenes/subghz_scene_save_success.c
+msgid "Saved"
+msgstr "Σώθηκε"
+
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+#: applications/main/infrared/scenes/infrared_scene_remote.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: applications/main/ibutton/scenes/ibutton_scene_saved_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+#: applications/services/rpc/rpc_storage.c
+#: applications/settings/system/system_settings.c
+msgid "Info"
+msgstr "Στοιχεία"
+
+#: applications/main/ibutton/scenes/ibutton_scene_start.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_start.c
+#: applications/main/nfc/scenes/nfc_scene_start.c
+#: applications/main/subghz/scenes/subghz_scene_start.c
+msgid "Add Manually"
+msgstr "Χειροκίνητη προσθήκη"
+
+#: applications/main/ibutton/scenes/ibutton_scene_start.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_start.c
+#: applications/main/nfc/helpers/protocol_support/slix/slix_render.c
+#: applications/main/nfc/scenes/nfc_scene_select_protocol.c
+#: applications/main/nfc/scenes/nfc_scene_start.c
+#: applications/main/subghz/scenes/subghz_scene_start.c
+#: applications/services/rpc/rpc_storage.c
+msgid "Read"
+msgstr "Ανάγνωση"
+
+#: applications/main/ibutton/scenes/ibutton_scene_start.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_start.c
+#: applications/main/nfc/scenes/nfc_scene_start.c
+#: applications/main/subghz/scenes/subghz_scene_start.c
+msgctxt "menu"
+msgid "Saved"
+msgstr "Αποθηκευμένα"
+
+#: applications/main/ibutton/scenes/ibutton_scene_write.c
+msgid "Cannot Write"
+msgstr "Δεν γράφεται"
+
+#: applications/main/ibutton/scenes/ibutton_scene_write.c
+msgid "Full Writing"
+msgstr "Πλήρης εγγραφή"
+
+#: applications/main/ibutton/scenes/ibutton_scene_write.c
+msgid "This key cannot be written"
+msgstr "Το κλειδί δεν γράφεται"
+
+#: applications/main/ibutton/scenes/ibutton_scene_write.c
+msgid "Writing ID"
+msgstr "Εγγραφή ID"
+
+#: applications/main/ibutton/scenes/ibutton_scene_write_success.c
+msgid "Successfully written!"
+msgstr "Γράφτηκε επιτυχώς!"
+
+#: applications/main/infrared/infrared_app.c
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+#: applications/main/infrared/scenes/infrared_scene_remote.c
+#: applications/main/infrared/scenes/infrared_scene_remote_list.c
+msgid ""
+"Failed to load\n"
+"\"%s\""
+msgstr ""
+"Αποτυχία φόρτωσης\n"
+"\"%s\""
+
+#: applications/main/infrared/infrared_app.c
+#: applications/main/infrared/scenes/infrared_scene_remote_list.c
+msgid ""
+"Library file\n"
+"\"%s\" can't be opened as a remote"
+msgstr ""
+"Αρχείο βιβλιοθήκης\n"
+"\"%s\", όχι χειριστήριο"
+
+#: applications/main/infrared/scenes/infrared_scene_ask_back.c
+#: applications/main/infrared/scenes/infrared_scene_ask_retry.c
+msgid ""
+"All unsaved data\n"
+"will be lost!"
+msgstr ""
+"Ό,τι δεν σώθηκε\n"
+"θα χαθεί!"
+
+#: applications/main/infrared/scenes/infrared_scene_ask_back.c
+msgid "Exit to Infrared Menu?"
+msgstr "Έξοδος στο μενού;"
+
+#: applications/main/infrared/scenes/infrared_scene_ask_back.c
+msgid "Exit to Remote Menu?"
+msgstr "Έξοδος στο χειριστήριο;"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Add Button"
+msgstr "Νέο κουμπί"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Delete Button"
+msgstr "Διαγραφή κουμπιού"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Delete Remote"
+msgstr "Διαγραφή χειριστηρίου"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Move Button"
+msgstr "Μετακίνηση κουμπιού"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Rename Button"
+msgstr "Μετονομασία κουμπιού"
+
+#: applications/main/infrared/scenes/infrared_scene_edit.c
+msgid "Rename Remote"
+msgstr "Όνομα χειριστηρίου"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_button_select.c
+msgid "Delete Button:"
+msgstr "Διαγραφή κουμπιού:"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_button_select.c
+msgid "Rename Button:"
+msgstr "Μετονομασία κουμπιού:"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid ""
+"%s\n"
+" with %zu buttons"
+msgstr ""
+"%s\n"
+" με %zu κουμπιά"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid ""
+"%s\n"
+"RAW\n"
+"%zu samples"
+msgstr ""
+"%s\n"
+"RAW\n"
+"%zu δείγματα"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid "Delete Button?"
+msgstr "Διαγραφή κουμπιού;"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid "Delete Remote?"
+msgstr "Διαγραφή χειριστηρίου;"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid ""
+"Failed to\n"
+"delete %s"
+msgstr ""
+"Δεν διαγράφηκε\n"
+"το %s"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+msgid ""
+"Failed to delete\n"
+"\"%s\" is too long.\n"
+"Try to edit file from pc"
+msgstr ""
+"Δεν διαγράφηκε:\n"
+"\"%s\" έχει μεγάλο όνομα.\n"
+"Διόρθωσέ το από PC"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+#: applications/system/js_app/modules/js_gui/button_panel.c
+#: applications/system/js_app/modules/js_gui/widget.c
+msgid "button"
+msgstr "κουμπί"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_delete.c
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+#: applications/main/nfc/cli/commands/dump/nfc_cli_command_dump.c
+#: applications/main/nfc/cli/commands/nfc_cli_command_emulate.c
+msgid "file"
+msgstr "αρχείο"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_move.c
+msgid ""
+"Failed to move\n"
+"\"%s\""
+msgstr ""
+"Δεν μετακινήθηκε\n"
+"\"%s\""
+
+#: applications/main/infrared/scenes/infrared_scene_edit_move.c
+msgid ""
+"Failed to move\n"
+"\"%s\" is too long.\n"
+"Try to edit file from pc"
+msgstr ""
+"Δεν μετακινήθηκε:\n"
+"\"%s\" έχει μεγάλο όνομα.\n"
+"Διόρθωσέ το από PC"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+msgid ""
+"Failed to rename\n"
+"\"%s\" is too long.\n"
+"Try to edit file from pc"
+msgstr ""
+"Δεν μετονομάστηκε:\n"
+"\"%s\" έχει μεγάλο όνομα.\n"
+"Διόρθωσέ το από PC"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+msgid ""
+"Failed to rename\n"
+"%s"
+msgstr ""
+"Δεν μετονομάστηκε\n"
+"%s"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+#: applications/main/infrared/scenes/infrared_scene_learn_enter_name.c
+msgid "Name the button"
+msgstr "Όνομα κουμπιού"
+
+#: applications/main/infrared/scenes/infrared_scene_edit_rename.c
+msgid "Name the remote"
+msgstr "Όνομα χειριστηρίου"
+
+#: applications/main/infrared/scenes/infrared_scene_error_databases.c
+msgid ""
+"Function requires\n"
+"SD card with fresh\n"
+"databases."
+msgstr ""
+"Θέλει κάρτα SD\n"
+"με νέες βάσεις\n"
+"δεδομένων."
+
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+msgid "Auto"
+msgstr "Αυτόμ."
+
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+msgid "Detect"
+msgstr "Εύρεση"
+
+#: applications/main/infrared/scenes/infrared_scene_gpio_settings.c
+msgid "Signal Output"
+msgstr "Έξοδος IR"
+
+#: applications/main/infrared/scenes/infrared_scene_learn.c
+msgid ""
+"Point the remote at IR port\n"
+"and push the button"
+msgstr ""
+"Στρέψε το χειριστήριο στη\n"
+"θύρα IR και πάτα κουμπί"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_done.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_write_success.c
+msgid "Success!"
+msgstr "Επιτυχία!"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_enter_name.c
+msgid ""
+"Failed to\n"
+"%s"
+msgstr ""
+"Αποτυχία:\n"
+"%s"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_enter_name.c
+msgid "add signal"
+msgstr "προσθήκη σήματος"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_enter_name.c
+msgid "create file"
+msgstr "δημιουργία αρχείου"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_success.c
+msgid "%zu samples"
+msgstr "%zu δείγματα"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_success.c
+#: applications/main/subghz/views/subghz_read_raw.c
+#: applications/main/subghz/views/transmitter.c
+msgid "Send"
+msgstr "Στείλε"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_success.c
+#: applications/main/nfc/api/mosgortrans/mosgortrans_util.c
+#: applications/main/nfc/plugins/supported_cards/clipper.c
+#: applications/main/nfc/plugins/supported_cards/hotels.c
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+#: applications/services/desktop/views/desktop_view_debug.c
+#: applications/services/input/input.c
+#: applications/services/storage/storage_cli.c
+#: applications/settings/about/about.c
+#: applications/settings/dolphin_passport/passport.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_internal_info.c
+#: applications/system/js_app/modules/js_flipper.c
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: applications/main/infrared/scenes/infrared_scene_learn_success.c
+#: applications/main/nfc/scenes/nfc_scene_save_confirm.c
+#: applications/main/subghz/views/subghz_read_raw.c
+#: applications/main/subghz/views/transmitter.c
+msgctxt "button"
+msgid "Save"
+msgstr "Σώσε"
+
+#: applications/main/infrared/scenes/infrared_scene_rpc.c
+msgid ""
+"Failed to load\n"
+"%s"
+msgstr ""
+"Αποτυχία φόρτωσης\n"
+"%s"
+
+#: applications/main/infrared/scenes/infrared_scene_rpc.c
+msgid "RPC mode"
+msgstr "Λειτουργία RPC"
+
+#: applications/main/infrared/scenes/infrared_scene_rpc.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_rpc.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid ""
+"emulating\n"
+"%s"
+msgstr ""
+"προσομοίωση\n"
+"%s"
+
+#: applications/main/infrared/scenes/infrared_scene_rpc.c
+#: applications/main/subghz/scenes/subghz_scene_rpc.c
+msgid ""
+"loaded\n"
+"%s"
+msgstr ""
+"φορτώθηκε\n"
+"%s"
+
+#: applications/main/infrared/scenes/infrared_scene_start.c
+msgid "GPIO Settings"
+msgstr "Ρυθμίσεις GPIO"
+
+#: applications/main/infrared/scenes/infrared_scene_start.c
+msgid "Learn New Remote"
+msgstr "Νέο χειριστήριο"
+
+#: applications/main/infrared/scenes/infrared_scene_start.c
+msgid "Saved Remotes"
+msgstr "Αποθηκευμένα"
+
+#: applications/main/infrared/scenes/infrared_scene_start.c
+msgid "Universal Remotes"
+msgstr "Γενικά χειριστήρια"
+
+#: applications/main/infrared/scenes/infrared_scene_universal.c
+msgid "Air Conditioners"
+msgstr "Κλιματιστικά"
+
+#: applications/main/infrared/scenes/infrared_scene_universal.c
+msgid "Audio Players"
+msgstr "Συσκευές ήχου"
+
+#: applications/main/infrared/scenes/infrared_scene_universal.c
+msgid "Projectors"
+msgstr "Προβολείς"
+
+#: applications/main/infrared/scenes/infrared_scene_universal.c
+msgid "TVs"
+msgstr "Τηλεοράσεις"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_ac.c
+msgid "AC"
+msgstr ""
+
+#: applications/main/infrared/scenes/infrared_scene_universal_ac.c
+#: applications/settings/clock_settings/views/clock_settings_module.c
+msgid "Off"
+msgstr "Όχι"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_audio.c
+msgid "Audio player"
+msgstr "Ήχος"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_audio.c
+#: applications/main/infrared/scenes/infrared_scene_universal_projector.c
+#: applications/main/infrared/scenes/infrared_scene_universal_tv.c
+#: applications/services/desktop/views/desktop_view_lock_menu.c
+msgid "Mute"
+msgstr "Σίγαση"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_audio.c
+#: applications/settings/about/about.c
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto.c
+msgid "Next"
+msgstr "Μετά"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_audio.c
+#: applications/main/infrared/scenes/infrared_scene_universal_projector.c
+#: applications/main/infrared/scenes/infrared_scene_universal_tv.c
+#: applications/services/desktop/scenes/desktop_scene_main.c
+#: applications/services/power/power_service/power.c
+#: applications/settings/power_settings_app/application.fam
+#: applications/settings/power_settings_app/power_settings_app.c
+msgid "Power"
+msgstr "Τροφοδοσία"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_projector.c
+msgid "Projector"
+msgstr "Προβολέας"
+
+#: applications/main/infrared/scenes/infrared_scene_universal_tv.c
+msgid "TV"
+msgstr ""
+
+#: applications/main/infrared/views/infrared_move_view.c
+msgid "Select a Button to Move"
+msgstr "Μετακίνηση κουμπιού"
+
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "Sending..."
+msgstr "Αποστολή..."
+
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "pause"
+msgstr "παύση"
+
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "resume"
+msgstr "ξανά"
+
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "select"
+msgstr "επιλογή"
+
+#: applications/main/infrared/views/infrared_progress_view.c
+msgid "send 1"
+msgstr "στείλε 1"
+
+#: applications/main/infrared/views/infrared_progress_view.c
+#: applications/system/js_app/modules/js_event_loop/js_event_loop.c
+msgid "stop"
+msgstr "στοπ"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_delete_confirm.c
+msgid ""
+"\033#Delete %s?\033#\n"
+"Hex: "
+msgstr ""
+"\033#Διαγραφή %s;\033#\n"
+"Hex: "
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_emulate.c
+msgid "\033#Emulating\033#\n"
+msgstr "\033#Προσομοίωση\033#\n"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_emulate.c
+msgid "Unsaved\n"
+msgstr "Δεν σώθηκε\n"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_exit_confirm.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_retry_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_exit_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_retry_confirm.c
+#: applications/main/nfc/scenes/nfc_scene_save_confirm.c
+msgid "All unsaved data will be lost"
+msgstr "Ό,τι δεν σώθηκε θα χαθεί"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_exit_confirm.c
+msgid "Exit to RFID Menu?"
+msgstr "Έξοδος στο μενού RFID;"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_extra_actions.c
+msgid "Read ASK (Animal, Ordinary Card)"
+msgstr "ASK (ζώα, απλές κάρτες)"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_extra_actions.c
+msgid "Read PSK (Indala)"
+msgstr "PSK (Indala)"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_extra_actions.c
+msgid "Read RAW RFID data"
+msgstr "Ακατέργαστα δεδομένα"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_info.c
+msgid ""
+"\033#RAW RFID Data Reader\033#\n"
+"1. Hold card next to Flipper\n"
+"2. Press OK\n"
+"3. Wait until data is read"
+msgstr ""
+"\033#Ακατέργαστα RFID\033#\n"
+"1. Φέρε την κάρτα κοντά\n"
+"2. Πάτα ΟΚ\n"
+"3. Περίμενε να διαβαστεί"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_info.c
+msgid ""
+"Insert an SD card\n"
+"to use this function"
+msgstr ""
+"Βάλε κάρτα SD για\n"
+"αυτή τη λειτουργία"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_info.c
+msgid "No SD Card!"
+msgstr "Λείπει η κάρτα SD!"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_info.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_success.c
+#: applications/main/nfc/cli/commands/helpers/nfc_cli_format.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_nonces_info.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+#: applications/main/subghz/scenes/subghz_scene_show_error.c
+#: applications/main/u2f/views/u2f_view.c
+#: applications/services/bt/bt_service/bt.c
+#: applications/services/desktop/scenes/desktop_scene_pin_input.c
+#: applications/services/power/power_service/views/power_off.c
+#: applications/services/storage/filesystem_api.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_auth.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup.c
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto2.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+#: applications/system/updater/cli/updater_cli.c
+msgid "OK"
+msgstr "ΟΚ"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_name.c
+msgid "Name the raw file"
+msgstr "Όνομα αρχείου"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_read.c
+msgid ""
+"Don't move\n"
+"for 5 sec."
+msgstr ""
+"Μείνε ακίνητα\n"
+"για 5 δευτ."
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_read.c
+msgid "RAW Reading error!"
+msgstr "Σφάλμα ανάγνωσης!"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_read.c
+msgid "Reading ASK"
+msgstr "Λήψη ASK"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_read.c
+msgid "Reading PSK"
+msgstr "Λήψη PSK"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_read.c
+msgid ""
+"This may be\n"
+"caused by SD\n"
+"card issues"
+msgstr ""
+"Ίσως φταίει\n"
+"η κάρτα SD"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_raw_success.c
+msgid ""
+"\033#RAW RFID Read Success\033#\n"
+"Now you can analyze files or\n"
+"send them to developers"
+msgstr ""
+"\033#Η ανάγνωση πέτυχε\033#\n"
+"Ανάλυσε τα αρχεία ή\n"
+"στείλ' τα στους δημιουργούς"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_read_key_menu.c
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_key_menu.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/helpers/protocol_support/slix/slix_render.c
+#: applications/services/rpc/rpc_storage.c
+msgid "Write"
+msgstr "Εγγραφή"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_save_data.c
+msgid "Enter the data in hex"
+msgstr "Δεδομένα σε hex"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_save_name.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Name the card"
+msgstr "Όνομα κάρτας"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_saved_info.c
+#: applications/main/nfc/nfc_app.c
+msgid "Name: %s\n"
+msgstr "Όνομα: %s\n"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_start.c
+#: applications/main/nfc/scenes/nfc_scene_start.c
+msgid "Extra Actions"
+msgstr "Άλλες ενέργειες"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+#: applications/services/loader/loader.c
+#: applications/settings/system/system_settings.c
+#: applications/system/updater/scenes/updater_scene_error.c
+#: applications/system/updater/util/update_task.c
+msgid "Error"
+msgstr "Σφάλμα"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+msgid ""
+"Make sure this\n"
+"card is writable\n"
+"and not protected"
+msgstr ""
+"Δες αν η κάρτα\n"
+"γράφεται και δεν\n"
+"είναι κλειδωμένη"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+msgid "Still Trying to Write..."
+msgstr "Προσπαθώ ακόμη..."
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+msgid ""
+"This protocol\n"
+"cannot be written"
+msgstr ""
+"Το πρωτόκολλο\n"
+"δεν γράφεται"
+
+#: applications/main/lfrfid/scenes/lfrfid_scene_write.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Writing"
+msgstr "Εγγραφή"
+
+#: applications/main/lfrfid/views/lfrfid_view_read.c
+msgid "Don't move card"
+msgstr "Μείνε ακίνητα"
+
+#: applications/main/lfrfid/views/lfrfid_view_read.c
+msgid "Reading 1/2"
+msgstr "Λήψη 1/2"
+
+#: applications/main/lfrfid/views/lfrfid_view_read.c
+msgid "Reading 2/2"
+msgstr "Λήψη 2/2"
+
+#: applications/main/nfc/cli/commands/mfu/nfc_cli_action_info.c
+#: applications/main/nfc/cli/commands/mfu/nfc_cli_action_rdbl.c
+#: applications/main/nfc/cli/commands/mfu/nfc_cli_action_wrbl.c
+#: applications/services/loader/loader.c
+msgid "Error: %s"
+msgstr "Σφάλμα: %s"
+
+#: applications/main/nfc/helpers/mfkey32_logger.c
+msgid "Sector %d, key %c\n"
+msgstr "Τομέας %d, κλειδί %c\n"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica.c
+msgid "All Blocks Unlocked"
+msgstr "Όλα τα μπλοκ ξεκλείδωτα"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica.c
+msgid "Key:"
+msgstr "Κλειδί:"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica.c
+msgid "Some Blocks Locked"
+msgstr "Κάποια μπλοκ κλειδωμένα"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica.c
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+#: applications/main/nfc/scenes/nfc_scene_des_auth_unlock_warn.c
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica_render.c
+msgid ""
+"\n"
+"Auth-protected blocks!"
+msgstr ""
+"\n"
+"Κλειδωμένα μπλοκ!"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica_render.c
+msgid ""
+"\n"
+"Blocks Read: %u/%u"
+msgstr ""
+"\n"
+"Μπλοκ: %u/%u"
+
+#: applications/main/nfc/helpers/protocol_support/felica/felica_render.c
+msgid "Blocks: %u\n"
+msgstr "Μπλοκ: %u\n"
+
+#: applications/main/nfc/helpers/protocol_support/iso15693_3/iso15693_3_render.c
+msgid ""
+"\n"
+"Memory: %u bytes\n"
+msgstr ""
+"\n"
+"Μνήμη: %u bytes\n"
+
+#: applications/main/nfc/helpers/protocol_support/iso15693_3/iso15693_3_render.c
+msgid ""
+"\033#Memory data\n"
+"\033*--------------------\n"
+msgstr ""
+"\033#Δεδομένα μνήμης\n"
+"\033*--------------------\n"
+
+#: applications/main/nfc/helpers/protocol_support/iso15693_3/iso15693_3_render.c
+msgid "\033#No available data\n"
+msgstr "\033#Χωρίς δεδομένα\n"
+
+#: applications/main/nfc/helpers/protocol_support/iso15693_3/iso15693_3_render.c
+msgid "(%u blocks x %u bytes)"
+msgstr "(%u μπλοκ x %u bytes)"
+
+#: applications/main/nfc/helpers/protocol_support/iso15693_3/iso15693_3_render.c
+msgid "(Data is too big. Showing only the first %u bytes.)"
+msgstr "(Πολλά δεδομένα. Εμφανίζονται μόνο τα πρώτα %u bytes.)"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+msgid "Crack nonces in MFKey32"
+msgstr "Σπάσιμο με MFKey32"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+#: applications/main/nfc/scenes/nfc_scene_start.c
+msgid "Extract MF Keys"
+msgstr "Εξαγωγή κλειδιών MF"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+msgid ""
+"Not all sectors\n"
+"were written\n"
+"correctly"
+msgstr ""
+"Κάποιοι τομείς\n"
+"δεν γράφτηκαν\n"
+"σωστά"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+msgid "Unlock with Dictionary"
+msgstr "Ξεκλείδωμα με λεξικό"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+msgid "Update from Initial Card"
+msgstr "Ενημέρωση από αρχική"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+msgid ""
+"Use source card!\n"
+"To write blanks\n"
+"use NFC Magic app"
+msgstr ""
+"Μόνο αρχική κάρτα!\n"
+"Για κενές κάρτες\n"
+"έχει το NFC Magic"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial.c
+msgid ""
+"Use the source\n"
+"card only"
+msgstr ""
+"Μόνο με την\n"
+"αρχική κάρτα"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic.c
+msgid "Write to Initial Card"
+msgstr "Εγγραφή στην αρχική κάρτα"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic_render.c
+msgid ""
+"\n"
+"Keys Found: %u/%u"
+msgstr ""
+"\n"
+"Κλειδιά: %u/%u"
+
+#: applications/main/nfc/helpers/protocol_support/mf_classic/mf_classic_render.c
+msgid ""
+"\n"
+"Sectors Read: %u/%u"
+msgstr ""
+"\n"
+"Τομείς: %u/%u"
+
+#: applications/main/nfc/helpers/protocol_support/mf_desfire/mf_desfire_render.c
+msgid ""
+"\n"
+"Auth required to read apps!"
+msgstr ""
+"\n"
+"Θέλει κλειδί για ανάγνωση!"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+msgid ""
+"Apply the initial\n"
+"card only"
+msgstr ""
+"Μόνο με την\n"
+"αρχική κάρτα"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+msgid ""
+"Card of the same\n"
+"type should be\n"
+" presented"
+msgstr ""
+"Χρειάζεται κάρτα\n"
+"του ίδιου τύπου"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+msgid ""
+"Card protected by\n"
+"password, AUTH0\n"
+"or lock bits"
+msgstr ""
+"Κλειδωμένη με\n"
+"κωδικό, AUTH0\n"
+"ή lock bits"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight.c
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+msgid "Raw Data"
+msgstr "Δεδομένα"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid ""
+"\n"
+"Pages Read: %u/%u"
+msgstr ""
+"\n"
+"Σελίδες: %u/%u"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid ""
+"\n"
+"Password-protected pages!"
+msgstr ""
+"\n"
+"Σελίδες με κωδικό!"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid ""
+"\n"
+"Password: "
+msgstr ""
+"\n"
+"Κωδικός: "
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid ""
+"\n"
+"This card does not support\n"
+"password protection!"
+msgstr ""
+"\n"
+"Η κάρτα δεν υποστηρίζει\n"
+"προστασία με κωδικό!"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid "\033#All Pages Are Unlocked!"
+msgstr "\033#Όλες οι σελίδες ξεκλείδωτες!"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid "\033#Already Unlocked!"
+msgstr "\033#Είναι ήδη ξεκλείδωτη!"
+
+#: applications/main/nfc/helpers/protocol_support/mf_ultralight/mf_ultralight_render.c
+msgid "\033#Some Pages Are Locked!"
+msgstr "\033#Κάποιες σελίδες κλειδωμένες!"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Change UID"
+msgstr "Αλλαγή UID"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support_unlock_helper.c
+msgid "Don't move"
+msgstr "Μείνε ακίνητα"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Edit UID"
+msgstr "Επεξεργασία UID"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Emulate UID"
+msgstr "Προσομοίωση UID"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Emulating UID"
+msgstr "Προσομ. UID"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Log"
+msgstr ""
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Restore to Original State"
+msgstr "Επαναφορά αρχικών"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid ""
+"Successfully\n"
+"written!"
+msgstr ""
+"Γράφτηκε\n"
+"επιτυχώς!"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid ""
+"Writing\n"
+"Don't move..."
+msgstr ""
+"Εγγραφή\n"
+"Ακίνητα..."
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Writing gone wrong!"
+msgstr "Αποτυχία εγγραφής!"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support.c
+msgid "Wrong card!"
+msgstr "Λάθος κάρτα!"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support_unlock_helper.c
+#: applications/main/nfc/scenes/nfc_scene_detect.c
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock.c
+msgid ""
+"Hold card next\n"
+"to Flipper's back"
+msgstr ""
+"Κράτα κάρτα\n"
+"πίσω στο Flipper"
+
+#: applications/main/nfc/helpers/protocol_support/nfc_protocol_support_unlock_helper.c
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock.c
+msgid "Unlocking"
+msgstr "Άνοιγμα"
+
+#: applications/main/nfc/helpers/protocol_support/ntag4xx/ntag4xx_render.c
+msgid "Memory Size: unknown"
+msgstr "Μέγεθος μνήμης: άγνωστο"
+
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+msgid ""
+"Apply card\n"
+"to the back"
+msgstr ""
+"Βάλε την κάρτα\n"
+"στην πλάτη"
+
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+msgid ""
+"Card does not\n"
+"allow writing\n"
+"new data"
+msgstr ""
+"Η κάρτα δεν\n"
+"δέχεται νέα\n"
+"δεδομένα"
+
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+msgid ""
+"Failed to\n"
+"write new data"
+msgstr ""
+"Τα δεδομένα\n"
+"δεν γράφτηκαν"
+
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag.c
+#: applications/main/nfc/helpers/protocol_support/type_4_tag/type_4_tag_render.c
+msgid "No NDEF data to show"
+msgstr "Δεν υπάρχουν δεδομένα NDEF"
+
+#: applications/main/nfc/nfc_app.c
+msgid "Error: NFC Chip Failed"
+msgstr "Βλάβη στο τσιπ NFC"
+
+#: applications/main/nfc/nfc_app.c
+msgid ""
+"Send error photo via\n"
+"support.flipper.net"
+msgstr ""
+"Στείλε φωτογραφία στο\n"
+"support.flipper.net"
+
+#: applications/main/nfc/plugins/supported_cards/aic.c
+#: applications/main/nfc/plugins/supported_cards/banapass.c
+#: applications/main/nfc/views/dict_attack.c
+msgid "No"
+msgstr "Όχι"
+
+#: applications/main/nfc/plugins/supported_cards/aic.c
+#: applications/main/nfc/plugins/supported_cards/banapass.c
+#: applications/main/nfc/views/dict_attack.c
+msgid "Yes"
+msgstr "Ναι"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Contact\n"
+msgstr "Επαφή\n"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Empty\n"
+msgstr "Κενό\n"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "No data parsed\n"
+msgstr "Δεν αναγνωρίστηκαν δεδομένα\n"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Open"
+msgstr "Ανοιχτό"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Text\n"
+msgstr "Κείμενο\n"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Unknown\n"
+msgstr "Άγνωστο\n"
+
+#: applications/main/nfc/plugins/supported_cards/ndef.c
+msgid "Unsupported\n"
+msgstr "Δεν υποστηρίζεται\n"
+
+#: applications/main/nfc/scenes/nfc_scene_des_auth_key_input.c
+msgid "Enter key in hex"
+msgstr "Κλειδί σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_des_auth_unlock_warn.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid "Risky Action!"
+msgstr "Προσοχή, κίνδυνος!"
+
+#: applications/main/nfc/scenes/nfc_scene_des_auth_unlock_warn.c
+msgid "Unlock with key: "
+msgstr "Ξεκλείδωμα με: "
+
+#: applications/main/nfc/scenes/nfc_scene_exit_confirm.c
+msgid "Exit to NFC Menu?"
+msgstr "Έξοδος στο μενού NFC;"
+
+#: applications/main/nfc/scenes/nfc_scene_extra_actions.c
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys.c
+msgid "MIFARE Classic Keys"
+msgstr "Κλειδιά MIFARE Classic"
+
+#: applications/main/nfc/scenes/nfc_scene_extra_actions.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c
+msgid "MIFARE Ultralight C Keys"
+msgstr "Κλειδιά Ultralight C"
+
+#: applications/main/nfc/scenes/nfc_scene_extra_actions.c
+msgid "Read Specific Card Type"
+msgstr "Επιλογή τύπου κάρτας"
+
+#: applications/main/nfc/scenes/nfc_scene_extra_actions.c
+msgid "Unlock NTAG/Ultralight"
+msgstr "Ξεκλ. NTAG/Ultralight"
+
+#: applications/main/nfc/scenes/nfc_scene_extra_actions.c
+msgid "Unlock SLIX-L"
+msgstr "Ξεκλείδωμα SLIX-L"
+
+#: applications/main/nfc/scenes/nfc_scene_felica_more_info.c
+msgid "System %04X"
+msgstr "Σύστημα %04X"
+
+#: applications/main/nfc/scenes/nfc_scene_felica_system.c
+msgid "Directory"
+msgstr "Κατάλογος"
+
+#: applications/main/nfc/scenes/nfc_scene_felica_system.c
+msgid "Readable serv %04X"
+msgstr "Υπηρεσία %04X"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_dict_attack.c
+msgid "MF Classic CUID Dictionary"
+msgstr "Λεξικό CUID MF Classic"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_dict_attack.c
+msgid "MF Classic System Dictionary"
+msgstr "Βασικό λεξικό MF Classic"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_dict_attack.c
+msgid "MF Classic User Dictionary"
+msgstr "Λεξ. χρήστη MF Classic"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c
+msgid "Add"
+msgstr "Νέο"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c
+#: applications/services/rpc/rpc_storage.c
+msgid "List"
+msgstr "Λίστα"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c
+msgid "System dict: %lu"
+msgstr "Βασικό λεξικό: %lu"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c
+msgid "User dict: %lu"
+msgstr "Λεξικό χρήστη: %lu"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_add.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_add.c
+msgid "Enter the key in hex"
+msgstr "Κλειδί σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_delete.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_delete.c
+msgid "Delete this key?"
+msgstr "Διαγραφή κλειδιού;"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_list.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_list.c
+msgid "Select key to delete:"
+msgstr "Κλειδί για διαγραφή:"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_warn_duplicate.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_warn_duplicate.c
+msgid "Key Already Exists!"
+msgstr "Το κλειδί υπάρχει ήδη!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_keys_warn_duplicate.c
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_keys_warn_duplicate.c
+msgid ""
+"Please enter a\n"
+"different key."
+msgstr ""
+"Δώσε άλλο\n"
+"κλειδί."
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_complete.c
+#: applications/main/nfc/views/detect_reader.c
+msgid "Completed!"
+msgstr "Έτοιμο!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_complete.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_formatting.c
+msgid "Finish"
+msgstr "Τέλος"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_complete.c
+msgid ""
+"Now run Mfkey32\n"
+" to extract \n"
+"keys"
+msgstr ""
+"Το Mfkey32\n"
+"βρίσκει τώρα\n"
+"κλειδιά"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_complete.c
+msgid ""
+"Now use Mfkey32 to extract \n"
+"keys: r.flipper.net/nfc-tools"
+msgstr ""
+"Βρες κλειδιά με το Mfkey32:\n"
+"r.flipper.net/nfc-tools"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_nonces_info.c
+msgid "Authenticated sectors:"
+msgstr "Τομείς με ταυτοποίηση:"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_mfkey_nonces_info.c
+msgid "Nonce pairs saved: %zu\n"
+msgstr "Ζεύγη nonce: %zu\n"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial.c
+msgid ""
+"Updating\n"
+"Don't move..."
+msgstr ""
+"Ενημέρωση\n"
+"Ακίνητα..."
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial_success.c
+msgid "Updated"
+msgstr "Έγινε!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial_wrong_card.c
+msgid ""
+"Data management\n"
+"is only possible\n"
+"with source card"
+msgstr ""
+"Χρειάζεται\n"
+"η αρχική κάρτα\n"
+"για αλλαγές"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_classic_update_initial_wrong_card.c
+msgid "Wrong Card!"
+msgstr "Λάθος κάρτα!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_desfire_app.c
+msgid "App info"
+msgstr "Στοιχεία εφαρμογής"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_desfire_app.c
+msgid "File %d"
+msgstr "Αρχείο %d"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_desfire_more_info.c
+msgid "App %02x%02x%02x"
+msgstr "Εφαρμογή %02x%02x%02x"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_desfire_more_info.c
+msgid "Card info"
+msgstr "Στοιχεία κάρτας"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_dict_attack.c
+msgid "MFUL C System Dictionary"
+msgstr "Βασικό λεξικό MFUL C"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_c_dict_attack.c
+msgid "MFUL C User Dictionary"
+msgstr "Λεξικό χρήστη MFUL C"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_capture_pass.c
+msgid ""
+"Touch the\n"
+"reader to get\n"
+"password..."
+msgstr ""
+"Άγγιξε τον\n"
+"αναγνώστη\n"
+"για κωδικό..."
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_key_input.c
+#: applications/main/nfc/scenes/nfc_scene_slix_key_input.c
+msgid "Enter the password in hex"
+msgstr "Κωδικός σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_menu.c
+msgid "Auth As Ameebo"
+msgstr "Ταυτοποίηση ως Ameebo"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_menu.c
+msgid "Auth As Xiaomi Air Purifier"
+msgstr "Ως καθαριστής Xiaomi"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_menu.c
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_menu.c
+msgid "Enter Password Manually"
+msgstr "Πληκτρολόγηση κωδικού"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_menu.c
+msgid "Unlock With Reader"
+msgstr "Άνοιγμα με αναγνώστη"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid ""
+"\n"
+"Warning: incorrect password\n"
+"will block the card!"
+msgstr ""
+"\n"
+"Προσοχή: λάθος κωδικός\n"
+"κλειδώνει την κάρτα!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid "Continue"
+msgstr "Συνέχεια"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid "Password Captured!"
+msgstr "Βρέθηκε ο κωδικός!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid "Risky action!"
+msgstr "Προσοχή, κίνδυνος!"
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid ""
+"Try to unlock the card with\n"
+"password: "
+msgstr ""
+"Ξεκλείδωμα της κάρτας με\n"
+"κωδικό: "
+
+#: applications/main/nfc/scenes/nfc_scene_mf_ultralight_unlock_warn.c
+msgid ""
+"Wrong password\n"
+"can block your\n"
+"card."
+msgstr ""
+"Λάθος κωδικός\n"
+"ίσως κλειδώσει\n"
+"την κάρτα."
+
+#: applications/main/nfc/scenes/nfc_scene_restore_original.c
+msgid ""
+"Original file\n"
+"restored"
+msgstr ""
+"Το αρχικό\n"
+"επανήλθε"
+
+#: applications/main/nfc/scenes/nfc_scene_restore_original_confirm.c
+msgid ""
+"It will be returned\n"
+"to its original state."
+msgstr ""
+"Επιστρέφει στην\n"
+"αρχική μορφή."
+
+#: applications/main/nfc/scenes/nfc_scene_restore_original_confirm.c
+msgid "Restore"
+msgstr "Επαναφορά"
+
+#: applications/main/nfc/scenes/nfc_scene_restore_original_confirm.c
+msgid "Restore Card Data?"
+msgstr "Επαναφορά κάρτας;"
+
+#: applications/main/nfc/scenes/nfc_scene_save_confirm.c
+msgid "Save the Key?"
+msgstr "Αποθήκευση κλειδιού;"
+
+#: applications/main/nfc/scenes/nfc_scene_save_confirm.c
+#: applications/main/nfc/views/dict_attack.c
+msgid "Skip"
+msgstr "Παράλειψη"
+
+#: applications/main/nfc/scenes/nfc_scene_select_protocol.c
+msgid "Multi-protocol card"
+msgstr "Πολλά πρωτόκολλα"
+
+#: applications/main/nfc/scenes/nfc_scene_select_protocol.c
+msgid "Read as"
+msgstr "Ανάγνωση ως"
+
+#: applications/main/nfc/scenes/nfc_scene_set_atqa.c
+msgid "Enter ATQA in hex"
+msgstr "ATQA σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_set_sak.c
+msgid "Enter SAK in hex"
+msgstr "SAK σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_set_type.c
+msgid "NFC-A 4-bytes UID"
+msgstr "NFC-A, UID 4 bytes"
+
+#: applications/main/nfc/scenes/nfc_scene_set_type.c
+msgid "NFC-A 7-bytes UID"
+msgstr "NFC-A, UID 7 bytes"
+
+#: applications/main/nfc/scenes/nfc_scene_set_uid.c
+msgid "Enter UID in hex"
+msgstr "UID σε hex"
+
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_menu.c
+msgid "Auth As TommyBox"
+msgstr "Ως TommyBox"
+
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_success.c
+msgid ""
+"\n"
+"Privacy Mode: Disabled"
+msgstr ""
+"\n"
+"Privacy Mode: ανενεργό"
+
+#: applications/main/nfc/scenes/nfc_scene_slix_unlock_success.c
+msgid "SLIX Unlocked!"
+msgstr "Το SLIX ξεκλείδωσε!"
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Collecting..."
+msgstr "Συλλογή..."
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Emulating..."
+msgstr "Προσομοίωση"
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Move the Flipper away"
+msgstr "Απομάκρυνε το Flipper"
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Nonce pairs: %d/%d"
+msgstr "Nonces: %d/%d"
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Touch the reader"
+msgstr "Άγγιξε τον αναγνώστη"
+
+#: applications/main/nfc/views/detect_reader.c
+msgid "Touch the reader again"
+msgstr "Άγγιξε ξανά αναγνώστη"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid " (Hard)"
+msgstr ""
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Backdoor Read"
+msgstr "Ανάγνωση backdoor"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Calibration"
+msgstr "Βαθμονόμηση"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Collecting from sector: %d"
+msgstr "Συλλογή από τομέα: %d"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Key found: %s"
+msgstr "Βρέθηκε κλειδί: %s"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Keys found: %d/%d"
+msgstr "Κλειδιά: %d/%d"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Lost the tag!"
+msgstr "Χάθηκε η κάρτα!"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid ""
+"Make sure the tag is\n"
+"positioned correctly."
+msgstr ""
+"Τοποθέτησε σωστά\n"
+"την κάρτα."
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Nested Dictionary"
+msgstr "Nested λεξικό"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Nonce Collection"
+msgstr "Συλλογή nonce"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "PRNG Analysis"
+msgstr "Ανάλυση PRNG"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Pages read: %d/%d"
+msgstr "Σελίδες: %d/%d"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Reuse key check for sector: %d"
+msgstr "Έλεγχος κλειδιού, τομέας: %d"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Sectors Read: %d/%d"
+msgstr "Τομείς: %d/%d"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Trying keys"
+msgstr "Δοκιμή κλειδιών"
+
+#: applications/main/nfc/views/dict_attack.c
+msgid "Unlocking sector: %d"
+msgstr "Ξεκλείδωμα τομέα: %d"
+
+#: applications/main/subghz/scenes/subghz_scene_delete_raw.c
+msgid ""
+"\033#Delete %s?\033#\n"
+"RAW signal\n"
+msgstr ""
+"\033#Διαγραφή %s;\033#\n"
+"Σήμα RAW\n"
+
+#: applications/main/subghz/scenes/subghz_scene_need_saving.c
+msgid ""
+"\033#Exit to Sub-GHz Menu?\033#\n"
+"All unsaved data will be lost"
+msgstr ""
+"\033#Έξοδος στο Sub-GHz;\033#\n"
+"Ό,τι δεν σώθηκε θα χαθεί"
+
+#: applications/main/subghz/scenes/subghz_scene_radio_setting.c
+msgid "External"
+msgstr "Εξωτ."
+
+#: applications/main/subghz/scenes/subghz_scene_radio_setting.c
+msgid "Internal"
+msgstr "Εσωτ."
+
+#: applications/main/subghz/scenes/subghz_scene_radio_setting.c
+msgid "Module"
+msgstr "Μονάδα"
+
+#: applications/main/subghz/scenes/subghz_scene_read_raw.c
+msgid ""
+"Function requires\n"
+"an SD card."
+msgstr ""
+"Χρειάζεται\n"
+"κάρτα SD."
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "Frequency:"
+msgstr "Συχνότητα:"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "Hopping:"
+msgstr "Εναλλαγή:"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "Lock Keyboard"
+msgstr "Κλείδωμα πλήκτρων"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "Modulation:"
+msgstr "Διαμόρφωση:"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "RSSI Threshold:"
+msgstr "Όριο RSSI:"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_config.c
+msgid "Sound:"
+msgstr "Ήχος:"
+
+#: applications/main/subghz/scenes/subghz_scene_receiver_info.c
+msgid "Error history parse."
+msgstr "Σφάλμα ιστορικού."
+
+#: applications/main/subghz/scenes/subghz_scene_region_info.c
+#: applications/main/subghz/scenes/subghz_scene_start.c
+msgid "Region Information"
+msgstr "Πληροφορίες περιοχής"
+
+#: applications/main/subghz/scenes/subghz_scene_region_info.c
+msgid ""
+"Region: %s\n"
+"Bands:\n"
+msgstr ""
+"Περιοχή: %s\n"
+"Ζώνες:\n"
+
+#: applications/main/subghz/scenes/subghz_scene_region_info.c
+msgid "Region: N/A\n"
+msgstr "Περιοχή: άγνωστη\n"
+
+#: applications/main/subghz/scenes/subghz_scene_save_name.c
+msgid "Name signal"
+msgstr "Όνομα σήματος"
+
+#: applications/main/subghz/scenes/subghz_scene_save_name.c
+msgid "No name file"
+msgstr "Λείπει το όνομα"
+
+#: applications/main/subghz/scenes/subghz_scene_set_type.c
+msgid ""
+"Function requires\n"
+"an SD card with\n"
+"fresh databases."
+msgstr ""
+"Θέλει κάρτα SD\n"
+"με νέες βάσεις\n"
+"δεδομένων."
+
+#: applications/main/subghz/scenes/subghz_scene_start.c
+#: applications/main/subghz/views/subghz_frequency_analyzer.c
+msgid "Frequency Analyzer"
+msgstr "Αναλυτής συχνοτήτων"
+
+#: applications/main/subghz/scenes/subghz_scene_start.c
+msgid "Radio Settings"
+msgstr "Ρυθμίσεις ραδιοφώνου"
+
+#: applications/main/subghz/scenes/subghz_scene_start.c
+msgid "Read RAW"
+msgstr "Ανάγνωση RAW"
+
+#: applications/main/subghz/scenes/subghz_scene_transmitter.c
+msgid ""
+"Protocol not\n"
+"found!"
+msgstr ""
+"Άγνωστο\n"
+"πρωτόκολλο!"
+
+#: applications/main/subghz/subghz.c
+msgid ""
+"No SD card or\n"
+"database found.\n"
+"Some app function\n"
+"may be reduced."
+msgstr ""
+"Λείπει η κάρτα SD\n"
+"ή η βάση δεδομένων.\n"
+"Λίγες λειτουργίες\n"
+"δεν θα δουλεύουν."
+
+#: applications/main/subghz/subghz_history.c
+msgid "   Memory is FULL"
+msgstr "   Γεμάτη μνήμη"
+
+#: applications/main/subghz/subghz_history.c
+msgid "  RAM almost FULL"
+msgstr "  Λίγη RAM ακόμη"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Cannot create\n"
+"folder"
+msgstr ""
+"Δεν δημιουργείται\n"
+"ο φάκελος"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Cannot parse\n"
+"file"
+msgstr ""
+"Το αρχείο\n"
+"δεν διαβάζεται"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Cannot rename\n"
+" file/directory"
+msgstr ""
+"Η μετονομασία\n"
+"απέτυχε"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Error in protocol\n"
+"parameters\n"
+"description"
+msgstr ""
+"Σφάλμα στις\n"
+"παραμέτρους\n"
+"πρωτοκόλλου"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"File not available\n"
+" file/directory"
+msgstr ""
+"Δεν βρέθηκε\n"
+"το αρχείο"
+
+#: applications/main/subghz/subghz_i.c
+msgid "Firmware update needed"
+msgstr "Χρειάζεται ενημέρωση"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Please update\n"
+"firmware before\n"
+"using this feature\n"
+"flipp.dev/upd"
+msgstr ""
+"Ενημέρωσε πρώτα\n"
+"το λογισμικό:\n"
+"flipp.dev/upd"
+
+#: applications/main/subghz/subghz_i.c
+msgid "Transmission is Blocked!"
+msgstr "Απαγόρευση εκπομπής!"
+
+#: applications/main/subghz/subghz_i.c
+msgid ""
+"Transmission on\n"
+"this frequency is\n"
+"restricted in your\n"
+"region"
+msgstr ""
+"Η εκπομπή σε αυτή\n"
+"τη συχνότητα\n"
+"απαγορεύεται στην\n"
+"περιοχή σου"
+
+#: applications/main/subghz/views/receiver.c
+#: applications/services/desktop/views/desktop_view_locked.c
+msgid "Locked"
+msgstr "Κλειδώθηκε"
+
+#: applications/main/subghz/views/receiver.c
+msgid "Scanning..."
+msgstr "Σάρωση..."
+
+#: applications/main/subghz/views/receiver.c
+#: applications/services/desktop/views/desktop_view_locked.c
+msgid ""
+"To unlock\n"
+"press:"
+msgstr ""
+"Άνοιγμα\n"
+"με:"
+
+#: applications/main/subghz/views/receiver.c
+#: applications/services/desktop/views/desktop_view_locked.c
+msgid "Unlocked"
+msgstr "Ξεκλείδωτο"
+
+#: applications/main/subghz/views/subghz_frequency_analyzer.c
+msgid "Frequency Analyzer [%s]"
+msgstr "Αναλυτής [%s]"
+
+#: applications/main/subghz/views/subghz_frequency_analyzer.c
+msgid "No records"
+msgstr "Κενή λίστα"
+
+#: applications/main/subghz/views/subghz_frequency_analyzer.c
+msgid "The log is full! [%s]"
+msgstr "Γέμισε! [%s]"
+
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "%zu spl."
+msgstr "%zu δγμ."
+
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "0 spl."
+msgstr "0 δγμ."
+
+#: applications/main/subghz/views/subghz_read_raw.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_factory_reset.c
+msgid "Erase"
+msgstr "Σβήσε"
+
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "Hold to repeat"
+msgstr "Κράτα: επανάληψη"
+
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "New"
+msgstr "Νέο"
+
+#: applications/main/subghz/views/subghz_read_raw.c
+msgid "REC"
+msgstr "Γράψε"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Authentication successful!"
+msgstr "Επιτυχής ταυτοποίηση!"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Certificate error"
+msgstr "Σφάλμα πιστοποιητικού"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Connect me to computer"
+msgstr "Σύνδεσέ με στον υπολογιστή"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Connected!"
+msgstr "Συνδέθηκε!"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Press OK to authenticate"
+msgstr "ΟΚ για ταυτοποίηση"
+
+#: applications/main/u2f/views/u2f_view.c
+msgid "Press OK to register"
+msgstr "ΟΚ για εγγραφή"
+
+#: applications/services/bt/bt_service/bt.c
+msgid ""
+"Pairing code\n"
+"%06lu"
+msgstr ""
+"Κωδικός σύζευξης\n"
+"%06lu"
+
+#: applications/services/bt/bt_service/bt.c
+msgid "Quit"
+msgstr "Κλείσιμο"
+
+#: applications/services/bt/bt_service/bt.c
+msgid "Radio stack doesn't support this app"
+msgstr ""
+"Το ραδιόφωνο δεν\n"
+"υποστηρίζει\n"
+"την εφαρμογή"
+
+#: applications/services/bt/bt_service/bt.c
+msgid "Unsupported radio stack"
+msgstr ""
+"Μη συμβατό\n"
+"ραδιόφωνο"
+
+#: applications/services/bt/bt_service/bt.c
+msgid ""
+"Verify code\n"
+"%06lu"
+msgstr ""
+"Επιβεβαίωσε\n"
+"%06lu"
+
+#: applications/services/desktop/desktop.c
+#: applications/services/desktop/scenes/desktop_scene_main.c
+#: applications/settings/desktop_settings/application.fam
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
+
+#: applications/services/desktop/scenes/desktop_scene_fault.c
+msgid ""
+"Flipper crashed\n"
+" and was rebooted"
+msgstr ""
+"Το Flipper κόλλησε\n"
+"και επανεκκινήθηκε"
+
+#: applications/services/desktop/scenes/desktop_scene_hw_mismatch.c
+msgid "!!!! HW Mismatch !!!!"
+msgstr "Λάθος λογισμικό!"
+
+#: applications/services/desktop/scenes/desktop_scene_hw_mismatch.c
+msgid ""
+"HW target: %d\n"
+"FW target: %d"
+msgstr ""
+"Συσκευή: %d\n"
+"Λογισμικό: %d"
+
+#: applications/services/desktop/scenes/desktop_scene_main.c
+#: applications/settings/dolphin_passport/application.fam
+msgid "Passport"
+msgstr "Διαβατήριο"
+
+#: applications/services/desktop/scenes/desktop_scene_pin_input.c
+msgid "Enter PIN:"
+msgstr "Δώσε το PIN:"
+
+#: applications/services/desktop/scenes/desktop_scene_pin_input.c
+msgid "Wrong Attempts: %lu"
+msgstr "Λάθος προσπάθειες: %lu"
+
+#: applications/services/desktop/scenes/desktop_scene_pin_input.c
+msgid "Wrong PIN try again:"
+msgstr "Λάθος PIN, ξανά:"
+
+#: applications/services/desktop/scenes/desktop_scene_secure_enclave.c
+msgid "No Factory Keys Found"
+msgstr "Λείπουν κλειδιά"
+
+#: applications/services/desktop/scenes/desktop_scene_secure_enclave.c
+msgid ""
+"Secure Enclave is damaged.\n"
+"Some apps will not work."
+msgstr ""
+"Χάλασε το Secure Enclave.\n"
+"Ίσως λείπουν λειτουργίες."
+
+#: applications/services/desktop/views/desktop_view_lock_menu.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_menu.c
+msgid "Default Mode"
+msgstr "Κανονική λειτουργία"
+
+#: applications/services/desktop/views/desktop_view_lock_menu.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_menu.c
+msgid "Dummy Mode"
+msgstr "Απλή λειτουργία"
+
+#: applications/services/desktop/views/desktop_view_lock_menu.c
+msgid "Lock"
+msgstr "Κλείδωμα"
+
+#: applications/services/desktop/views/desktop_view_lock_menu.c
+msgid "Unmute"
+msgstr "Με ήχο"
+
+#: applications/services/desktop/views/desktop_view_pin_input.c
+msgid "= clear"
+msgstr "= κενό"
+
+#: applications/services/desktop/views/desktop_view_pin_timeout.c
+msgid "Timeout: %lus"
+msgstr "Αναμονή: %luδ"
+
+#: applications/services/desktop/views/desktop_view_pin_timeout.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_error.c
+msgid "Wrong PIN!"
+msgstr "Λάθος PIN!"
+
+#: applications/services/gui/modules/byte_input.c
+msgid "Move up for alternate input"
+msgstr "Πάνω: άλλη εισαγωγή"
+
+#: applications/services/gui/modules/byte_input.c
+msgid "back to keyboard"
+msgstr "πληκτρολόγιο"
+
+#: applications/services/gui/modules/file_browser.c
+msgid "<Empty>"
+msgstr "<Κενό>"
+
+#: applications/services/gui/modules/file_browser_worker.c
+#: applications/system/hid_app/views/hid_mouse_clicker.c
+#: applications/system/hid_app/views/hid_mouse_jiggler.c
+msgid "Start"
+msgstr "Έναρξη"
+
+#: applications/services/gui/modules/validators.c
+msgid ""
+"This name\n"
+"exists!\n"
+"Choose\n"
+"another one."
+msgstr ""
+"Το όνομα\n"
+"υπάρχει!\n"
+"Διάλεξε\n"
+"άλλο."
+
+#: applications/services/loader/loader.c
+msgid ""
+"%s\n"
+"Learn more:\n"
+"r.flipper.net/%s"
+msgstr ""
+"%s\n"
+"Περισσότερα:\n"
+"r.flipper.net/%s"
+
+#: applications/services/loader/loader.c
+msgid "App Not Found"
+msgstr "Δεν βρέθηκε η εφαρμογή"
+
+#: applications/services/loader/loader.c
+msgid "App not supported"
+msgstr ""
+"Η εφαρμογή δεν\n"
+"υποστηρίζεται"
+
+#: applications/services/loader/loader.c
+msgid "Error: Out of Memory"
+msgstr "Δεν υπάρχει μνήμη"
+
+#: applications/services/loader/loader.c
+msgid ""
+"HW Target\n"
+"Mismatch"
+msgstr "Άλλη συσκευή"
+
+#: applications/services/loader/loader.c
+msgid ""
+"Install SD card\n"
+"to run this app"
+msgstr ""
+"Βάλε κάρτα SD\n"
+"για να ανοίξει"
+
+#: applications/services/loader/loader.c
+msgid "Invalid File"
+msgstr "Άκυρο αρχείο"
+
+#: applications/services/loader/loader.c
+msgid "Invalid Manifest"
+msgstr "Άκυρη περιγραφή"
+
+#: applications/services/loader/loader.c
+msgid "Missing Imports"
+msgstr "Λείπουν λειτουργίες"
+
+#: applications/services/loader/loader.c
+msgid ""
+"Not enough RAM to run the\n"
+"app. Please reboot the device"
+msgstr ""
+"Δεν φτάνει η RAM για την\n"
+"εφαρμογή. Επανεκκίνησε"
+
+#: applications/services/loader/loader.c
+msgid ""
+"Outdated\n"
+"Firmware"
+msgstr "Παλιό λογισμικό"
+
+#: applications/services/loader/loader.c
+msgid "Outdated App"
+msgstr "Παλιά εφαρμογή"
+
+#: applications/services/loader/loader.c
+#: applications/services/rpc/rpc_system.c
+#: applications/settings/power_settings_app/power_settings_app.c
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+msgid "Reboot"
+msgstr "Επανεκκίνηση"
+
+#: applications/services/loader/loader.c
+msgid "SD card needed"
+msgstr "Χρειάζεται κάρτα SD"
+
+#: applications/services/loader/loader.c
+msgid "Update firmware"
+msgstr "Ενημέρωσε το λογισμικό"
+
+#: applications/services/loader/loader.c
+msgid ""
+"Update firmware\n"
+"to run this app"
+msgstr ""
+"Ενημέρωσε\n"
+"το λογισμικό\n"
+"για να ανοίξει"
+
+#: applications/services/loader/loader.c
+msgid "Update firmware or app"
+msgstr ""
+"Ενημέρωσε το λογισμικό\n"
+"ή την εφαρμογή"
+
+#: applications/services/loader/loader.c
+msgid "Update needed"
+msgstr "Χρειάζεται ενημέρωση"
+
+#: applications/services/loader/loader.c
+msgid "Update the app"
+msgstr "Ενημέρωσε την εφαρμογή"
+
+#: applications/services/loader/loader_menu.c
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: applications/services/power/power_service/views/power_off.c
+msgid "Battery low!"
+msgstr "Χαμηλή μπαταρία!"
+
+#: applications/services/power/power_service/views/power_off.c
+msgid ""
+"Charge me!\n"
+"Don't forget!"
+msgstr ""
+"Φόρτισέ με!\n"
+"Θυμήσου!"
+
+#: applications/services/power/power_service/views/power_off.c
+msgid ""
+"Charge me!\n"
+"Off in %lus!"
+msgstr ""
+"Φόρτισέ με!\n"
+"Τέλος σε %luδ"
+
+#: applications/services/power/power_service/views/power_off.c
+msgid "Hide"
+msgstr "Κρύψε"
+
+#: applications/services/power/power_service/views/power_off.c
+msgid "Hold a second..."
+msgstr "Μισό λεπτό..."
+
+#: applications/services/power/power_service/views/power_unplug_usb.c
+msgid ""
+"It's now safe to unplug\n"
+"the USB cable"
+msgstr ""
+"Μπορείς να βγάλεις\n"
+"το καλώδιο USB"
+
+#: applications/services/storage/storage.c
+#: applications/services/storage/storage_processing.c
+#: applications/settings/storage_settings/application.fam
+#: applications/settings/storage_settings/storage_settings.c
+msgid "Storage"
+msgstr "Χώρος αποθήκευσης"
+
+#: applications/settings/about/about.c
+msgid "FW Version Info:"
+msgstr "Έκδοση λογισμικού:"
+
+#: applications/settings/about/about.c
+msgid ""
+"For all compliance\n"
+"certificates, please visit:\n"
+"www.flipp.dev/compliance"
+msgstr ""
+"Πιστοποιητικά\n"
+"συμμόρφωσης:\n"
+"www.flipp.dev/compliance"
+
+#: applications/settings/about/about.c
+msgid "HW Version Info:"
+msgstr "Έκδοση συσκευής:"
+
+#: applications/settings/about/about.c
+msgid "No info\n"
+msgstr "Χωρίς πληροφορίες\n"
+
+#: applications/settings/about/about.c
+msgid "Prev."
+msgstr "Πριν"
+
+#: applications/settings/about/about.c
+msgid ""
+"Product: %s\n"
+"Model: %s"
+msgstr ""
+"Προϊόν: %s\n"
+"Μοντέλο: %s"
+
+#: applications/settings/about/about.c
+msgid "Serial Number:\n"
+msgstr "Σειριακός αριθμός:\n"
+
+#: applications/settings/about/application.fam
+msgid "About"
+msgstr "Πληροφορίες"
+
+#: applications/settings/bt_settings_app/application.fam
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_start.c
+msgid "Bluetooth"
+msgstr ""
+
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_forget_dev_confirm.c
+msgid ""
+"All previous pairings\n"
+"will be lost!"
+msgstr ""
+"Θα χαθούν όλες οι\n"
+"προηγούμενες συζεύξεις!"
+
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_forget_dev_confirm.c
+msgid "Unpair All Devices?"
+msgstr "Διαγραφή συζεύξεων;"
+
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_start.c
+msgid "Broken"
+msgstr "Βλάβη"
+
+#: applications/settings/bt_settings_app/scenes/bt_settings_scene_start.c
+msgid "Unpair All Devices"
+msgstr "Διαγραφή συζεύξεων"
+
+#: applications/settings/clock_settings/application.fam
+msgid "Clock & Alarm"
+msgstr "Ρολόι και ξυπνητήρι"
+
+#: applications/settings/clock_settings/views/clock_settings_module.c
+msgid "Alarm"
+msgstr "Ξυπν."
+
+#: applications/settings/clock_settings/views/clock_settings_module.c
+msgid "Date"
+msgstr "Ημ/νία"
+
+#: applications/settings/clock_settings/views/clock_settings_module.c
+msgid "On"
+msgstr "Ναι"
+
+#: applications/settings/clock_settings/views/clock_settings_module.c
+msgid "Time"
+msgstr "Ώρα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Down - Press"
+msgstr "Κάτω - πάτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Left - Hold"
+msgstr "Αριστερά - κράτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Left - Press"
+msgstr "Αριστερά - πάτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Middle - Press"
+msgstr "Κέντρο - πάτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Right - Hold"
+msgstr "Δεξιά - κράτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_favorite.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_direction_menu.c
+msgid "Right - Press"
+msgstr "Δεξιά - πάτημα"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+msgid "Disable"
+msgstr "Όχι πια"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+msgid "Enable"
+msgstr "Ναι"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "Happy Mode"
+msgstr "Χαρούμενη διάθεση"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+msgid ""
+"I will never get angry at you\n"
+"for not spending time with me\n"
+"as long as this mode is enabled"
+msgstr ""
+"Όσο είναι ενεργή, δεν θα\n"
+"σου θυμώνω που δεν\n"
+"περνάς χρόνο μαζί μου"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_happy_mode.c
+msgid "Keep enabled"
+msgstr "Να μείνει"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_auth.c
+msgid "Enter your current PIN:"
+msgstr "Δώσε το τωρινό PIN:"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_disable.c
+msgid "Removed"
+msgstr "Σβήστηκε"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_error.c
+msgid "PIN mismatch!"
+msgstr "Τα PIN διαφέρουν!"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_menu.c
+msgid "Change PIN"
+msgstr "Αλλαγή PIN"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_menu.c
+msgid "PIN Code Settings"
+msgstr "Ρυθμίσεις PIN"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_menu.c
+msgid "Remove PIN"
+msgstr "Αφαίρεση PIN"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_menu.c
+msgid "Set PIN"
+msgstr "Ορισμός PIN"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup.c
+msgid "Confirm your PIN:"
+msgstr "Επιβεβαίωσε το PIN:"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup.c
+msgid "Enter from 4 to 10 arrows:"
+msgstr "Δώσε από 4 έως 10 βέλη:"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup_done.c
+msgid "PIN Activated!"
+msgstr "Έτοιμο το PIN!"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_pin_setup_done.c
+msgid "Remember or write it down"
+msgstr "Θυμήσου το ή γράψε το"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_quick_apps_menu.c
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "Set Quick Access Apps"
+msgstr "Γρήγορες εφαρμογές"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "10min"
+msgstr "10 λεπτά"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "2min"
+msgstr "2 λεπτά"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "5min"
+msgstr "5 λεπτά"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "Auto Lock Time"
+msgstr "Κλείδωμα σε"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "PIN Setup"
+msgstr "Ρύθμιση PIN"
+
+#: applications/settings/desktop_settings/scenes/desktop_settings_scene_start.c
+msgid "Show Clock"
+msgstr "Ρολόι οθόνης"
+
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto.c
+msgid ""
+"Prepare to use\n"
+"arrows as\n"
+"PIN symbols"
+msgstr ""
+"Τα βέλη είναι\n"
+"τα σύμβολα\n"
+"του PIN"
+
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto.c
+msgid "Setting Up PIN"
+msgstr "Ρύθμιση PIN"
+
+#: applications/settings/desktop_settings/views/desktop_settings_view_pin_setup_howto2.c
+msgid ""
+"Forgotten PIN can only be\n"
+"reset with entire device.\n"
+"Read docs How to reset PIN."
+msgstr ""
+"Αν ξεχάσεις το PIN, θέλει\n"
+"πλήρη επαναφορά. Οδηγίες:\n"
+"How to reset PIN."
+
+#: applications/settings/dolphin_passport/passport.c
+msgid "Level: %hu"
+msgstr "Επίπεδο: %hu"
+
+#: applications/settings/dolphin_passport/passport.c
+msgid "Mood: Angry"
+msgstr "Διάθεση: θυμός"
+
+#: applications/settings/dolphin_passport/passport.c
+msgid "Mood: Happy"
+msgstr "Διάθεση: χαρά"
+
+#: applications/settings/dolphin_passport/passport.c
+msgid "Mood: Ok"
+msgstr "Διάθεση: ΟΚ"
+
+#: applications/settings/expansion_settings_app/application.fam
+msgid "Expansion Modules"
+msgstr "Μονάδες επέκτασης"
+
+#: applications/settings/expansion_settings_app/expansion_settings_app.c
+msgid "Listen UART"
+msgstr "Θύρα UART"
+
+#: applications/settings/notification_settings/application.fam
+msgid "LCD and Notifications"
+msgstr "Οθόνη και ειδοποιήσεις"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "30min"
+msgstr "30 λεπτά"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "Backlight Time"
+msgstr "Χρόνος φωτός"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "LCD Backlight"
+msgstr "Φωτισμός"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "LCD Contrast"
+msgstr "Αντίθεση"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "LED Brightness"
+msgstr "Φωτεινότ. LED"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "Stealth"
+msgstr "Αθόρυβο"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "Vibro"
+msgstr "Δόνηση"
+
+#: applications/settings/notification_settings/notification_settings_app.c
+msgid "Volume"
+msgstr "Ένταση"
+
+#: applications/settings/power_settings_app/power_settings_app.c
+msgid "Battery Info"
+msgstr "Μπαταρία"
+
+#: applications/settings/power_settings_app/power_settings_app.c
+msgid "Power OFF"
+msgstr "Απενεργοποίηση"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_power_off.c
+msgid ""
+"   I will be\n"
+"waiting for\n"
+" you here..."
+msgstr ""
+" Θα σε\n"
+"περιμένω\n"
+" εδώ..."
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_power_off.c
+msgid "Power Off"
+msgstr "Κλείσιμο"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_power_off.c
+msgid "Turn Off Device?"
+msgstr "Απενεργοποίηση;"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot.c
+msgid "Firmware Upgrade"
+msgstr "Αναβάθμιση λογισμικού"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot.c
+msgid "Reboot Flipper"
+msgstr "Επανεκκίνηση Flipper"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot.c
+msgid "Reboot Type"
+msgstr "Τύπος επανεκκίνησης"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+msgid ""
+"May help with some firmware\n"
+" issues"
+msgstr ""
+"Λύνει κάποια προβλήματα\n"
+"του λογισμικού"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+msgid ""
+"Needed for device maintenance\n"
+"or firmware upgrades"
+msgstr ""
+"Χρειάζεται για συντήρηση\n"
+"ή αναβάθμιση λογισμικού"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+msgid "Reboot Flipper?"
+msgstr "Επανεκκίνηση Flipper;"
+
+#: applications/settings/power_settings_app/scenes/power_settings_scene_reboot_confirm.c
+msgid "Reboot to DFU Mode?"
+msgstr "Εκκίνηση σε DFU;"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Charged!"
+msgstr "Φορτίστηκε!"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Charging at"
+msgstr "Φόρτιση με"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Consumption is"
+msgstr "Κατανάλωση"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Limited to"
+msgstr "Όριο"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Napping..."
+msgstr "Υπνάκος..."
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Oh no!"
+msgstr "Ωχ, όχι!"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Om-nom-nom!"
+msgstr "Μιαμ-μιαμ!"
+
+#: applications/settings/power_settings_app/views/battery_info.c
+msgid "Yummy!"
+msgstr "Νόστιμο!"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark.c
+msgid "Benchmarking..."
+msgstr "Μέτρηση..."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Ok"
+msgstr "ΟΚ"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark.c
+msgid "Preparing Data..."
+msgstr "Προετοιμασία..."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "SD Card Not Mounted"
+msgstr "Μη ενεργή κάρτα SD"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid ""
+"Try to reinsert\n"
+"or format SD\n"
+"card."
+msgstr ""
+"Βάλ' την ξανά\n"
+"ή κάνε\n"
+"μορφοποίηση."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+msgid "Benchmark"
+msgstr "Μέτρηση"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+msgid "Benchmark SD Card?"
+msgstr "Μέτρηση κάρτας SD;"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_benchmark_confirm.c
+msgid ""
+"SD will be tested in SPI\n"
+"mode. Learn more:\n"
+"r.flipper.net/sd_test"
+msgstr ""
+"Δοκιμή της κάρτας μέσω\n"
+"SPI. Περισσότερα:\n"
+"r.flipper.net/sd_test"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_factory_reset.c
+msgid "%ld presses left"
+msgstr "Ακόμη %ld πατήματα"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_factory_reset.c
+msgid "Confirm Factory Reset?"
+msgstr "Πλήρης επαναφορά;"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_factory_reset.c
+msgid ""
+"Internal storage will be erased\n"
+"data and settings will be lost!"
+msgstr ""
+"Η εσωτερική μνήμη θα σβηστεί\n"
+"μαζί με τις ρυθμίσεις!"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+msgid "All data will be lost!"
+msgstr "Θα χαθούν όλα τα δεδομένα!"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+msgid "Format"
+msgstr "Μορφοπ."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_format_confirm.c
+msgid "Format SD Card?"
+msgstr "Μορφοποίηση SD;"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_formatting.c
+msgid "Cannot Format SD Card"
+msgstr "Η μορφοποίηση απέτυχε"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_formatting.c
+msgid "Formatted"
+msgstr "Έτοιμη"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_formatting.c
+msgid "Formatting..."
+msgstr "Περίμενε..."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_internal_info.c
+msgid "Internal Storage Error"
+msgstr "Σφάλμα μνήμης"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_internal_info.c
+msgid ""
+"Name: %s\n"
+"Type: Virtual\n"
+"Total: %lu KiB\n"
+"Free: %lu KiB"
+msgstr ""
+"Όνομα: %s\n"
+"Τύπος: εικονικός\n"
+"Σύνολο: %lu KiB\n"
+"Ελεύθερα: %lu KiB"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Free: %lu GiB\n"
+msgstr "Ελεύθερα: %lu GiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Free: %lu KiB\n"
+msgstr "Ελεύθερα: %lu KiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Free: %lu MiB\n"
+msgstr "Ελεύθερα: %lu MiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid ""
+"Label: %s\n"
+"Type: %s\n"
+msgstr ""
+"Ετικέτα: %s\n"
+"Τύπος: %s\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Total: %lu GiB\n"
+msgstr "Σύνολο: %lu GiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Total: %lu KiB\n"
+msgstr "Σύνολο: %lu KiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_sd_info.c
+msgid "Total: %lu MiB\n"
+msgstr "Σύνολο: %lu MiB\n"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_start.c
+msgid "Mount SD Card"
+msgstr "Σύνδεση κάρτας SD"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_start.c
+#: applications/settings/storage_settings/storage_settings.c
+msgid "Unmount SD Card"
+msgstr "Αποσύνδεση κάρτας SD"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid "Mount"
+msgstr "Σύνδεση"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid "Mount SD Card?"
+msgstr "Σύνδεση κάρτας SD;"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid ""
+"SD card will be\n"
+"unavailable"
+msgstr ""
+"Η κάρτα SD δεν θα\n"
+"είναι διαθέσιμη"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid ""
+"This may turn off power\n"
+"for external modules"
+msgstr ""
+"Μπορεί να κοπεί το ρεύμα\n"
+"σε εξωτερικές μονάδες"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid "Unmount"
+msgstr "Αποσύνδεση"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmount_confirm.c
+msgid "Unmount SD Card?"
+msgstr "Αποσύνδεση SD;"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid "Cannot Mount SD Card"
+msgstr "Η σύνδεση SD απέτυχε"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid "Cannot Unmount SD Card"
+msgstr "Η SD δεν αποσυνδέεται"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid ""
+"Flipper can use\n"
+"SD card now."
+msgstr ""
+"Το Flipper τώρα\n"
+"βλέπει την κάρτα."
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid "SD Card Mounted"
+msgstr "Η κάρτα συνδέθηκε"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid "SD Card Unmounted"
+msgstr "Η SD αποσυνδέθηκε"
+
+#: applications/settings/storage_settings/scenes/storage_settings_scene_unmounted.c
+msgid ""
+"You can remove\n"
+"SD card now."
+msgstr ""
+"Μπορείς να\n"
+"βγάλεις την SD."
+
+#: applications/settings/storage_settings/storage_settings.c
+msgid "About Internal Storage"
+msgstr "Εσωτερική μνήμη"
+
+#: applications/settings/storage_settings/storage_settings.c
+msgid "About SD Card"
+msgstr "Στοιχεία κάρτας SD"
+
+#: applications/settings/storage_settings/storage_settings.c
+msgid "Benchmark SD Card"
+msgstr "Μέτρηση κάρτας SD"
+
+#: applications/settings/storage_settings/storage_settings.c
+msgid "Factory Reset"
+msgstr "Πλήρης επαναφορά"
+
+#: applications/settings/storage_settings/storage_settings.c
+msgid "Format SD Card"
+msgstr "Μορφοποίηση κάρτας SD"
+
+#: applications/settings/system/application.fam
+msgid "System"
+msgstr "Σύστημα"
+
+#: applications/settings/system/system_settings.c
+msgid "Date Format"
+msgstr "Ημερομηνία"
+
+#: applications/settings/system/system_settings.c
+msgid "Default"
+msgstr "Προεπ."
+
+#: applications/settings/system/system_settings.c
+msgid "Detailed"
+msgstr "Αναλυτ."
+
+#: applications/settings/system/system_settings.c
+msgid "File Naming"
+msgstr "Ονόματα"
+
+#: applications/settings/system/system_settings.c
+msgid "Hand Orient"
+msgstr "Χέρι"
+
+#: applications/settings/system/system_settings.c
+msgid "Imperial"
+msgstr "Βρετ."
+
+#: applications/settings/system/system_settings.c
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: applications/settings/system/system_settings.c
+msgid "Lefty"
+msgstr "Αριστερό"
+
+#: applications/settings/system/system_settings.c
+msgid "Legacy"
+msgstr "Παλιός"
+
+#: applications/settings/system/system_settings.c
+msgid "Log Baud Rate"
+msgstr "Ταχύτητα log"
+
+#: applications/settings/system/system_settings.c
+msgid "Log Device"
+msgstr "Συσκευή log"
+
+#: applications/settings/system/system_settings.c
+msgid "Log Level"
+msgstr "Επίπεδο log"
+
+#: applications/settings/system/system_settings.c
+msgid "Metric"
+msgstr "Μετρικές"
+
+#: applications/settings/system/system_settings.c
+msgid "Righty"
+msgstr "Δεξί"
+
+#: applications/settings/system/system_settings.c
+msgid "Sleep Method"
+msgstr "Τρόπος ύπνου"
+
+#: applications/settings/system/system_settings.c
+msgid "Time Format"
+msgstr "Μορφή ώρας"
+
+#: applications/settings/system/system_settings.c
+msgid "Units"
+msgstr "Μονάδες"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+msgid "Bluetooth Unpairing"
+msgstr "Διαγραφή σύζευξης"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_keyboard.c
+msgid "Keyboard"
+msgstr "Πλήκτρα"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_keynote.c
+msgid "Keynote"
+msgstr "Σλάιντ"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+msgid "Keynote Vertical"
+msgstr "Σλάιντ (όρθια)"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_media.c
+msgid "Media"
+msgstr "Πολυμέσα"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_mouse.c
+msgid "Mouse"
+msgstr "Ποντίκι"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_mouse_clicker.c
+msgid "Mouse Clicker"
+msgstr "Αυτόματα κλικ"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+#: applications/system/hid_app/views/hid_mouse_jiggler.c
+msgid "Mouse Jiggler"
+msgstr "Κούνημα ποντικιού"
+
+#: applications/system/hid_app/scenes/hid_scene_start.c
+msgid "TikTok Controller"
+msgstr "Χειριστήριο TikTok"
+
+#: applications/system/hid_app/scenes/hid_scene_unpair.c
+msgid "Unpair the Device?"
+msgstr "Διαγραφή σύζευξης;"
+
+#: applications/system/hid_app/views/hid_keyboard.c
+msgid "Waiting for Connection..."
+msgstr "Αναμονή σύνδεσης..."
+
+#: applications/system/hid_app/views/hid_keyboard.c
+#: applications/system/hid_app/views/hid_keynote.c
+msgctxt "header"
+msgid "Hold to exit"
+msgstr ""
+"Κράτα:\n"
+"έξοδος"
+
+#: applications/system/hid_app/views/hid_keynote.c
+msgid "Space"
+msgstr "Κενό"
+
+#: applications/system/hid_app/views/hid_media.c
+#: applications/system/hid_app/views/hid_mouse.c
+#: applications/system/hid_app/views/hid_tiktok.c
+msgid "Hold to exit"
+msgstr "Κράτα: έξοδος"
+
+#: applications/system/hid_app/views/hid_mouse.c
+msgid "Selecting..."
+msgstr "Επιλογή..."
+
+#: applications/system/js_app/js_modules.c
+msgid "Outdated Firmware"
+msgstr "Παλιό λογισμικό"
+
+#: applications/system/js_app/js_modules.c
+msgid "Outdated Script"
+msgstr "Παλιό script"
+
+#: applications/system/js_app/js_modules.c
+msgid "Run anyway"
+msgstr "Εκτέλεση"
+
+#: applications/system/js_app/js_modules.c
+msgid ""
+"This script may not\n"
+"work as expected"
+msgstr ""
+"Το script ίσως δεν\n"
+"δουλέψει σωστά"
+
+#: applications/system/js_app/js_modules.c
+msgid "Unsupported Feature"
+msgstr "Μη συμβατή λειτουργία"
+
+#: applications/system/snake_game/snake_game.c
+msgid "Game Over"
+msgstr "Τέλος"
+
+#: applications/system/snake_game/snake_game.c
+msgid "Score: %u"
+msgstr "Σκορ: %u"
+
+#: applications/system/updater/scenes/updater_scene_loadcfg.c
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+#: applications/system/updater/scenes/updater_scene_loadcfg.c
+msgid "Invalid manifest"
+msgstr "Άκυρη περιγραφή"
+
+#: applications/system/updater/scenes/updater_scene_loadcfg.c
+msgid "Update"
+msgstr "Ενημέρωση"
+
+#: applications/system/updater/util/update_task.c
+msgid "Backing up configuration"
+msgstr "Αντίγραφο ρυθμίσεων"
+
+#: applications/system/updater/util/update_task.c
+msgid "Checking DFU file"
+msgstr "Έλεγχος αρχείου DFU"
+
+#: applications/system/updater/util/update_task.c
+msgid "Checking radio FW"
+msgstr "Έλεγχος ραδιοφώνου"
+
+#: applications/system/updater/util/update_task.c
+msgid "Cleaning up directories"
+msgstr "Καθαρισμός φακέλων"
+
+#: applications/system/updater/util/update_task.c
+msgid "Cleaning up files"
+msgstr "Καθαρισμός αρχείων"
+
+#: applications/system/updater/util/update_task.c
+msgid "Core 2 busy"
+msgstr "Ο Core 2 απασχολείται"
+
+#: applications/system/updater/util/update_task.c
+msgid "Extracting resources"
+msgstr "Αποσυμπίεση αρχείων"
+
+#: applications/system/updater/util/update_task.c
+msgid "Installing radio FW"
+msgstr "Εγκατάσταση ραδιοφώνου"
+
+#: applications/system/updater/util/update_task.c
+msgid "Installing splashscreen"
+msgstr "Εικόνα εκκίνησης"
+
+#: applications/system/updater/util/update_task.c
+msgid "Loading update manifest"
+msgstr "Φόρτωση περιγραφής"
+
+#: applications/system/updater/util/update_task.c
+msgid "OB, report"
+msgstr "OB, ανάφερέ το"
+
+#: applications/system/updater/util/update_task.c
+msgid "Restarting..."
+msgstr "Επανεκκίνηση..."
+
+#: applications/system/updater/util/update_task.c
+msgid "Restoring configuration"
+msgstr "Επαναφορά ρυθμίσεων"
+
+#: applications/system/updater/util/update_task.c
+msgid "Uninstalling radio FW"
+msgstr "Αφαίρεση ραδιοφώνου"
+
+#: applications/system/updater/util/update_task.c
+msgid "Unknown error"
+msgstr "Άγνωστο σφάλμα"
+
+#: applications/system/updater/util/update_task.c
+msgid "Validating flash"
+msgstr "Επαλήθευση flash"
+
+#: applications/system/updater/util/update_task.c
+msgid "Validating opt. bytes"
+msgstr "Έλεγχος option bytes"
+
+#: applications/system/updater/util/update_task.c
+msgid "Writing flash"
+msgstr "Εγγραφή μνήμης flash"
+
+#: applications/system/updater/util/update_task.c
+msgid "Writing radio FW"
+msgstr "Εγγραφή ραδιοφώνου"
+
+#: applications/system/updater/views/updater_main.c
+msgid "UPDATING"
+msgstr "ΕΝΗΜΕΡΩΣΗ"
+
+#: applications/system/updater/views/updater_main.c
+msgid "Update Failed!"
+msgstr "Αποτυχία!"
+
+#: applications/system/updater/views/updater_main.c
+msgid "Waiting for SD card"
+msgstr "Αναμονή κάρτας SD"
+
+#: applications/system/updater/views/updater_main.c
+msgid "to retry, hold       to abort"
+msgstr "ξανά, κράτα        έξοδος"

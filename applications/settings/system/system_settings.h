@@ -16,3 +16,7 @@ typedef struct {
 typedef enum {
     SystemSettingsViewVarItemList,
 } SystemSettingsView;
+
+typedef enum {
+    SystemSettingsCustomEventLanguageChanged,
+} SystemSettingsCustomEvent;

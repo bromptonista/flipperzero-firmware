@@ -8,6 +8,13 @@
 extern "C" {
 #endif
 
+/** Interface languages. The value is saved in settings, do not reorder. */
+typedef enum {
+    LocaleLanguageEnglish = 0, /**< English, no translation */
+    LocaleLanguageGreek = 1, /**< Greek */
+    LocaleLanguageCount, /**< Amount of languages, not a language */
+} LocaleLanguage;
+
 typedef enum {
     LocaleMeasurementUnitsMetric = 0, /**< Metric measurement units */
     LocaleMeasurementUnitsImperial = 1, /**< Imperial measurement units */
@@ -23,6 +30,50 @@ typedef enum {
     LocaleDateFormatMDY = 1, /**< Month/Day/Year */
     LocaleDateFormatYMD = 2, /**< Year/Month/Day */
 } LocaleDateFormat;
+
+/** Get interface language
+ *
+ * @return     The interface language.
+ */
+LocaleLanguage locale_get_language(void);
+
+/** Set interface language
+ *
+ * @param[in]  language  The interface language
+ */
+void locale_set_language(LocaleLanguage language);
+
+/** Get language name, written in the language itself
+ *
+ * @param[in]  language  The language
+ *
+ * @return     The language name.
+ */
+const char* locale_get_language_name(LocaleLanguage language);
+
+/** Translate text to the interface language
+ *
+ * Use it for fixed labels only. File names, data and identifiers must be shown as they are.
+ *
+ * @param[in]  text  English text, may contain printf placeholders
+ *
+ * @return     Translated text with static lifetime, or the same pointer if there is no translation.
+ */
+const char* locale_tr(const char* text) __attribute__((format_arg(1)));
+
+/** Translate text that needs different translations in different places
+ *
+ * Same as msgctxt of gettext.
+ *
+ * @param      context  string literal, short description of the place
+ * @param      text     string literal, English text
+ *
+ * @return     Translated text, or English text if there is no translation.
+ */
+#define locale_tr_ctx(context, text) locale_tr_context(context "\004" text)
+
+/** Implementation of locale_tr_ctx(), do not use directly */
+const char* locale_tr_context(const char* context_and_text);
 
 /** Get Locale measurement units
  *

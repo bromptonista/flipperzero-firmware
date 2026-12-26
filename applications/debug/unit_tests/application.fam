@@ -183,6 +183,14 @@ App(
 )
 
 App(
+    appid="test_locale",
+    sources=["tests/common/*.c", "tests/locale/*.c"],
+    apptype=FlipperAppType.PLUGIN,
+    entry_point="get_api",
+    requires=["unit_tests"],
+)
+
+App(
     appid="test_float_tools",
     sources=["tests/common/*.c", "tests/float_tools/*.c"],
     apptype=FlipperAppType.PLUGIN,

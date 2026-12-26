@@ -55,6 +55,9 @@ typedef enum {
     FuriHalRtcRegisterMAX, /**< Service value, do not use */
 } FuriHalRtcRegister;
 
+/** Maximum language index */
+#define FURI_HAL_RTC_LOCALE_LANGUAGE_MAX (0xFU)
+
 typedef enum {
     FuriHalRtcLocaleUnitsMetric = 0x0, /**< Metric measurement units */
     FuriHalRtcLocaleUnitsImperial = 0x1, /**< Imperial measurement units */
@@ -218,6 +221,19 @@ void furi_hal_rtc_set_locale_units(FuriHalRtcLocaleUnits value);
  * @return     The RTC Locale Units.
  */
 FuriHalRtcLocaleUnits furi_hal_rtc_get_locale_units(void);
+
+/** Set RTC Locale Language
+ *
+ * @param[in]  value  Language index, up to FURI_HAL_RTC_LOCALE_LANGUAGE_MAX. See LocaleLanguage in
+ *                    locale.h
+ */
+void furi_hal_rtc_set_locale_language(uint8_t value);
+
+/** Get RTC Locale Language
+ *
+ * @return     Language index
+ */
+uint8_t furi_hal_rtc_get_locale_language(void);
 
 /** Set RTC Locale Time Format
  *

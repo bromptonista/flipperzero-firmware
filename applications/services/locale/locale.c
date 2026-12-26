@@ -1,6 +1,65 @@
-#include "locale.h"
+#include "locale_i.h"
 
 #define TAG "LocaleSrv"
+
+static const struct {
+    const char* name;
+    const LocaleTranslation* translation;
+} locale_languages[LocaleLanguageCount] = {
+    [LocaleLanguageEnglish] = {"English", NULL},
+    [LocaleLanguageGreek] = {"Ελληνικά", &locale_translation_el},
+};
+
+_Static_assert(
+    LocaleLanguageCount <= FURI_HAL_RTC_LOCALE_LANGUAGE_MAX + 1,
+    "Too many languages for RTC register");
+
+LocaleLanguage locale_get_language(void) {
+    // Setting could have been saved by a firmware that has more languages
+    const uint8_t language = furi_hal_rtc_get_locale_language();
+    return (language < LocaleLanguageCount) ? (LocaleLanguage)language : LocaleLanguageEnglish;
+}
+
+void locale_set_language(LocaleLanguage language) {
+    furi_check(language < LocaleLanguageCount);
+    furi_hal_rtc_set_locale_language(language);
+}
+
+const char* locale_get_language_name(LocaleLanguage language) {
+    furi_check(language < LocaleLanguageCount);
+    return locale_languages[language].name;
+}
+
+const char* locale_tr(const char* text) {
+    const LocaleTranslation* translation = locale_languages[locale_get_language()].translation;
+    if(!translation || !text) return text;
+
+    // 32 bit FNV-1a, must match scripts/translate.py
+    uint32_t hash = 0x811C9DC5;
+    for(const char* c = text; *c; c++) {
+        hash = (hash ^ (uint8_t)*c) * 0x01000193;
+    }
+
+    size_t left = 0;
+    size_t right = translation->count;
+    while(left < right) {
+        const size_t middle = (left + right) / 2;
+        if(translation->hashes[middle] < hash) {
+            left = middle + 1;
+        } else {
+            right = middle;
+        }
+    }
+
+    if(left == translation->count || translation->hashes[left] != hash) return text;
+    return &translation->text[translation->offsets[left]];
+}
+
+const char* locale_tr_context(const char* context_and_text) {
+    const char* translated = locale_tr(context_and_text);
+    if(translated != context_and_text) return translated;
+    return strchr(context_and_text, '\004') + 1;
+}
 
 LocaleMeasurementUnits locale_get_measurement_unit(void) {
     return (LocaleMeasurementUnits)furi_hal_rtc_get_locale_units();
