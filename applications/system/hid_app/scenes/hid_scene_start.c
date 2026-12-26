@@ -1,6 +1,8 @@
 #include "../hid.h"
 #include "../views.h"
 
+#include <locale/locale.h>
+
 enum HidSubmenuIndex {
     HidSubmenuIndexKeynote,
     HidSubmenuIndexKeynoteVertical,
@@ -22,43 +24,59 @@ static void hid_scene_start_submenu_callback(void* context, uint32_t index) {
 void hid_scene_start_on_enter(void* context) {
     Hid* app = context;
     submenu_add_item(
-        app->submenu, "Keynote", HidSubmenuIndexKeynote, hid_scene_start_submenu_callback, app);
+        app->submenu,
+        locale_tr("Keynote"),
+        HidSubmenuIndexKeynote,
+        hid_scene_start_submenu_callback,
+        app);
     submenu_add_item(
         app->submenu,
-        "Keynote Vertical",
+        locale_tr("Keynote Vertical"),
         HidSubmenuIndexKeynoteVertical,
         hid_scene_start_submenu_callback,
         app);
     submenu_add_item(
-        app->submenu, "Keyboard", HidSubmenuIndexKeyboard, hid_scene_start_submenu_callback, app);
+        app->submenu,
+        locale_tr("Keyboard"),
+        HidSubmenuIndexKeyboard,
+        hid_scene_start_submenu_callback,
+        app);
     submenu_add_item(
-        app->submenu, "Media", HidSubmenuIndexMedia, hid_scene_start_submenu_callback, app);
+        app->submenu,
+        locale_tr("Media"),
+        HidSubmenuIndexMedia,
+        hid_scene_start_submenu_callback,
+        app);
     submenu_add_item(
-        app->submenu, "Mouse", HidSubmenuIndexMouse, hid_scene_start_submenu_callback, app);
+        app->submenu,
+        locale_tr("Mouse"),
+        HidSubmenuIndexMouse,
+        hid_scene_start_submenu_callback,
+        app);
 #ifdef HID_TRANSPORT_BLE
     submenu_add_item(
         app->submenu,
-        "TikTok Controller",
+        locale_tr("TikTok Controller"),
         HidSubmenuIndexTikTok,
         hid_scene_start_submenu_callback,
         app);
 #endif
     submenu_add_item(
         app->submenu,
-        "Mouse Clicker",
+        locale_tr("Mouse Clicker"),
         HidSubmenuIndexMouseClicker,
         hid_scene_start_submenu_callback,
         app);
     submenu_add_item(
         app->submenu,
-        "Mouse Jiggler",
+        locale_tr("Mouse Jiggler"),
         HidSubmenuIndexMouseJiggler,
         hid_scene_start_submenu_callback,
         app);
 #ifdef HID_TRANSPORT_BLE
     submenu_add_item(
         app->submenu,
-        "Bluetooth Unpairing",
+        locale_tr("Bluetooth Unpairing"),
         HidSubmenuIndexRemovePairing,
         hid_scene_start_submenu_callback,
         app);

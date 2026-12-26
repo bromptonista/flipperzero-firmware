@@ -5,6 +5,8 @@
 #include "desktop_settings_scene.h"
 #include "desktop_settings_scene_i.h"
 
+#include <locale/locale.h>
+
 enum QuickAppsSubmenuIndex {
     QuickAppsSubmenuIndexFavoriteLeftClick,
     QuickAppsSubmenuIndexFavoriteRightClick,
@@ -34,63 +36,63 @@ void desktop_settings_scene_quick_apps_direction_menu_on_enter(void* context) {
     if(favorite_id == SCENE_STATE_SET_FAVORITE_APP) {
         submenu_add_item(
             submenu,
-            "Left - Press",
+            locale_tr("Left - Press"),
             QuickAppsSubmenuIndexFavoriteLeftClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Right - Press",
+            locale_tr("Right - Press"),
             QuickAppsSubmenuIndexFavoriteRightClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Left - Hold",
+            locale_tr("Left - Hold"),
             QuickAppsSubmenuIndexFavoriteLeftHold,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Right - Hold",
+            locale_tr("Right - Hold"),
             QuickAppsSubmenuIndexFavoriteRightHold,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
-        submenu_set_header(app->submenu, "Default Mode");
+        submenu_set_header(app->submenu, locale_tr("Default Mode"));
     } else {
         submenu_add_item(
             submenu,
-            "Left - Press",
+            locale_tr("Left - Press"),
             QuickAppsSubmenuIndexDummyLeftClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Right - Press",
+            locale_tr("Right - Press"),
             QuickAppsSubmenuIndexDummyRightClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Down - Press",
+            locale_tr("Down - Press"),
             QuickAppsSubmenuIndexDummyDownClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
         submenu_add_item(
             submenu,
-            "Middle - Press",
+            locale_tr("Middle - Press"),
             QuickAppsSubmenuIndexDummyMiddleClick,
             desktop_settings_scene_quick_apps_direction_menu_submenu_callback,
             app);
 
-        submenu_set_header(app->submenu, "Dummy Mode");
+        submenu_set_header(app->submenu, locale_tr("Dummy Mode"));
     }
 
     submenu_set_selected_item(app->submenu, app->quick_apps_direction_menu_idx);

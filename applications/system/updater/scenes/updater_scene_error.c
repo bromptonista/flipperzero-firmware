@@ -1,6 +1,7 @@
 #include "../updater_i.h"
 #include "updater_scene.h"
 #include <update_util/update_operation.h>
+#include <locale/locale.h>
 
 void updater_scene_error_callback(GuiButtonType result, InputType type, void* context) {
     furi_assert(context);
@@ -19,10 +20,14 @@ void updater_scene_error_on_enter(void* context) {
     Updater* updater = (Updater*)context;
 
     widget_add_button_element(
-        updater->widget, GuiButtonTypeLeft, "Exit", updater_scene_error_callback, updater);
+        updater->widget,
+        GuiButtonTypeLeft,
+        locale_tr("Exit"),
+        updater_scene_error_callback,
+        updater);
 
     widget_add_string_multiline_element(
-        updater->widget, 64, 13, AlignCenter, AlignCenter, FontPrimary, "Error");
+        updater->widget, 64, 13, AlignCenter, AlignCenter, FontPrimary, locale_tr("Error"));
 
     widget_add_string_multiline_element(
         updater->widget,

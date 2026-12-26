@@ -9,6 +9,8 @@
 #include "../updater_i.h"
 #include "updater_main.h"
 
+#include <locale/locale.h>
+
 struct UpdaterMainView {
     View* view;
     ViewDispatcher* view_dispatcher;
@@ -82,18 +84,18 @@ static void updater_main_draw_callback(Canvas* canvas, void* _model) {
 
     if(model->failed) {
         canvas_draw_icon(canvas, 2, 22, &I_Warning_30x23);
-        canvas_draw_str_aligned(canvas, 40, 9, AlignLeft, AlignTop, "Update Failed!");
+        canvas_draw_str_aligned(canvas, 40, 9, AlignLeft, AlignTop, locale_tr("Update Failed!"));
         canvas_set_font(canvas, FontSecondary);
 
         elements_multiline_text_aligned(
             canvas, 75, 26, AlignCenter, AlignTop, furi_string_get_cstr(model->status));
 
         canvas_draw_str_aligned(
-            canvas, 18, 55, AlignLeft, AlignTop, "to retry, hold       to abort");
+            canvas, 18, 55, AlignLeft, AlignTop, locale_tr("to retry, hold       to abort"));
         canvas_draw_icon(canvas, 7, 54, &I_Ok_btn_9x9);
         canvas_draw_icon(canvas, 75, 55, &I_Pin_back_arrow_10x8);
     } else {
-        canvas_draw_str_aligned(canvas, 55, 14, AlignLeft, AlignTop, "UPDATING");
+        canvas_draw_str_aligned(canvas, 55, 14, AlignLeft, AlignTop, locale_tr("UPDATING"));
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str_aligned(
             canvas, 64, 51, AlignCenter, AlignTop, furi_string_get_cstr(model->status));
@@ -111,7 +113,7 @@ UpdaterMainView* updater_main_alloc(void) {
     with_view_model(
         main_view->view,
         UpdaterProgressModel * model,
-        { model->status = furi_string_alloc_set("Waiting for SD card"); },
+        { model->status = furi_string_alloc_set(locale_tr("Waiting for SD card")); },
         true);
 
     view_set_context(main_view->view, main_view);

@@ -9,6 +9,8 @@
 
 #include "desktop_settings_view_pin_setup_howto2.h"
 
+#include <locale/locale.h>
+
 struct DesktopSettingsViewPinSetupHowto2 {
     View* view;
     DesktopSettingsViewPinSetupHowto2Callback cancel_callback;
@@ -27,12 +29,12 @@ static void desktop_settings_view_pin_setup_howto2_draw(Canvas* canvas, void* mo
         0,
         AlignCenter,
         AlignTop,
-        "Forgotten PIN can only be\n"
-        "reset with entire device.\n"
-        "Read docs How to reset PIN.");
+        locale_tr("Forgotten PIN can only be\n"
+                  "reset with entire device.\n"
+                  "Read docs How to reset PIN."));
 
-    elements_button_right(canvas, "OK");
-    elements_button_left(canvas, "Cancel");
+    elements_button_right(canvas, locale_tr("OK"));
+    elements_button_left(canvas, locale_tr("Cancel"));
 }
 
 static bool desktop_settings_view_pin_setup_howto2_input(InputEvent* event, void* context) {

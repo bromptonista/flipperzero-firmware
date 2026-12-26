@@ -10,6 +10,8 @@
 #include "../desktop_settings_app.h"
 #include "../desktop_settings_custom_event.h"
 
+#include <locale/locale.h>
+
 static void pin_error_back_callback(void* context) {
     furi_assert(context);
     DesktopSettingsApp* app = context;
@@ -34,14 +36,16 @@ void desktop_settings_scene_pin_error_on_enter(void* context) {
     uint32_t state =
         scene_manager_get_scene_state(app->scene_manager, DesktopSettingsAppScenePinError);
     if(state == SCENE_STATE_PIN_ERROR_MISMATCH) {
-        desktop_view_pin_input_set_label_primary(app->pin_input_view, 29, 8, "PIN mismatch!");
+        desktop_view_pin_input_set_label_primary(
+            app->pin_input_view, 29, 8, locale_tr("PIN mismatch!"));
     } else if(state == SCENE_STATE_PIN_ERROR_WRONG) {
-        desktop_view_pin_input_set_label_primary(app->pin_input_view, 35, 8, "Wrong PIN!");
+        desktop_view_pin_input_set_label_primary(
+            app->pin_input_view, 35, 8, locale_tr("Wrong PIN!"));
     } else {
         furi_crash();
     }
     desktop_view_pin_input_set_label_secondary(app->pin_input_view, 0, 8, NULL);
-    desktop_view_pin_input_set_label_button(app->pin_input_view, "Retry");
+    desktop_view_pin_input_set_label_button(app->pin_input_view, locale_tr("Retry"));
     desktop_view_pin_input_lock_input(app->pin_input_view);
     desktop_view_pin_input_set_pin(app->pin_input_view, &app->pincode_buffer);
 

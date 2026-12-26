@@ -6,6 +6,7 @@
 #include <dolphin/helpers/dolphin_state.h>
 
 #include <assets_icons.h>
+#include <locale/locale.h>
 
 #define MOODS_TOTAL  3
 #define BUTTHURT_MAX 3
@@ -36,19 +37,19 @@ static void input_callback(InputEvent* input, void* ctx) {
 static void render_callback(Canvas* canvas, void* ctx) {
     DolphinStats* stats = ctx;
 
-    char level_str[20];
-    char mood_str[32];
+    char level_str[32];
+    char mood_str[40];
     uint8_t mood = 0;
 
     if(stats->butthurt <= 4) {
         mood = 0;
-        snprintf(mood_str, 20, "Mood: Happy");
+        snprintf(mood_str, sizeof(mood_str), locale_tr("Mood: Happy"));
     } else if(stats->butthurt <= 9) {
         mood = 1;
-        snprintf(mood_str, 20, "Mood: Ok");
+        snprintf(mood_str, sizeof(mood_str), locale_tr("Mood: Ok"));
     } else {
         mood = 2;
-        snprintf(mood_str, 20, "Mood: Angry");
+        snprintf(mood_str, sizeof(mood_str), locale_tr("Mood: Angry"));
     }
 
     uint32_t xp_progress = 0;
@@ -76,8 +77,8 @@ static void render_callback(Canvas* canvas, void* ctx) {
     canvas_draw_line(canvas, 58, 44, 123, 44);
 
     const char* my_name = furi_hal_version_get_name_ptr();
-    snprintf(level_str, 20, "Level: %hu", stats->level);
-    canvas_draw_str(canvas, 58, 12, my_name ? my_name : "Unknown");
+    snprintf(level_str, sizeof(level_str), locale_tr("Level: %hu"), stats->level);
+    canvas_draw_str(canvas, 58, 12, my_name ? my_name : locale_tr("Unknown"));
     canvas_draw_str(canvas, 58, 26, mood_str);
     canvas_draw_str(canvas, 58, 40, level_str);
 

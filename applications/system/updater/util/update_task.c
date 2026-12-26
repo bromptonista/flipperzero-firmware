@@ -7,6 +7,7 @@
 #include <toolbox/path.h>
 #include <update_util/dfu_file.h>
 #include <update_util/update_operation.h>
+#include <locale/locale.h>
 
 #define TAG "UpdWorker"
 
@@ -227,7 +228,7 @@ static const char* update_task_get_error_message(UpdateTaskStage stage, uint8_t 
             return update_task_error_detail[i].descr;
         }
     }
-    return "Unknown error";
+    return locale_tr("Unknown error");
 }
 
 typedef struct {
@@ -323,7 +324,7 @@ void update_task_set_progress(UpdateTask* update_task, UpdateTaskStage stage, ui
                 update_task->state.stage,
                 update_task->state.stage_progress);
         } else {
-            furi_string_set(update_task->state.status, update_task_stage_descr[stage]);
+            furi_string_set(update_task->state.status, locale_tr(update_task_stage_descr[stage]));
         }
         /* Store stage update */
         update_task->state.stage = stage;

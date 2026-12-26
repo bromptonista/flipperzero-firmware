@@ -4,6 +4,8 @@
 #include "../desktop_settings_app.h"
 #include "desktop_settings_scene.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     DesktopSettingsPinSetup = 0,
     DesktopSettingsAutoLockDelay,
@@ -41,7 +43,7 @@ static void desktop_settings_scene_start_clock_enable_changed(VariableItem* item
     DesktopSettingsApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, clock_enable_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(clock_enable_text[index]));
     app->settings.display_clock = index;
 }
 
@@ -49,7 +51,7 @@ static void desktop_settings_scene_start_auto_lock_delay_changed(VariableItem* i
     DesktopSettingsApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, auto_lock_delay_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(auto_lock_delay_text[index]));
     app->settings.auto_lock_delay_ms = auto_lock_delay_value[index];
 }
 
@@ -60,11 +62,11 @@ void desktop_settings_scene_start_on_enter(void* context) {
     VariableItem* item;
     uint8_t value_index;
 
-    variable_item_list_add(variable_item_list, "PIN Setup", 1, NULL, NULL);
+    variable_item_list_add(variable_item_list, locale_tr("PIN Setup"), 1, NULL, NULL);
 
     item = variable_item_list_add(
         variable_item_list,
-        "Auto Lock Time",
+        locale_tr("Auto Lock Time"),
         AUTO_LOCK_DELAY_COUNT,
         desktop_settings_scene_start_auto_lock_delay_changed,
         app);
@@ -72,11 +74,11 @@ void desktop_settings_scene_start_on_enter(void* context) {
     value_index = value_index_uint32(
         app->settings.auto_lock_delay_ms, auto_lock_delay_value, AUTO_LOCK_DELAY_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, auto_lock_delay_text[value_index]);
+    variable_item_set_current_value_text(item, locale_tr(auto_lock_delay_text[value_index]));
 
     item = variable_item_list_add(
         variable_item_list,
-        "Show Clock",
+        locale_tr("Show Clock"),
         CLOCK_ENABLE_COUNT,
         desktop_settings_scene_start_clock_enable_changed,
         app);
@@ -84,11 +86,11 @@ void desktop_settings_scene_start_on_enter(void* context) {
     value_index =
         value_index_uint32(app->settings.display_clock, clock_enable_value, CLOCK_ENABLE_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, clock_enable_text[value_index]);
+    variable_item_set_current_value_text(item, locale_tr(clock_enable_text[value_index]));
 
-    variable_item_list_add(variable_item_list, "Set Quick Access Apps", 1, NULL, NULL);
+    variable_item_list_add(variable_item_list, locale_tr("Set Quick Access Apps"), 1, NULL, NULL);
 
-    variable_item_list_add(variable_item_list, "Happy Mode", 1, NULL, NULL);
+    variable_item_list_add(variable_item_list, locale_tr("Happy Mode"), 1, NULL, NULL);
 
     variable_item_list_set_enter_callback(
         variable_item_list, desktop_settings_scene_start_var_list_enter_callback, app);

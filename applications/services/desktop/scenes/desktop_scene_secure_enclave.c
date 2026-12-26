@@ -4,6 +4,8 @@
 #include "desktop_scene.h"
 #include "../desktop_i.h"
 
+#include <locale/locale.h>
+
 void desktop_scene_secure_enclave_callback(void* context) {
     Desktop* desktop = (Desktop*)context;
     view_dispatcher_send_custom_event(desktop->view_dispatcher, DesktopEnclaveExit);
@@ -16,11 +18,16 @@ void desktop_scene_secure_enclave_on_enter(void* context) {
     Popup* popup = desktop->popup;
     popup_set_context(popup, desktop);
     popup_set_header(
-        popup, "No Factory Keys Found", 64, 12 + STATUS_BAR_Y_SHIFT, AlignCenter, AlignBottom);
+        popup,
+        locale_tr("No Factory Keys Found"),
+        64,
+        12 + STATUS_BAR_Y_SHIFT,
+        AlignCenter,
+        AlignBottom);
     popup_set_text(
         popup,
-        "Secure Enclave is damaged.\n"
-        "Some apps will not work.",
+        locale_tr("Secure Enclave is damaged.\n"
+                  "Some apps will not work."),
         64,
         33 + STATUS_BAR_Y_SHIFT,
         AlignCenter,

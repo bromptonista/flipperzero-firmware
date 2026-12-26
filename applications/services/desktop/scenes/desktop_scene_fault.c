@@ -2,6 +2,8 @@
 
 #include "../desktop_i.h"
 
+#include <locale/locale.h>
+
 #define DesktopFaultEventExit 0x00FF00FF
 
 void desktop_scene_fault_callback(void* context) {
@@ -16,7 +18,7 @@ void desktop_scene_fault_on_enter(void* context) {
     popup_set_context(popup, desktop);
     popup_set_header(
         popup,
-        "Flipper crashed\n and was rebooted",
+        locale_tr("Flipper crashed\n and was rebooted"),
         64,
         14 + STATUS_BAR_Y_SHIFT,
         AlignCenter,

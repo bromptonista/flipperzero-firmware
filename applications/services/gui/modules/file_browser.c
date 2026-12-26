@@ -12,6 +12,7 @@
 #include <core/common_defines.h>
 #include <core/log.h>
 #include <m-array.h>
+#include <locale/locale.h>
 
 #define LIST_ITEMS   5u
 #define MAX_LEN_PX   110
@@ -581,7 +582,7 @@ static void browser_draw_list(Canvas* canvas, FileBrowserModel* model) {
             canvas_height(canvas) / 2,
             AlignCenter,
             AlignCenter,
-            "<Empty>");
+            locale_tr("<Empty>"));
     }
 
     furi_string_free(filename);

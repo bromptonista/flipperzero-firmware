@@ -9,6 +9,7 @@
 #include <toolbox/path.h>
 #include <flipper_application/flipper_application.h>
 #include <loader/firmware_api/firmware_api.h>
+#include <locale/locale.h>
 
 #define TAG "Loader"
 
@@ -69,9 +70,9 @@ static const LoaderError err_outdated_firmware =
     {"Outdated\nFirmware", "Update firmware", "err_07", &I_err_07};
 
 static void loader_dialog_prepare_and_show(DialogsApp* dialogs, const LoaderError* err) {
-    FuriString* header = furi_string_alloc_printf("Error: %s", err->error);
-    FuriString* text =
-        furi_string_alloc_printf("%s\nLearn more:\nr.flipper.net/%s", err->description, err->url);
+    FuriString* header = furi_string_alloc_printf(locale_tr("Error: %s"), locale_tr(err->error));
+    FuriString* text = furi_string_alloc_printf(
+        locale_tr("%s\nLearn more:\nr.flipper.net/%s"), locale_tr(err->description), err->url);
     DialogMessage* message = dialog_message_alloc();
 
     dialog_message_set_header(message, furi_string_get_cstr(header), 64, 0, AlignCenter, AlignTop);
@@ -99,11 +100,11 @@ static void loader_show_gui_error(
         const char* text = NULL;
         Storage* storage = furi_record_open(RECORD_STORAGE);
         if(storage_sd_status(storage) == FSE_OK) {
-            header = "Update needed";
-            text = "Update firmware\nto run this app";
+            header = locale_tr("Update needed");
+            text = locale_tr("Update firmware\nto run this app");
         } else {
-            header = "SD card needed";
-            text = "Install SD card\nto run this app";
+            header = locale_tr("SD card needed");
+            text = locale_tr("Install SD card\nto run this app");
         }
         furi_record_close(RECORD_STORAGE);
         dialog_message_set_header(message, header, 64, 3, AlignCenter, AlignTop);
@@ -136,22 +137,22 @@ static void loader_show_gui_error(
             break;
         case LoaderStatusErrorOutOfMemory:
             dialog_message_set_header(
-                message, "Error: Out of Memory", 64, 0, AlignCenter, AlignTop);
+                message, locale_tr("Error: Out of Memory"), 64, 0, AlignCenter, AlignTop);
             dialog_message_set_text(
                 message,
-                "Not enough RAM to run the\napp. Please reboot the device",
+                locale_tr("Not enough RAM to run the\napp. Please reboot the device"),
                 64,
                 13,
                 AlignCenter,
                 AlignTop);
-            dialog_message_set_buttons(message, NULL, NULL, "Reboot");
+            dialog_message_set_buttons(message, NULL, NULL, locale_tr("Reboot"));
             if(dialog_message_show(dialogs, message) == DialogMessageButtonRight) {
                 furi_hal_power_reset();
             }
             break;
         default:
             // Generic error
-            dialog_message_set_header(message, "Error", 64, 0, AlignCenter, AlignTop);
+            dialog_message_set_header(message, locale_tr("Error"), 64, 0, AlignCenter, AlignTop);
 
             furi_string_replace(error_message, "/ext/apps/", "");
             furi_string_replace(error_message, ", ", "\n");

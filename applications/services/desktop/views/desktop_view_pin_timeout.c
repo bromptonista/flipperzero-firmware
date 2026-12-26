@@ -5,6 +5,8 @@
 
 #include "desktop_view_pin_timeout.h"
 
+#include <locale/locale.h>
+
 struct DesktopViewPinTimeout {
     View* view;
     FuriTimer* timer;
@@ -57,11 +59,11 @@ static void desktop_view_pin_timeout_draw(Canvas* canvas, void* _model) {
     DesktopViewPinTimeoutModel* model = _model;
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 36, 31, "Wrong PIN!");
+    canvas_draw_str(canvas, 36, 31, locale_tr("Wrong PIN!"));
 
     canvas_set_font(canvas, FontSecondary);
-    char str[30] = {0};
-    snprintf(str, sizeof(str), "Timeout: %lus", model->time_left);
+    char str[48] = {0};
+    snprintf(str, sizeof(str), locale_tr("Timeout: %lus"), model->time_left);
     canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, str);
 }
 

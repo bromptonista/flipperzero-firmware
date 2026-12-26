@@ -5,6 +5,8 @@
 #include "../desktop_i.h"
 #include "desktop_view_lock_menu.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     DesktopLockMenuIndexLock,
     DesktopLockMenuIndexStealth,
@@ -57,18 +59,18 @@ void desktop_lock_menu_draw_callback(Canvas* canvas, void* model) {
         const char* str = NULL;
 
         if(i == DesktopLockMenuIndexLock) {
-            str = "Lock";
+            str = locale_tr("Lock");
         } else if(i == DesktopLockMenuIndexStealth) {
             if(m->stealth_mode) {
-                str = "Unmute";
+                str = locale_tr("Unmute");
             } else {
-                str = "Mute";
+                str = locale_tr("Mute");
             }
         } else if(i == DesktopLockMenuIndexDummy) { //-V547
             if(m->dummy_mode) {
-                str = "Default Mode";
+                str = locale_tr("Default Mode");
             } else {
-                str = "Dummy Mode";
+                str = locale_tr("Dummy Mode");
             }
         }
 

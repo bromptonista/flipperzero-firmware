@@ -1,5 +1,7 @@
 #include "../storage_settings.h"
 
+#include <locale/locale.h>
+
 static void storage_settings_scene_sd_info_dialog_callback(DialogExResult result, void* context) {
     StorageSettings* app = context;
 
@@ -20,33 +22,43 @@ void storage_settings_scene_sd_info_on_enter(void* context) {
 
     if(sd_status != FSE_OK) {
         dialog_ex_set_icon(dialog_ex, 83, 22, &I_WarningDolphinFlip_45x42);
-        dialog_ex_set_header(dialog_ex, "SD Card Not Mounted", 64, 3, AlignCenter, AlignTop);
+        dialog_ex_set_header(
+            dialog_ex, locale_tr("SD Card Not Mounted"), 64, 3, AlignCenter, AlignTop);
         dialog_ex_set_text(
-            dialog_ex, "Try to reinsert\nor format SD\ncard.", 3, 19, AlignLeft, AlignTop);
-        dialog_ex_set_center_button_text(dialog_ex, "Ok");
+            dialog_ex,
+            locale_tr("Try to reinsert\nor format SD\ncard."),
+            3,
+            19,
+            AlignLeft,
+            AlignTop);
+        dialog_ex_set_center_button_text(dialog_ex, locale_tr("Ok"));
     } else {
         furi_string_printf(
             app->text_string,
-            "Label: %s\nType: %s\n",
+            locale_tr("Label: %s\nType: %s\n"),
             sd_info.label,
             sd_api_get_fs_type_text(sd_info.fs_type));
 
         if(sd_info.kb_total < 1024) {
-            furi_string_cat_printf(app->text_string, "Total: %lu KiB\n", sd_info.kb_total);
+            furi_string_cat_printf(
+                app->text_string, locale_tr("Total: %lu KiB\n"), sd_info.kb_total);
         } else if(sd_info.kb_total < 1024 * 1024) {
-            furi_string_cat_printf(app->text_string, "Total: %lu MiB\n", sd_info.kb_total / 1024);
+            furi_string_cat_printf(
+                app->text_string, locale_tr("Total: %lu MiB\n"), sd_info.kb_total / 1024);
         } else {
             furi_string_cat_printf(
-                app->text_string, "Total: %lu GiB\n", sd_info.kb_total / (1024 * 1024));
+                app->text_string, locale_tr("Total: %lu GiB\n"), sd_info.kb_total / (1024 * 1024));
         }
 
         if(sd_info.kb_free < 1024) {
-            furi_string_cat_printf(app->text_string, "Free: %lu KiB\n", sd_info.kb_free);
+            furi_string_cat_printf(
+                app->text_string, locale_tr("Free: %lu KiB\n"), sd_info.kb_free);
         } else if(sd_info.kb_free < 1024 * 1024) {
-            furi_string_cat_printf(app->text_string, "Free: %lu MiB\n", sd_info.kb_free / 1024);
+            furi_string_cat_printf(
+                app->text_string, locale_tr("Free: %lu MiB\n"), sd_info.kb_free / 1024);
         } else {
             furi_string_cat_printf(
-                app->text_string, "Free: %lu GiB\n", sd_info.kb_free / (1024 * 1024));
+                app->text_string, locale_tr("Free: %lu GiB\n"), sd_info.kb_free / (1024 * 1024));
         }
 
         furi_string_cat_printf(
