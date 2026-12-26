@@ -121,7 +121,7 @@ size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
     size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
 
-    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+    if(canvas->fb.font == u8g2_font_haxrcorp4089_t_greek) {
         font_height += 1;
     }
 
@@ -157,11 +157,11 @@ void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
     u8g2_SetFontMode(&canvas->fb, 1);
     if(font == FontPrimary) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_helvB08_tr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_helvB08_t_greek);
     } else if(font == FontSecondary) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_haxrcorp4089_tr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_haxrcorp4089_t_greek);
     } else if(font == FontKeyboard) {
-        u8g2_SetFont(&canvas->fb, u8g2_font_profont11_mr);
+        u8g2_SetFont(&canvas->fb, u8g2_font_profont11_m_greek);
     } else if(font == FontBigNumbers) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont22_tn);
     } else {
