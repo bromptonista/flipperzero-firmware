@@ -44,11 +44,40 @@ static void text_box_center_center_secondary_110x44(Canvas* canvas) {
         true);
 }
 
+static void text_box_left_top_greek_128x64(Canvas* canvas) {
+    elements_text_box(
+        canvas,
+        0,
+        0,
+        128,
+        64,
+        AlignLeft,
+        AlignTop,
+        "\e#Ξεσκεπάζω\e# την ψυχοφθόρα βδελυγμία\nΆΈΉΊΌΎΏ άέήίόύώ ϊϋΐΰ ς\n\e*λπ ΛΠ νυ ιί ρη\e*",
+        false);
+}
+
+static void text_box_center_center_greek_long_110x44(Canvas* canvas) {
+    canvas_draw_frame(canvas, 4, 20, 110, 30);
+    elements_text_box(
+        canvas,
+        4,
+        20,
+        110,
+        30,
+        AlignCenter,
+        AlignCenter,
+        "Πολύυυυυυυυυυυυυυυυυυυυυυυ μεγάλο όνομα αρχείου που δεν χωράει",
+        true);
+}
+
 static void (*text_box_test_render[])(Canvas* canvas) = {
     text_box_center_top_secondary_128x22,
     text_box_right_bottom_bold_128x22,
     text_box_left_center_mixed_80x50,
     text_box_center_center_secondary_110x44,
+    text_box_left_top_greek_128x64,
+    text_box_center_center_greek_long_110x44,
 };
 
 typedef struct {

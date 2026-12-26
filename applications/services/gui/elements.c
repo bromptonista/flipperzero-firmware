@@ -1,4 +1,5 @@
 #include "elements.h"
+#include "utf8_i.h"
 #include <m-core.h>
 #include <assets_icons.h>
 #include <furi_hal_resources.h>
@@ -316,7 +317,16 @@ static size_t
         // reduce to 5 to be sure dash fit, and next line will be at least 5 symbols long
         if(excess_symbols_approximately > 0) {
             excess_symbols_approximately = MAX(excess_symbols_approximately, 5u);
-            result = text_size - excess_symbols_approximately - 1;
+            // always take two symbols at least: one of them can be replaced with the dash
+            uint16_t symbol;
+            size_t size_min = utf8_decode(text, &symbol);
+            if(size_min < text_size) size_min += utf8_decode(&text[size_min], &symbol);
+
+            if(text_size > size_min + excess_symbols_approximately + 1) {
+                result = utf8_align(text, text_size - excess_symbols_approximately - 1);
+            } else {
+                result = size_min;
+            }
         } else {
             result = text_size;
         }
@@ -365,7 +375,7 @@ void elements_multiline_text_aligned(
         } else if((y + font_height) > canvas_height(canvas)) {
             line = furi_string_alloc_printf("%.*s...\n", chars_fit, start);
         } else {
-            chars_fit -= 1; // account for the dash
+            chars_fit = utf8_previous(start, chars_fit); // account for the dash
             line = furi_string_alloc_printf("%.*s-\n", chars_fit, start);
         }
         canvas_draw_str_aligned(canvas, x, y, horizontal, vertical, furi_string_get_cstr(line));
@@ -639,7 +649,8 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     if(len_px > width) {
         width -= canvas_string_width(canvas, "...");
         do {
-            furi_string_left(string, furi_string_size(string) - 1);
+            furi_string_left(
+                string, utf8_previous(furi_string_get_cstr(string), furi_string_size(string)));
             len_px = canvas_string_width(canvas, furi_string_get_cstr(string));
         } while(len_px > width);
         furi_string_cat(string, "...");
@@ -666,24 +677,35 @@ void elements_scrollable_text_line(
         }
 
         // Calculate scroll size
-        size_t scroll_size = furi_string_size(line);
+        const char* text = furi_string_get_cstr(line);
+        size_t scroll_size = utf8_length(text);
         size_t right_width = 0;
-        for(size_t i = scroll_size; i > 0; i--) {
-            right_width += canvas_glyph_width(canvas, furi_string_get_char(line, i));
+        size_t offset = furi_string_size(line);
+        while(scroll_size > 0) {
+            uint16_t symbol;
+            utf8_decode(&text[offset], &symbol);
+            right_width += canvas_glyph_width(canvas, symbol);
             if(right_width > width) break;
+            offset = utf8_previous(text, offset);
             scroll_size--;
-            if(!scroll_size) break;
         }
         // Ensure that we have something to scroll
         if(scroll_size) {
             scroll_size += 3;
             scroll = scroll % scroll_size;
-            furi_string_right(line, scroll);
+            offset = 0;
+            while(scroll > 0 && text[offset]) {
+                uint16_t symbol;
+                offset += utf8_decode(&text[offset], &symbol);
+                scroll--;
+            }
+            furi_string_right(line, offset);
         }
 
         len_px = canvas_string_width(canvas, furi_string_get_cstr(line));
         while(len_px > width) {
-            furi_string_left(line, furi_string_size(line) - 1);
+            furi_string_left(
+                line, utf8_previous(furi_string_get_cstr(line), furi_string_size(line)));
             len_px = canvas_string_width(canvas, furi_string_get_cstr(line));
         }
 
@@ -773,13 +795,16 @@ void elements_text_box(
             }
             continue;
         }
-        if(text[i] != '\n') {
-            line_width += canvas_glyph_width(canvas, text[i]);
+        uint16_t symbol;
+        const size_t symbol_size = utf8_decode(&text[i], &symbol);
+        if(symbol != '\n') {
+            line_width += canvas_glyph_width(canvas, symbol);
         }
         // Process new line
         if(text[i] == '\n' || text[i] == '\0' || line_width > width) {
             if(line_width > width) {
-                line_width -= canvas_glyph_width(canvas, text[i--]);
+                line_width -= canvas_glyph_width(canvas, symbol);
+                i--;
                 line_len--;
             }
             if(text[i] == '\0') {
@@ -817,6 +842,9 @@ void elements_text_box(
             line_descender = font_params->descender;
             line_width = 0;
             line_len = 0;
+        } else {
+            i += symbol_size - 1;
+            line_len += symbol_size - 1;
         }
     }
 
@@ -881,28 +909,30 @@ void elements_text_box(
                     continue;
                 }
             }
+            uint16_t symbol;
+            j += utf8_decode(&line[i].text[j], &symbol) - 1;
+            const size_t symbol_width = canvas_glyph_width(canvas, symbol);
             if(inverse) {
                 canvas_draw_box(
                     canvas,
                     line[i].x - 1,
                     line[i].y - line[i].height - 1,
-                    canvas_glyph_width(canvas, line[i].text[j]) + 1,
+                    symbol_width + 1,
                     line[i].height + line[i].descender + 2);
                 canvas_invert_color(canvas);
-                canvas_draw_glyph(canvas, line[i].x, line[i].y, line[i].text[j]);
+                canvas_draw_glyph(canvas, line[i].x, line[i].y, symbol);
                 canvas_invert_color(canvas);
             } else {
                 if((i == line_num - 1) && strip_to_dots) {
-                    size_t next_symbol_width = canvas_glyph_width(canvas, line[i].text[j]);
-                    if((line[i].x + (int32_t)next_symbol_width + (int32_t)dots_width) >
+                    if((line[i].x + (int32_t)symbol_width + (int32_t)dots_width) >
                        (x + (int32_t)width)) {
                         canvas_draw_str(canvas, line[i].x, line[i].y, "...");
                         break;
                     }
                 }
-                canvas_draw_glyph(canvas, line[i].x, line[i].y, line[i].text[j]);
+                canvas_draw_glyph(canvas, line[i].x, line[i].y, symbol);
             }
-            line[i].x += canvas_glyph_width(canvas, line[i].text[j]);
+            line[i].x += symbol_width;
         }
     }
     canvas_set_font(canvas, FontSecondary);

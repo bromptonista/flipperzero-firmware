@@ -1,5 +1,6 @@
 #include "text_input.h"
 #include <gui/elements.h>
+#include <gui/utf8_i.h>
 #include <assets_icons.h>
 #include <furi.h>
 
@@ -149,7 +150,7 @@ static char char_to_uppercase(const char letter) {
 static void text_input_backspace_cb(TextInputModel* model) {
     uint8_t text_length = model->clear_default_text ? 1 : strlen(model->text_buffer);
     if(text_length > 0) {
-        model->text_buffer[text_length - 1] = 0;
+        model->text_buffer[utf8_previous(model->text_buffer, text_length)] = 0;
     }
 }
 
@@ -174,7 +175,8 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     while(text != 0 && canvas_string_width(canvas, text) > needed_string_width) {
-        text++;
+        uint16_t symbol;
+        text += utf8_decode(text, &symbol);
     }
 
     if(model->clear_default_text) {

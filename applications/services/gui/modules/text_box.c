@@ -1,6 +1,7 @@
 #include "text_box.h"
 #include <gui/canvas.h>
 #include <gui/elements.h>
+#include <gui/utf8_i.h>
 #include <furi.h>
 #include <stdint.h>
 
@@ -113,7 +114,8 @@ static void text_box_seek_next_line(Canvas* canvas, TextBoxModel* model) {
     size_t line_width = 0;
 
     while(!text_box_end_of_text_reached(model)) {
-        char symb = model->text[model->text_offset];
+        uint16_t symb;
+        const size_t symb_size = utf8_decode(&model->text[model->text_offset], &symb);
         if(symb == '\n') {
             model->text_offset++;
             break;
@@ -123,7 +125,7 @@ static void text_box_seek_next_line(Canvas* canvas, TextBoxModel* model) {
                 break;
             }
             line_width += glyph_width;
-            model->text_offset++;
+            model->text_offset += symb_size;
         }
     }
 }

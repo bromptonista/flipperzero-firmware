@@ -1,5 +1,6 @@
 #include "widget_element_i.h"
 #include <gui/elements.h>
+#include <gui/utf8_i.h>
 #include <m-array.h>
 
 #define WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET (4)
@@ -85,7 +86,10 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
         uint8_t line_width = 0;
         uint16_t char_i = 0;
         while(true) {
-            char next_char = furi_string_get_char(model->text, char_i++);
+            const char* next_text = &furi_string_get_cstr(model->text)[char_i];
+            uint16_t next_char;
+            const size_t next_char_size = utf8_decode(next_text, &next_char);
+            char_i += next_char_size;
             if(next_char == '\0') {
                 furi_string_push_back(line_tmp.text, '\0');
                 widget_element_text_scroll_add_line(element, &line_tmp);
@@ -104,13 +108,15 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
                 if(line_width > model->width) {
                     furi_string_push_back(line_tmp.text, '\0');
                     widget_element_text_scroll_add_line(element, &line_tmp);
-                    furi_string_right(model->text, char_i - 1);
+                    furi_string_right(model->text, char_i - next_char_size);
                     furi_string_reset(line_tmp.text);
                     total_height += params->leading_default - params->height;
                     reached_new_line = false;
                     break;
                 } else {
-                    furi_string_push_back(line_tmp.text, next_char);
+                    for(size_t i = 0; i < next_char_size; i++) {
+                        furi_string_push_back(line_tmp.text, next_text[i]);
+                    }
                 }
             }
         }
