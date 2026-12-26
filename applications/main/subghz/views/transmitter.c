@@ -3,6 +3,7 @@
 #include <assets_icons.h>
 #include <input/input.h>
 #include <gui/elements.h>
+#include <locale/locale.h>
 
 struct SubGhzViewTransmitter {
     View* view;
@@ -117,11 +118,11 @@ void subghz_view_transmitter_draw(Canvas* canvas, SubGhzViewTransmitterModel* mo
 
     if(model->show_button) {
         if(model->model_type == SubGhzViewTransmitterModelTypeInfo) {
-            elements_button_center(canvas, "Send");
-            elements_button_right(canvas, "Save");
+            elements_button_center(canvas, locale_tr("Send"));
+            elements_button_right(canvas, locale_tr_ctx("button", "Save"));
         } else {
             //default type SubGhzViewTransmitterModelTypeTx
-            subghz_view_transmitter_button_right(canvas, "Send");
+            subghz_view_transmitter_button_right(canvas, locale_tr("Send"));
         }
 
         if(model->device_type == SubGhzRadioDeviceTypeInternal) {

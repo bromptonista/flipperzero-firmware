@@ -1,5 +1,7 @@
 #include "../nfc_app_i.h"
 
+#include <locale/locale.h>
+
 #define NFC_SCENE_MF_ULTRALIGHT_C_KEYS_LIST_MAX (100)
 
 void nfc_scene_mf_ultralight_c_keys_list_submenu_callback(void* context, uint32_t index) {
@@ -16,7 +18,7 @@ void nfc_scene_mf_ultralight_c_keys_list_on_enter(void* context) {
         KeysDictModeOpenAlways,
         sizeof(MfUltralightC3DesAuthKey));
 
-    submenu_set_header(instance->submenu, "Select key to delete:");
+    submenu_set_header(instance->submenu, locale_tr("Select key to delete:"));
     FuriString* temp_str = furi_string_alloc();
 
     size_t dict_keys_num = keys_dict_get_total_keys(mf_ultralight_c_user_dict);

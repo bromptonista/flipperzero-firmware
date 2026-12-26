@@ -1,5 +1,7 @@
 #include "../nfc_app_i.h"
 
+#include <locale/locale.h>
+
 void nfc_scene_generate_info_widget_callback(GuiButtonType result, InputType type, void* context) {
     NfcApp* instance = context;
 
@@ -22,7 +24,11 @@ void nfc_scene_generate_info_on_enter(void* context) {
     // Setup dialog view
     Widget* widget = instance->widget;
     widget_add_button_element(
-        widget, GuiButtonTypeRight, "More", nfc_scene_generate_info_widget_callback, instance);
+        widget,
+        GuiButtonTypeRight,
+        locale_tr("More"),
+        nfc_scene_generate_info_widget_callback,
+        instance);
 
     // Create info text
     NfcDataGeneratorType type =

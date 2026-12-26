@@ -24,6 +24,7 @@
 
 #include <bit_lib.h>
 #include <toolbox/pretty_format.h>
+#include <locale/locale.h>
 
 #define TAG "NDEF"
 
@@ -347,7 +348,7 @@ static bool ndef_parse_uri(Ndef* ndef, size_t pos, size_t len) {
         if(strncmp(prepend, "http", 4) == 0) {
             type = "URL";
         } else if(strncmp(prepend, "tel:", 4) == 0) {
-            type = "Phone";
+            type = locale_tr("Phone");
             prepend = ""; // Not NULL to avoid schema check below, only want to hide it from output
         } else if(strncmp(prepend, "mailto:", 7) == 0) {
             type = "Mail";
@@ -362,7 +363,7 @@ static bool ndef_parse_uri(Ndef* ndef, size_t pos, size_t len) {
         if(strncmp(schema, "http", 4) == 0) {
             type = "URL";
         } else if(strncmp(schema, "tel:", 4) == 0) {
-            type = "Phone";
+            type = locale_tr("Phone");
             pos += 4;
             len -= 4;
         } else if(strncmp(schema, "mailto:", 7) == 0) {
@@ -406,7 +407,7 @@ static bool ndef_parse_uri(Ndef* ndef, size_t pos, size_t len) {
 }
 
 static bool ndef_parse_text(Ndef* ndef, size_t pos, size_t len) {
-    furi_string_cat(ndef->output, "Text\n");
+    furi_string_cat(ndef->output, locale_tr("Text\n"));
     if(!ndef_dump(ndef, NULL, pos + 3, len - 3, false)) return false;
     return true;
 }
@@ -477,7 +478,7 @@ static bool ndef_parse_vcard(Ndef* ndef, size_t pos, size_t len) {
         }
     }
 
-    furi_string_cat(ndef->output, "Contact\n");
+    furi_string_cat(ndef->output, locale_tr("Contact\n"));
     ndef_dump(ndef, NULL, pos, len, false);
 
     return true;
@@ -553,7 +554,7 @@ static bool ndef_parse_wifi(Ndef* ndef, size_t pos, size_t len) {
                     const char* auth;
                     switch(auth_type) {
                     case AUTH_TYPE_OPEN:
-                        auth = "Open";
+                        auth = locale_tr("Open");
                         break;
                     case AUTH_TYPE_WPA_PSK:
                         auth = "WPA Personal";
@@ -571,7 +572,7 @@ static bool ndef_parse_wifi(Ndef* ndef, size_t pos, size_t len) {
                         auth = "WPA/WPA2 Personal";
                         break;
                     default:
-                        auth = "Unknown";
+                        auth = locale_tr("Unknown");
                         break;
                     }
                     ndef_print(ndef, "AUTH", auth, strlen(auth), false);
@@ -586,7 +587,7 @@ static bool ndef_parse_wifi(Ndef* ndef, size_t pos, size_t len) {
         pos += field_len;
     }
 
-    furi_string_cat(ndef->output, "No data parsed\n");
+    furi_string_cat(ndef->output, locale_tr("No data parsed\n"));
     return true;
 }
 
@@ -611,7 +612,7 @@ bool ndef_parse_record(
     uint8_t type_len) {
     FURI_LOG_D(TAG, "payload type: %.*s len: %hu pos: %zu", type_len, type, len, pos);
     if(!len) {
-        furi_string_cat(ndef->output, "Empty\n");
+        furi_string_cat(ndef->output, locale_tr("Empty\n"));
         return true;
     }
 
@@ -633,7 +634,7 @@ bool ndef_parse_record(
             return ndef_parse_text(ndef, pos, len);
         }
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unknown\n");
+        furi_string_cat(ndef->output, locale_tr("Unknown\n"));
         ndef_print(ndef, "Well-known Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;
         return true;
@@ -647,7 +648,7 @@ bool ndef_parse_record(
             return ndef_parse_wifi(ndef, pos, len);
         }
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unknown\n");
+        furi_string_cat(ndef->output, locale_tr("Unknown\n"));
         ndef_print(ndef, "Media Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;
         return true;
@@ -660,7 +661,7 @@ bool ndef_parse_record(
     case NdefTnfReserved:
     default:
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unsupported\n");
+        furi_string_cat(ndef->output, locale_tr("Unsupported\n"));
         ndef_print(ndef, "Type name format", &tnf, 1, true);
         ndef_print(ndef, "Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;

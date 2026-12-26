@@ -2,6 +2,8 @@
 #include "../helpers/subghz_custom_event.h"
 #include "../views/transmitter.h"
 
+#include <locale/locale.h>
+
 void subghz_scene_receiver_info_callback(SubGhzCustomEvent event, void* context) {
     furi_assert(context);
     SubGhz* subghz = context;
@@ -114,7 +116,7 @@ bool subghz_scene_receiver_info_on_event(void* context, SceneManagerEvent event)
             }
             return true;
         } else if(event.event == SubGhzCustomEventSceneShowErrorSub) {
-            furi_string_set(subghz->error_str, "Error history parse.");
+            furi_string_set(subghz->error_str, locale_tr("Error history parse."));
             scene_manager_next_scene(subghz->scene_manager, SubGhzSceneShowErrorSub);
         }
 

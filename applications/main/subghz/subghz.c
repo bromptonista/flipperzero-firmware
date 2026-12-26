@@ -2,6 +2,8 @@
 
 #include "subghz_i.h"
 
+#include <locale/locale.h>
+
 bool subghz_custom_event_callback(void* context, uint32_t event) {
     furi_assert(context);
     SubGhz* subghz = context;
@@ -289,7 +291,7 @@ int32_t subghz_app(void* p) {
                 subghz->scene_manager, SubGhzSceneShowError, SubGhzCustomEventManagerSet);
             furi_string_set(
                 subghz->error_str,
-                "No SD card or\ndatabase found.\nSome app function\nmay be reduced.");
+                locale_tr("No SD card or\ndatabase found.\nSome app function\nmay be reduced."));
             scene_manager_next_scene(subghz->scene_manager, SubGhzSceneShowError);
         }
     }

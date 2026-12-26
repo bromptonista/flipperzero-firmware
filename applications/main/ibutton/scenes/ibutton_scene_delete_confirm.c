@@ -1,5 +1,6 @@
 #include "../ibutton_i.h"
 #include <toolbox/path.h>
+#include <locale/locale.h>
 
 void ibutton_scene_delete_confirm_on_enter(void* context) {
     iButton* ibutton = context;
@@ -9,11 +10,12 @@ void ibutton_scene_delete_confirm_on_enter(void* context) {
     FuriString* tmp = furi_string_alloc();
     FuriString* uid = furi_string_alloc();
 
-    widget_add_button_element(widget, GuiButtonTypeLeft, "Back", ibutton_widget_callback, context);
     widget_add_button_element(
-        widget, GuiButtonTypeRight, "Delete", ibutton_widget_callback, context);
+        widget, GuiButtonTypeLeft, locale_tr("Back"), ibutton_widget_callback, context);
+    widget_add_button_element(
+        widget, GuiButtonTypeRight, locale_tr("Delete"), ibutton_widget_callback, context);
 
-    furi_string_printf(tmp, "\e#Delete %s?\e#\n", ibutton->key_name);
+    furi_string_printf(tmp, locale_tr("\e#Delete %s?\e#\n"), ibutton->key_name);
 
     ibutton_protocols_render_uid(ibutton->protocols, key, uid);
 
@@ -47,7 +49,8 @@ bool ibutton_scene_delete_confirm_on_event(void* context, SceneManagerEvent even
             if(ibutton_delete_key(ibutton)) {
                 scene_manager_next_scene(scene_manager, iButtonSceneDeleteSuccess);
             } else {
-                dialog_message_show_storage_error(ibutton->dialogs, "Cannot delete\nkey file");
+                dialog_message_show_storage_error(
+                    ibutton->dialogs, locale_tr("Cannot delete\nkey file"));
                 scene_manager_previous_scene(scene_manager);
             }
         } else if(event.event == GuiButtonTypeLeft) {

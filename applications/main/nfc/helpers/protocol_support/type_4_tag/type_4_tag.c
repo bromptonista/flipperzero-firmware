@@ -10,6 +10,8 @@
 #include "../nfc_protocol_support_common.h"
 #include "../nfc_protocol_support_gui_common.h"
 
+#include <locale/locale.h>
+
 enum {
     NfcSceneMoreInfoStateASCII,
     NfcSceneMoreInfoStateRawData,
@@ -41,7 +43,7 @@ static void nfc_scene_more_info_on_enter_type_4_tag(NfcApp* instance) {
 
     if(scene_state == NfcSceneMoreInfoStateASCII) {
         if(simple_array_get_count(data->ndef_data) == 0) {
-            furi_string_cat_str(instance->text_box_store, "No NDEF data to show");
+            furi_string_cat_str(instance->text_box_store, locale_tr("No NDEF data to show"));
         } else {
             pretty_format_bytes_hex_canonical(
                 instance->text_box_store,
@@ -56,14 +58,14 @@ static void nfc_scene_more_info_on_enter_type_4_tag(NfcApp* instance) {
         widget_add_button_element(
             instance->widget,
             GuiButtonTypeRight,
-            "Raw Data",
+            locale_tr("Raw Data"),
             nfc_protocol_support_common_widget_callback,
             instance);
 
         widget_add_button_element(
             instance->widget,
             GuiButtonTypeLeft,
-            "Info",
+            locale_tr("Info"),
             nfc_protocol_support_common_widget_callback,
             instance);
     } else if(scene_state == NfcSceneMoreInfoStateRawData) {
@@ -186,8 +188,8 @@ static NfcCommand
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventCardDetected);
     } else if(type_4_tag_event->type == Type4TagPollerEventTypeWriteFailed) {
         const char* error_str = type_4_tag_event->data->error == Type4TagErrorCardLocked ?
-                                    "Card does not\nallow writing\nnew data" :
-                                    "Failed to\nwrite new data";
+                                    locale_tr("Card does not\nallow writing\nnew data") :
+                                    locale_tr("Failed to\nwrite new data");
         furi_string_set(instance->text_box_store, error_str);
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventPollerFailure);
         command = NfcCommandStop;
@@ -203,7 +205,7 @@ static NfcCommand
 static void nfc_scene_write_on_enter_type_4_tag(NfcApp* instance) {
     instance->poller = nfc_poller_alloc(instance->nfc, NfcProtocolType4Tag);
     nfc_poller_start(instance->poller, nfc_scene_write_poller_callback_type_4_tag, instance);
-    furi_string_set(instance->text_box_store, "Apply card\nto the back");
+    furi_string_set(instance->text_box_store, locale_tr("Apply card\nto the back"));
 }
 
 const NfcProtocolSupportBase nfc_protocol_support_type_4_tag = {

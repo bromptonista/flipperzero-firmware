@@ -1,5 +1,7 @@
 #include "../bad_usb_app_i.h"
 
+#include <locale/locale.h>
+
 enum ConfigIndex {
     ConfigIndexKeyboardLayout,
     ConfigIndexConnection,
@@ -43,7 +45,7 @@ void bad_usb_scene_config_ble_persist_pairing_callback(VariableItem* item) {
     hid->adjust_config(&bad_usb->script_hid_cfg);
     // Set in user config to save in settings file
     bad_usb->user_hid_cfg.ble.bonding = value;
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_text(item, value ? locale_tr("ON") : locale_tr("OFF"));
 }
 
 const char* const ble_pairing_mode_names[GapPairingCount] = {
@@ -60,7 +62,7 @@ void bad_usb_scene_config_ble_pairing_mode_callback(VariableItem* item) {
     hid->adjust_config(&bad_usb->script_hid_cfg);
     // Set in user config to save in settings file
     bad_usb->user_hid_cfg.ble.pairing = index;
-    variable_item_set_current_value_text(item, ble_pairing_mode_names[index]);
+    variable_item_set_current_value_text(item, locale_tr(ble_pairing_mode_names[index]));
 }
 
 void bad_usb_scene_config_select_callback(void* context, uint32_t index) {
@@ -75,10 +77,14 @@ static void draw_menu(BadUsbApp* bad_usb) {
 
     variable_item_list_reset(var_item_list);
 
-    variable_item_list_add(var_item_list, "Keyboard Layout (global)", 0, NULL, NULL);
+    variable_item_list_add(var_item_list, locale_tr("Keyboard Layout (global)"), 0, NULL, NULL);
 
     item = variable_item_list_add(
-        var_item_list, "Connection", 2, bad_usb_scene_config_connection_callback, bad_usb);
+        var_item_list,
+        locale_tr("Connection"),
+        2,
+        bad_usb_scene_config_connection_callback,
+        bad_usb);
     variable_item_set_current_value_index(item, bad_usb->interface == BadUsbHidInterfaceBle);
     variable_item_set_current_value_text(
         item, bad_usb->interface == BadUsbHidInterfaceBle ? "BLE" : "USB");
@@ -88,41 +94,43 @@ static void draw_menu(BadUsbApp* bad_usb) {
 
         item = variable_item_list_add(
             var_item_list,
-            "Persist Pairing",
+            locale_tr("Persist Pairing"),
             2,
             bad_usb_scene_config_ble_persist_pairing_callback,
             bad_usb);
         variable_item_set_current_value_index(item, ble_hid_cfg->bonding);
-        variable_item_set_current_value_text(item, ble_hid_cfg->bonding ? "ON" : "OFF");
+        variable_item_set_current_value_text(
+            item, ble_hid_cfg->bonding ? locale_tr("ON") : locale_tr("OFF"));
 
         item = variable_item_list_add(
             var_item_list,
-            "Pairing Mode",
+            locale_tr("Pairing Mode"),
             GapPairingCount,
             bad_usb_scene_config_ble_pairing_mode_callback,
             bad_usb);
         variable_item_set_current_value_index(item, ble_hid_cfg->pairing);
-        variable_item_set_current_value_text(item, ble_pairing_mode_names[ble_hid_cfg->pairing]);
+        variable_item_set_current_value_text(
+            item, locale_tr(ble_pairing_mode_names[ble_hid_cfg->pairing]));
 
-        variable_item_list_add(var_item_list, "Set Device Name", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Set Device Name"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Set MAC Address", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Set MAC Address"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Randomize MAC Address", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Randomize MAC Address"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Restore BLE Defaults", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Restore BLE Defaults"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Remove BLE Pairing", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Remove BLE Pairing"), 0, NULL, NULL);
     } else {
-        variable_item_list_add(var_item_list, "Set Manufacturer Name", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Set Manufacturer Name"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Set Product Name", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Set Product Name"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Set VID and PID", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Set VID and PID"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Randomize VID and PID", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Randomize VID and PID"), 0, NULL, NULL);
 
-        variable_item_list_add(var_item_list, "Restore USB Defaults", 0, NULL, NULL);
+        variable_item_list_add(var_item_list, locale_tr("Restore USB Defaults"), 0, NULL, NULL);
     }
 }
 

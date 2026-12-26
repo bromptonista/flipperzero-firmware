@@ -1,5 +1,7 @@
 #include "mosgortrans_util.h"
 
+#include <locale/locale.h>
+
 #define TAG "Mosgortrans"
 
 void render_section_header(
@@ -462,7 +464,7 @@ void parse_transport_type(BlockData* data_block, FuriString* transport) {
             furi_string_cat(transport, "MCC");
             break;
         default:
-            furi_string_cat(transport, "Unknown");
+            furi_string_cat(transport, locale_tr("Unknown"));
             break;
         }
         break;
@@ -870,7 +872,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 furi_string_cat(transport, "Monorail");
                 break;
             default:
-                furi_string_cat(transport, "Unknown");
+                furi_string_cat(transport, locale_tr("Unknown"));
                 break;
             }
             break;
@@ -990,7 +992,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             furi_string_cat(transport, "Ground");
             break;
         default:
-            furi_string_cat(transport, "Unknown");
+            furi_string_cat(transport, locale_tr("Unknown"));
             break;
         }
         //validator
@@ -1046,7 +1048,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             furi_string_cat(fare, "90 minutes");
             break;
         default:
-            furi_string_cat(fare, "Unknown");
+            furi_string_cat(fare, locale_tr("Unknown"));
             break;
         }
         furi_string_cat_printf(result, "Fare: %s", furi_string_get_cstr(fare));

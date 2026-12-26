@@ -1,14 +1,17 @@
 #include "felica_render.h"
 
+#include <locale/locale.h>
+
 void nfc_render_felica_blocks_count(
     const FelicaData* data,
     FuriString* str,
     bool render_auth_notification) {
     if(data->workflow_type == FelicaLite) {
-        furi_string_cat_printf(str, "Blocks: %u\n", data->blocks_total);
-        furi_string_cat_printf(str, "\nBlocks Read: %u/%u", data->blocks_read, data->blocks_total);
+        furi_string_cat_printf(str, locale_tr("Blocks: %u\n"), data->blocks_total);
+        furi_string_cat_printf(
+            str, locale_tr("\nBlocks Read: %u/%u"), data->blocks_read, data->blocks_total);
         if(render_auth_notification && data->blocks_read != data->blocks_total) {
-            furi_string_cat_printf(str, "\nAuth-protected blocks!");
+            furi_string_cat_printf(str, locale_tr("\nAuth-protected blocks!"));
         }
     }
 }
@@ -98,7 +101,7 @@ void nfc_more_info_render_felica_lite_dump(const FelicaData* data, FuriString* s
 
     furi_string_cat_printf(str, "\e#Blocks read:\n");
 
-    furi_string_cat_printf(str, "Blocks: %u\n", data->blocks_total);
+    furi_string_cat_printf(str, locale_tr("Blocks: %u\n"), data->blocks_total);
 
     for(size_t i = 0; i < 14; i++) {
         furi_string_printf(name, "S_PAD%d", i);
@@ -152,7 +155,7 @@ void nfc_more_info_render_felica_blocks(
     const uint16_t service_code_key) {
     furi_string_cat_printf(str, "\n");
     if(data->workflow_type == FelicaLite) {
-        furi_string_cat_printf(str, "Blocks: %u\n", data->blocks_total);
+        furi_string_cat_printf(str, locale_tr("Blocks: %u\n"), data->blocks_total);
         FuriString* name = furi_string_alloc();
 
         for(size_t i = 0; i < 14; i++) {

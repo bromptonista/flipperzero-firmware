@@ -1,5 +1,7 @@
 #include "../infrared_app_i.h"
 
+#include <locale/locale.h>
+
 enum SubmenuIndex {
     SubmenuIndexUniversalRemotes,
     SubmenuIndexLearnNewRemote,
@@ -20,25 +22,25 @@ void infrared_scene_start_on_enter(void* context) {
 
     submenu_add_item(
         submenu,
-        "Universal Remotes",
+        locale_tr("Universal Remotes"),
         SubmenuIndexUniversalRemotes,
         infrared_scene_start_submenu_callback,
         infrared);
     submenu_add_item(
         submenu,
-        "Learn New Remote",
+        locale_tr("Learn New Remote"),
         SubmenuIndexLearnNewRemote,
         infrared_scene_start_submenu_callback,
         infrared);
     submenu_add_item(
         submenu,
-        "Saved Remotes",
+        locale_tr("Saved Remotes"),
         SubmenuIndexSavedRemotes,
         infrared_scene_start_submenu_callback,
         infrared);
     submenu_add_item(
         submenu,
-        "GPIO Settings",
+        locale_tr("GPIO Settings"),
         SubmenuIndexGpioSettings,
         infrared_scene_start_submenu_callback,
         infrared);

@@ -2,6 +2,8 @@
 
 #include "../iso14443_4a/iso14443_4a_render.h"
 
+#include <locale/locale.h>
+
 void nfc_render_type_4_tag_info(
     const Type4TagData* data,
     NfcProtocolFormatType format_type,
@@ -45,7 +47,7 @@ void nfc_render_type_4_tag_info(
 void nfc_render_type_4_tag_dump(const Type4TagData* data, FuriString* str) {
     size_t ndef_len = simple_array_get_count(data->ndef_data);
     if(ndef_len == 0) {
-        furi_string_cat_str(str, "No NDEF data to show");
+        furi_string_cat_str(str, locale_tr("No NDEF data to show"));
         return;
     }
     const uint8_t* ndef_data = simple_array_cget_data(data->ndef_data);

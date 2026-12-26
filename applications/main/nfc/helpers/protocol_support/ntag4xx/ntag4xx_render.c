@@ -2,6 +2,8 @@
 
 #include "../iso14443_4a/iso14443_4a_render.h"
 
+#include <locale/locale.h>
+
 void nfc_render_ntag4xx_info(
     const Ntag4xxData* data,
     NfcProtocolFormatType format_type,
@@ -10,7 +12,7 @@ void nfc_render_ntag4xx_info(
 
     const Ntag4xxType type = ntag4xx_get_type_from_version(&data->version);
     if(type >= Ntag4xxTypeUnknown) {
-        furi_string_cat(str, "Memory Size: unknown");
+        furi_string_cat(str, locale_tr("Memory Size: unknown"));
     } else {
         size_t size_cc = 32;
         size_t size_ndef = 0;

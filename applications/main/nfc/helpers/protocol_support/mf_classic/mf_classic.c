@@ -8,6 +8,8 @@
 #include "../nfc_protocol_support_common.h"
 #include "../nfc_protocol_support_gui_common.h"
 
+#include <locale/locale.h>
+
 #define TAG "MfClassicApp"
 
 enum {
@@ -120,21 +122,21 @@ static void nfc_scene_read_menu_on_enter_mf_classic(NfcApp* instance) {
     if(!mf_classic_is_card_read(data)) {
         submenu_add_item(
             submenu,
-            "Extract MF Keys",
+            locale_tr("Extract MF Keys"),
             SubmenuIndexDetectReader,
             nfc_protocol_support_common_submenu_callback,
             instance);
 
         submenu_add_item(
             submenu,
-            "Unlock with Dictionary",
+            locale_tr("Unlock with Dictionary"),
             SubmenuIndexDictAttack,
             nfc_protocol_support_common_submenu_callback,
             instance);
 
         submenu_add_item(
             submenu,
-            "Crack nonces in MFKey32",
+            locale_tr("Crack nonces in MFKey32"),
             SubmenuIndexCrackNonces,
             nfc_protocol_support_common_submenu_callback,
             instance);
@@ -162,19 +164,20 @@ static void nfc_scene_saved_menu_on_enter_mf_classic(NfcApp* instance) {
     Submenu* submenu = instance->submenu;
     const MfClassicData* data = nfc_device_get_data(instance->nfc_device, NfcProtocolMfClassic);
 
-    submenu_change_item_label(submenu, SubmenuIndexCommonWrite, "Write to Initial Card");
+    submenu_change_item_label(
+        submenu, SubmenuIndexCommonWrite, locale_tr("Write to Initial Card"));
 
     if(!mf_classic_is_card_read(data)) {
         submenu_add_item(
             submenu,
-            "Extract MF Keys",
+            locale_tr("Extract MF Keys"),
             SubmenuIndexDetectReader,
             nfc_protocol_support_common_submenu_callback,
             instance);
 
         submenu_add_item(
             submenu,
-            "Unlock with Dictionary",
+            locale_tr("Unlock with Dictionary"),
             SubmenuIndexDictAttack,
             nfc_protocol_support_common_submenu_callback,
             instance);
@@ -182,7 +185,7 @@ static void nfc_scene_saved_menu_on_enter_mf_classic(NfcApp* instance) {
 
     submenu_add_item(
         submenu,
-        "Update from Initial Card",
+        locale_tr("Update from Initial Card"),
         SubmenuIndexUpdate,
         nfc_protocol_support_common_submenu_callback,
         instance);
@@ -273,7 +276,7 @@ static NfcCommand
         furi_string_reset(instance->text_box_store);
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventCardDetected);
     } else if(mfc_event->type == MfClassicPollerEventTypeCardLost) {
-        furi_string_set(instance->text_box_store, "Use the source\ncard only");
+        furi_string_set(instance->text_box_store, locale_tr("Use the source\ncard only"));
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventCardLost);
     } else if(mfc_event->type == MfClassicPollerEventTypeRequestMode) {
         const MfClassicData* tag_data = nfc_poller_get_data(instance->poller);
@@ -281,7 +284,8 @@ static NfcCommand
             mfc_event->data->poller_mode.mode = MfClassicPollerModeWrite;
         } else {
             furi_string_set(
-                instance->text_box_store, "Use source card!\nTo write blanks\nuse NFC Magic app");
+                instance->text_box_store,
+                locale_tr("Use source card!\nTo write blanks\nuse NFC Magic app"));
             view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventWrongCard);
             command = NfcCommandStop;
         }
@@ -307,7 +311,8 @@ static NfcCommand
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventPollerSuccess);
         command = NfcCommandStop;
     } else if(mfc_event->type == MfClassicPollerEventTypeFail) {
-        furi_string_set(instance->text_box_store, "Not all sectors\nwere written\ncorrectly");
+        furi_string_set(
+            instance->text_box_store, locale_tr("Not all sectors\nwere written\ncorrectly"));
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventPollerFailure);
         command = NfcCommandStop;
     }
@@ -318,7 +323,7 @@ static NfcCommand
 static void nfc_scene_write_on_enter_mf_classic(NfcApp* instance) {
     instance->poller = nfc_poller_alloc(instance->nfc, NfcProtocolMfClassic);
     nfc_poller_start(instance->poller, nfc_scene_write_poller_callback_mf_classic, instance);
-    furi_string_set(instance->text_box_store, "Use the source\ncard only");
+    furi_string_set(instance->text_box_store, locale_tr("Use the source\ncard only"));
 }
 
 const NfcProtocolSupportBase nfc_protocol_support_mf_classic = {

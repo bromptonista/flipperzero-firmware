@@ -4,6 +4,8 @@
 #include "archive_browser_view.h"
 #include "../helpers/archive_browser.h"
 
+#include <locale/locale.h>
+
 #define SCROLL_INTERVAL (333)
 #define SCROLL_DELAY    (2)
 
@@ -50,16 +52,12 @@ void archive_browser_set_callback(
 
 static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_box(canvas, 71, 17, 57, 46);
-    canvas_set_color(canvas, ColorBlack);
-    elements_slightly_rounded_frame(canvas, 70, 16, 58, 48);
-
     FuriString* menu[MENU_ITEMS];
 
-    menu[0] = furi_string_alloc_set("Run in app");
-    menu[1] = furi_string_alloc_set("Pin");
-    menu[2] = furi_string_alloc_set("Rename");
-    menu[3] = furi_string_alloc_set("Delete");
+    menu[0] = furi_string_alloc_set(locale_tr("Run in app"));
+    menu[1] = furi_string_alloc_set(locale_tr("Pin"));
+    menu[2] = furi_string_alloc_set(locale_tr("Rename"));
+    menu[3] = furi_string_alloc_set(locale_tr("Delete"));
 
     ArchiveFile_t* selected =
         archive_is_item_in_array(model, model->item_idx) ?
@@ -72,7 +70,7 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         }
     } else {
         if((selected->fav) || (model->tab_idx == ArchiveTabFavorites)) {
-            furi_string_set(menu[1], "Unpin");
+            furi_string_set(menu[1], locale_tr("Unpin"));
         }
 
         if(!archive_is_known_app(selected->type)) {
@@ -80,7 +78,7 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
             furi_string_set(menu[1], "---");
         } else {
             if(model->tab_idx == ArchiveTabFavorites) {
-                furi_string_set(menu[2], "Move");
+                furi_string_set(menu[2], locale_tr("Move"));
                 furi_string_set(menu[3], "---");
             } else if(selected->is_app) {
                 furi_string_set(menu[2], "---");
@@ -88,12 +86,23 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         }
     }
 
+    // Translated text can be wider than the default frame
+    size_t text_width = 43;
     for(size_t i = 0; i < MENU_ITEMS; i++) {
-        canvas_draw_str(canvas, 82, 27 + i * 11, furi_string_get_cstr(menu[i]));
+        text_width = MAX(text_width, canvas_string_width(canvas, furi_string_get_cstr(menu[i])));
+    }
+    const int32_t x = canvas_width(canvas) - text_width - 15;
+
+    canvas_draw_box(canvas, x + 1, 17, text_width + 14, 46);
+    canvas_set_color(canvas, ColorBlack);
+    elements_slightly_rounded_frame(canvas, x, 16, text_width + 15, 48);
+
+    for(size_t i = 0; i < MENU_ITEMS; i++) {
+        canvas_draw_str(canvas, x + 12, 27 + i * 11, furi_string_get_cstr(menu[i]));
         furi_string_free(menu[i]);
     }
 
-    canvas_draw_icon(canvas, 74, 20 + model->menu_idx * 11, &I_ButtonRight_4x7);
+    canvas_draw_icon(canvas, x + 4, 20 + model->menu_idx * 11, &I_ButtonRight_4x7);
 }
 
 static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, bool moving) {
@@ -206,7 +215,7 @@ static void draw_list(Canvas* canvas, ArchiveBrowserViewModel* model) {
 static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* model) {
     furi_assert(model);
 
-    const char* tab_name = ArchiveTabNames[model->tab_idx];
+    const char* tab_name = locale_tr(ArchiveTabNames[model->tab_idx]);
 
     canvas_draw_icon(canvas, 0, 0, &I_Background_128x11);
 
@@ -250,7 +259,7 @@ static void archive_view_render(Canvas* canvas, void* mdl) {
         draw_list(canvas, model);
     } else {
         canvas_draw_str_aligned(
-            canvas, GUI_DISPLAY_WIDTH / 2, 40, AlignCenter, AlignCenter, "Empty");
+            canvas, GUI_DISPLAY_WIDTH / 2, 40, AlignCenter, AlignCenter, locale_tr("Empty"));
     }
 }
 

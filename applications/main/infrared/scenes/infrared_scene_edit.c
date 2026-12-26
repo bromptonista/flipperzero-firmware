@@ -1,5 +1,7 @@
 #include "../infrared_app_i.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     SubmenuIndexAddButton,
     SubmenuIndexRenameButton,
@@ -21,37 +23,37 @@ void infrared_scene_edit_on_enter(void* context) {
 
     submenu_add_item(
         submenu,
-        "Add Button",
+        locale_tr("Add Button"),
         SubmenuIndexAddButton,
         infrared_scene_edit_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Rename Button",
+        locale_tr("Rename Button"),
         SubmenuIndexRenameButton,
         infrared_scene_edit_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Move Button",
+        locale_tr("Move Button"),
         SubmenuIndexMoveButton,
         infrared_scene_edit_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Delete Button",
+        locale_tr("Delete Button"),
         SubmenuIndexDeleteButton,
         infrared_scene_edit_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Rename Remote",
+        locale_tr("Rename Remote"),
         SubmenuIndexRenameRemote,
         infrared_scene_edit_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Delete Remote",
+        locale_tr("Delete Remote"),
         SubmenuIndexDeleteRemote,
         infrared_scene_edit_submenu_callback,
         context);

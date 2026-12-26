@@ -13,6 +13,7 @@
 #include <flipper_format/flipper_format_i.h>
 #include <lib/toolbox/stream/stream.h>
 #include <lib/subghz/protocols/raw.h>
+#include <locale/locale.h>
 
 #define TAG "SubGhz"
 
@@ -41,7 +42,7 @@ bool subghz_tx_start(SubGhz* subghz, FlipperFormat* flipper_format) {
     switch(subghz_txrx_tx_start(subghz->txrx, flipper_format)) {
     case SubGhzTxRxStartTxStateErrorParserOthers:
         dialog_message_show_storage_error(
-            subghz->dialogs, "Error in protocol\nparameters\ndescription");
+            subghz->dialogs, locale_tr("Error in protocol\nparameters\ndescription"));
         break;
     case SubGhzTxRxStartTxStateErrorOnlyRx:
         subghz_dialog_message_show_only_rx(subghz);
@@ -58,11 +59,13 @@ void subghz_dialog_message_show_only_rx(SubGhz* subghz) {
     DialogsApp* dialogs = subghz->dialogs;
     DialogMessage* message = dialog_message_alloc();
 
-    const char* header_text = "Transmission is Blocked!";
-    const char* message_text = "Transmission on\nthis frequency is\nrestricted in your\nregion";
+    const char* header_text = locale_tr("Transmission is Blocked!");
+    const char* message_text =
+        locale_tr("Transmission on\nthis frequency is\nrestricted in your\nregion");
     if(!furi_hal_region_is_provisioned()) {
-        header_text = "Firmware update needed";
-        message_text = "Please update\nfirmware before\nusing this feature\nflipp.dev/upd";
+        header_text = locale_tr("Firmware update needed");
+        message_text =
+            locale_tr("Please update\nfirmware before\nusing this feature\nflipp.dev/upd");
     }
 
     dialog_message_set_header(message, header_text, 63, 0, AlignCenter, AlignTop);
@@ -193,13 +196,13 @@ bool subghz_key_load(SubGhz* subghz, const char* file_path, bool show_dialog) {
     switch(load_key_state) {
     case SubGhzLoadKeyStateParseErr:
         if(show_dialog) {
-            dialog_message_show_storage_error(subghz->dialogs, "Cannot parse\nfile");
+            dialog_message_show_storage_error(subghz->dialogs, locale_tr("Cannot parse\nfile"));
         }
         return false;
     case SubGhzLoadKeyStateProtocolDescriptionErr:
         if(show_dialog) {
             dialog_message_show_storage_error(
-                subghz->dialogs, "Error in protocol\nparameters\ndescription");
+                subghz->dialogs, locale_tr("Error in protocol\nparameters\ndescription"));
         }
         return false;
 
@@ -280,7 +283,7 @@ bool subghz_save_protocol_to_file(
 
         // Create subghz folder directory if necessary
         if(!storage_simply_mkdir(storage, furi_string_get_cstr(file_dir))) {
-            dialog_message_show_storage_error(subghz->dialogs, "Cannot create\nfolder");
+            dialog_message_show_storage_error(subghz->dialogs, locale_tr("Cannot create\nfolder"));
             break;
         }
 
@@ -348,7 +351,8 @@ bool subghz_rename_file(SubGhz* subghz) {
             furi_string_get_cstr(subghz->file_path));
 
         if(fs_result != FSE_OK) {
-            dialog_message_show_storage_error(subghz->dialogs, "Cannot rename\n file/directory");
+            dialog_message_show_storage_error(
+                subghz->dialogs, locale_tr("Cannot rename\n file/directory"));
             ret = false;
         }
     }
@@ -366,7 +370,8 @@ bool subghz_file_available(SubGhz* subghz) {
         storage_common_stat(storage, furi_string_get_cstr(subghz->file_path), NULL);
 
     if(fs_result != FSE_OK) {
-        dialog_message_show_storage_error(subghz->dialogs, "File not available\n file/directory");
+        dialog_message_show_storage_error(
+            subghz->dialogs, locale_tr("File not available\n file/directory"));
         ret = false;
     }
 

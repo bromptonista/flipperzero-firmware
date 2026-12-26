@@ -1,5 +1,7 @@
 #include "../infrared_app_i.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     ButtonIndexLearn = -2,
     ButtonIndexEdit = -1,
@@ -50,7 +52,7 @@ void infrared_scene_remote_on_enter(void* context) {
         context);
     button_menu_add_item(
         button_menu,
-        "Edit",
+        locale_tr("Edit"),
         ButtonIndexEdit,
         infrared_scene_remote_button_menu_callback,
         ButtonMenuItemTypeControl,
@@ -89,7 +91,7 @@ bool infrared_scene_remote_on_event(void* context, SceneManagerEvent event) {
             if(INFRARED_ERROR_PRESENT(error)) {
                 infrared_show_error_message(
                     infrared,
-                    "Failed to load\n\"%s\"",
+                    locale_tr("Failed to load\n\"%s\""),
                     infrared_remote_get_signal_name(infrared->remote, button_index));
             }
             consumed = true;

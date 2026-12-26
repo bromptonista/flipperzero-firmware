@@ -2,6 +2,8 @@
 
 #include "common/infrared_scene_universal_common.h"
 
+#include <locale/locale.h>
+
 void infrared_scene_universal_ac_on_enter(void* context) {
     InfraredApp* infrared = context;
     ButtonPanel* button_panel = infrared->button_panel;
@@ -118,7 +120,7 @@ void infrared_scene_universal_ac_on_enter(void* context) {
     button_panel_add_icon(button_panel, 0, 60, &I_cool_30x51);
     button_panel_add_icon(button_panel, 34, 60, &I_heat_30x51);
 
-    button_panel_add_label(button_panel, 24, 10, FontPrimary, "AC");
+    button_panel_add_label(button_panel, 24, 10, FontPrimary, locale_tr("AC"));
 
     infrared_scene_universal_common_on_enter(context);
 }

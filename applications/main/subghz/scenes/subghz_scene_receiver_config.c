@@ -1,5 +1,6 @@
 #include "../subghz_i.h"
 #include <lib/toolbox/value_index.h>
+#include <locale/locale.h>
 
 enum SubGhzSettingIndex {
     SubGhzSettingIndexFrequency,
@@ -175,7 +176,7 @@ static void subghz_scene_receiver_config_set_hopping_running(VariableItem* item)
     VariableItem* frequency_item = (VariableItem*)scene_manager_get_scene_state(
         subghz->scene_manager, SubGhzSceneReceiverConfig);
 
-    variable_item_set_current_value_text(item, hopping_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(hopping_text[index]));
     if(hopping_value[index] == SubGhzHopperStateOFF) {
         char text_buf[10] = {0};
         uint32_t frequency = subghz_setting_get_default_frequency(setting);
@@ -210,7 +211,7 @@ static void subghz_scene_receiver_config_set_speaker(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, speaker_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(speaker_text[index]));
     subghz_txrx_speaker_set_state(subghz->txrx, speaker_value[index]);
 }
 
@@ -218,7 +219,7 @@ static void subghz_scene_receiver_config_set_bin_raw(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, bin_raw_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(bin_raw_text[index]));
     subghz->filter = bin_raw_value[index];
     subghz_txrx_receiver_set_filter(subghz->txrx, subghz->filter);
 }
@@ -249,7 +250,7 @@ void subghz_scene_receiver_config_on_enter(void* context) {
 
     item = variable_item_list_add(
         subghz->variable_item_list,
-        "Frequency:",
+        locale_tr("Frequency:"),
         subghz_setting_get_frequency_count(setting),
         subghz_scene_receiver_config_set_frequency,
         subghz);
@@ -271,19 +272,19 @@ void subghz_scene_receiver_config_on_enter(void* context) {
        SubGhzCustomEventManagerSet) {
         item = variable_item_list_add(
             subghz->variable_item_list,
-            "Hopping:",
+            locale_tr("Hopping:"),
             HOPPING_COUNT,
             subghz_scene_receiver_config_set_hopping_running,
             subghz);
         value_index = subghz_scene_receiver_config_hopper_value_index(
             subghz_txrx_hopper_get_state(subghz->txrx), hopping_value, HOPPING_COUNT, subghz);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, hopping_text[value_index]);
+        variable_item_set_current_value_text(item, locale_tr(hopping_text[value_index]));
     }
 
     item = variable_item_list_add(
         subghz->variable_item_list,
-        "Modulation:",
+        locale_tr("Modulation:"),
         subghz_setting_get_preset_count(setting),
         subghz_scene_receiver_config_set_preset,
         subghz);
@@ -303,23 +304,24 @@ void subghz_scene_receiver_config_on_enter(void* context) {
             subghz);
         value_index = value_index_uint32(subghz->filter, bin_raw_value, BIN_RAW_COUNT);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, bin_raw_text[value_index]);
+        variable_item_set_current_value_text(item, locale_tr(bin_raw_text[value_index]));
     }
 
     item = variable_item_list_add(
         subghz->variable_item_list,
-        "Sound:",
+        locale_tr("Sound:"),
         SPEAKER_COUNT,
         subghz_scene_receiver_config_set_speaker,
         subghz);
     value_index = value_index_uint32(
         subghz_txrx_speaker_get_state(subghz->txrx), speaker_value, SPEAKER_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, speaker_text[value_index]);
+    variable_item_set_current_value_text(item, locale_tr(speaker_text[value_index]));
 
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneReadRAW) !=
        SubGhzCustomEventManagerSet) {
-        variable_item_list_add(subghz->variable_item_list, "Lock Keyboard", 1, NULL, NULL);
+        variable_item_list_add(
+            subghz->variable_item_list, locale_tr("Lock Keyboard"), 1, NULL, NULL);
         variable_item_list_set_enter_callback(
             subghz->variable_item_list,
             subghz_scene_receiver_config_var_list_enter_callback,
@@ -329,7 +331,7 @@ void subghz_scene_receiver_config_on_enter(void* context) {
        SubGhzCustomEventManagerSet) {
         item = variable_item_list_add(
             subghz->variable_item_list,
-            "RSSI Threshold:",
+            locale_tr("RSSI Threshold:"),
             RAW_THRESHOLD_RSSI_COUNT,
             subghz_scene_receiver_config_set_raw_threshold_rssi,
             subghz);

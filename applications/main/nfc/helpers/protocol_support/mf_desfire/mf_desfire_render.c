@@ -2,6 +2,8 @@
 
 #include "../iso14443_4a/iso14443_4a_render.h"
 
+#include <locale/locale.h>
+
 #define MF_DESFIRE_RENDER_MAX_RECORD_SIZE (256U)
 
 void nfc_render_mf_desfire_info(
@@ -27,7 +29,7 @@ void nfc_render_mf_desfire_info(
         furi_string_cat_printf(str, "\n%lu Application%s", app_count, app_count != 1 ? "s" : "");
         furi_string_cat_printf(str, ", %lu File%s", file_count, file_count != 1 ? "s" : "");
     } else {
-        furi_string_cat_printf(str, "\nAuth required to read apps!");
+        furi_string_cat_printf(str, locale_tr("\nAuth required to read apps!"));
     }
 
     furi_string_cat_printf(str, "\n%lu", bytes_total);

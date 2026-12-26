@@ -2,6 +2,7 @@
 #include <lib/toolbox/value_index.h>
 #include <applications/drivers/subghz/cc1101_ext/cc1101_ext_interconnect.h>
 #include <lib/subghz/devices/cc1101_int/cc1101_int_interconnect.h>
+#include <locale/locale.h>
 
 enum SubGhzRadioSettingIndex {
     SubGhzRadioSettingIndexDevice,
@@ -41,7 +42,7 @@ static void subghz_scene_radio_settings_set_device(VariableItem* item) {
     uint8_t current_index = variable_item_get_current_value_index(item);
     uint8_t index =
         subghz_scene_radio_settings_next_index_connect_ext_device(subghz, current_index);
-    variable_item_set_current_value_text(item, radio_device_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(radio_device_text[index]));
     subghz_txrx_radio_device_set(subghz->txrx, radio_device_value[index]);
 }
 
@@ -58,14 +59,14 @@ void subghz_scene_radio_settings_on_enter(void* context) {
 
     item = variable_item_list_add(
         subghz->variable_item_list,
-        "Module",
+        locale_tr("Module"),
         value_count_device,
         subghz_scene_radio_settings_set_device,
         subghz);
     value_index = value_index_uint32(
         subghz_txrx_radio_device_get(subghz->txrx), radio_device_value, value_count_device);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, radio_device_text[value_index]);
+    variable_item_set_current_value_text(item, locale_tr(radio_device_text[value_index]));
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdVariableItemList);
 }

@@ -6,6 +6,7 @@
 #include <gui/elements.h>
 
 #include <assets_icons.h>
+#include <locale/locale.h>
 
 #define TAG "SubGhzReadRaw"
 
@@ -100,7 +101,7 @@ void subghz_read_raw_update_sample_write(SubGhzReadRAW* instance, size_t sample)
     with_view_model(
         instance->view,
         SubGhzReadRAWModel * model,
-        { furi_string_printf(model->sample_write, "%zu spl.", sample); },
+        { furi_string_printf(model->sample_write, locale_tr("%zu spl."), sample); },
         false);
 }
 
@@ -304,14 +305,14 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
 
     switch(model->status) {
     case SubGhzReadRAWStatusIDLE:
-        elements_button_left(canvas, "Erase");
-        elements_button_center(canvas, "Send");
-        elements_button_right(canvas, "Save");
+        elements_button_left(canvas, locale_tr("Erase"));
+        elements_button_center(canvas, locale_tr("Send"));
+        elements_button_right(canvas, locale_tr_ctx("button", "Save"));
         break;
     case SubGhzReadRAWStatusLoadKeyIDLE:
-        elements_button_left(canvas, "New");
-        elements_button_center(canvas, "Send");
-        elements_button_right(canvas, "More");
+        elements_button_left(canvas, locale_tr("New"));
+        elements_button_center(canvas, locale_tr("Send"));
+        elements_button_right(canvas, locale_tr("More"));
         elements_text_box(
             canvas,
             4,
@@ -329,16 +330,16 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
     case SubGhzReadRAWStatusLoadKeyTX:
     case SubGhzReadRAWStatusLoadKeyTXRepeat:
         graphics_mode = 0;
-        elements_button_center(canvas, "Hold to repeat");
+        elements_button_center(canvas, locale_tr("Hold to repeat"));
         break;
 
     case SubGhzReadRAWStatusStart:
-        elements_button_left(canvas, "Config");
-        elements_button_center(canvas, "REC");
+        elements_button_left(canvas, locale_tr("Config"));
+        elements_button_center(canvas, locale_tr("REC"));
         break;
 
     default:
-        elements_button_center(canvas, "Stop");
+        elements_button_center(canvas, locale_tr("Stop"));
         break;
     }
 
@@ -458,7 +459,7 @@ bool subghz_read_raw_input(InputEvent* event, void* context) {
                     model->status = SubGhzReadRAWStatusStart;
                     model->rssi_history_end = false;
                     model->ind_write = 0;
-                    furi_string_set(model->sample_write, "0 spl.");
+                    furi_string_set(model->sample_write, locale_tr("0 spl."));
                     furi_string_reset(model->file_name);
                     instance->callback(SubGhzCustomEventViewReadRAWErase, instance->context);
                 }
@@ -517,7 +518,7 @@ void subghz_read_raw_set_status(
                 model->rssi_history_end = false;
                 model->ind_write = 0;
                 furi_string_reset(model->file_name);
-                furi_string_set(model->sample_write, "0 spl.");
+                furi_string_set(model->sample_write, locale_tr("0 spl."));
                 model->raw_threshold_rssi = raw_threshold_rssi;
             },
             true);

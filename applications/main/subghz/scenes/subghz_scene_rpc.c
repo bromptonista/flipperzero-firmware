@@ -1,5 +1,7 @@
 #include "../subghz_i.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     SubGhzRpcStateIdle,
     SubGhzRpcStateLoaded,
@@ -16,7 +18,10 @@ static void subghz_format_file_name_tmp(SubGhz* subghz) {
     file_name = furi_string_alloc();
     path_extract_filename(subghz->file_path, file_name, true);
     snprintf(
-        subghz->file_name_tmp, SUBGHZ_MAX_LEN_NAME, "loaded\n%s", furi_string_get_cstr(file_name));
+        subghz->file_name_tmp,
+        SUBGHZ_MAX_LEN_NAME,
+        locale_tr("loaded\n%s"),
+        furi_string_get_cstr(file_name));
     furi_string_free(file_name);
 }
 
@@ -24,7 +29,7 @@ static void subghz_scene_rpc_emulation_show(SubGhz* subghz) {
     Popup* popup = subghz->popup;
 
     subghz_format_file_name_tmp(subghz);
-    popup_set_header(popup, "Sub-GHz", 89, 42, AlignCenter, AlignBottom);
+    popup_set_header(popup, locale_tr("Sub-GHz"), 89, 42, AlignCenter, AlignBottom);
     popup_set_icon(popup, 0, 12, &I_RFIDDolphinSend_97x61);
     popup_set_text(popup, subghz->file_name_tmp, 89, 44, AlignCenter, AlignTop);
 

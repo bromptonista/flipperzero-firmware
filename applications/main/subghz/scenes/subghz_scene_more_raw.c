@@ -1,5 +1,7 @@
 #include "../subghz_i.h"
 
+#include <locale/locale.h>
+
 enum SubmenuIndex {
     SubmenuIndexEdit,
     SubmenuIndexDelete,
@@ -15,14 +17,14 @@ void subghz_scene_more_raw_on_enter(void* context) {
 
     submenu_add_item(
         subghz->submenu,
-        "Rename",
+        locale_tr("Rename"),
         SubmenuIndexEdit,
         subghz_scene_more_raw_submenu_callback,
         subghz);
 
     submenu_add_item(
         subghz->submenu,
-        "Delete",
+        locale_tr("Delete"),
         SubmenuIndexDelete,
         subghz_scene_more_raw_submenu_callback,
         subghz);

@@ -2,6 +2,8 @@
 
 #include "nfc/helpers/protocol_support/nfc_protocol_support_gui_common.h"
 
+#include <locale/locale.h>
+
 void nfc_scene_supported_card_on_enter(void* context) {
     NfcApp* instance = context;
 
@@ -13,7 +15,7 @@ void nfc_scene_supported_card_on_enter(void* context) {
         widget_add_button_element(
             instance->widget,
             GuiButtonTypeRight,
-            "More",
+            locale_tr("More"),
             nfc_protocol_support_common_widget_callback,
             instance);
 

@@ -2,6 +2,8 @@
 
 #include "../helpers/protocol_support/mf_desfire/mf_desfire_render.h"
 
+#include <locale/locale.h>
+
 enum SubmenuIndex {
     SubmenuIndexAppInfo,
     SubmenuIndexDynamic, // dynamic indexes start here
@@ -19,7 +21,7 @@ void nfc_scene_mf_desfire_app_on_enter(void* context) {
     text_box_set_font(nfc->text_box, TextBoxFontHex);
     submenu_add_item(
         nfc->submenu,
-        "App info",
+        locale_tr("App info"),
         SubmenuIndexAppInfo,
         nfc_scene_mf_desfire_app_submenu_callback,
         nfc);
@@ -35,7 +37,7 @@ void nfc_scene_mf_desfire_app_on_enter(void* context) {
     for(uint32_t i = 0; i < simple_array_get_count(app->file_ids); ++i) {
         const MfDesfireFileId file_id =
             *(const MfDesfireFileId*)simple_array_cget(app->file_ids, i);
-        furi_string_printf(label, "File %d", file_id);
+        furi_string_printf(label, locale_tr("File %d"), file_id);
         submenu_add_item(
             nfc->submenu,
             furi_string_get_cstr(label),

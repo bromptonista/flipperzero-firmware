@@ -9,6 +9,8 @@
 #include "../nfc_protocol_support_gui_common.h"
 #include "../nfc_protocol_support_unlock_helper.h"
 
+#include <locale/locale.h>
+
 enum {
     SubmenuIndexUnlock = SubmenuIndexCommonMax,
 };
@@ -105,10 +107,12 @@ static void nfc_scene_read_success_on_enter_felica(NfcApp* instance) {
         if(data->workflow_type == FelicaLite) {
             bool all_unlocked = data->blocks_read == data->blocks_total;
             furi_string_cat_printf(
-                temp_str, "\e#%s\n", all_unlocked ? "All Blocks Unlocked" : "Some Blocks Locked");
+                temp_str,
+                "\e#%s\n",
+                all_unlocked ? locale_tr("All Blocks Unlocked") : locale_tr("Some Blocks Locked"));
             nfc_render_felica_idm(data, NfcProtocolFormatTypeShort, temp_str);
             uint8_t* ck_data = instance->felica_auth->card_key.data;
-            furi_string_cat_printf(temp_str, "Key:");
+            furi_string_cat_printf(temp_str, locale_tr("Key:"));
             for(uint8_t i = 0; i < 7; i++) {
                 furi_string_cat_printf(temp_str, " %02X", ck_data[i]);
                 if(i == 6) furi_string_cat_printf(temp_str, "...");
@@ -135,7 +139,7 @@ static void nfc_scene_read_menu_on_enter_felica(NfcApp* instance) {
     if(data->blocks_read != data->blocks_total) {
         submenu_add_item(
             instance->submenu,
-            "Unlock",
+            locale_tr("Unlock"),
             SubmenuIndexUnlock,
             nfc_protocol_support_common_submenu_callback,
             instance);

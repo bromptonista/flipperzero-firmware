@@ -3,6 +3,7 @@
 #include <bit_lib/bit_lib.h>
 #include <dolphin/dolphin.h>
 #include <toolbox/stream/buffered_file_stream.h>
+#include <locale/locale.h>
 
 #define TAG       "NfcMfClassicDictAttack"
 #define BIT(x, n) ((x) >> (n) & 1)
@@ -279,7 +280,7 @@ static void nfc_scene_mf_classic_dict_attack_prepare_view(NfcApp* instance) {
             }
 
             instance->nfc_dict_context.dict = dict;
-            dict_attack_set_header(instance->dict_attack, "MF Classic CUID Dictionary");
+            dict_attack_set_header(instance->dict_attack, locale_tr("MF Classic CUID Dictionary"));
             instance->nfc_dict_context.current_key_idx = 0; // Initialize key index for CUID mode
         } while(false);
 
@@ -321,13 +322,13 @@ static void nfc_scene_mf_classic_dict_attack_prepare_view(NfcApp* instance) {
                 break;
             }
 
-            dict_attack_set_header(instance->dict_attack, "MF Classic User Dictionary");
+            dict_attack_set_header(instance->dict_attack, locale_tr("MF Classic User Dictionary"));
         } while(false);
     }
     if(state == DictAttackStateSystemDictInProgress) {
         instance->nfc_dict_context.dict = keys_dict_alloc(
             NFC_APP_MF_CLASSIC_DICT_SYSTEM_PATH, KeysDictModeOpenExisting, sizeof(MfClassicKey));
-        dict_attack_set_header(instance->dict_attack, "MF Classic System Dictionary");
+        dict_attack_set_header(instance->dict_attack, locale_tr("MF Classic System Dictionary"));
     }
 
     instance->nfc_dict_context.dict_keys_total =

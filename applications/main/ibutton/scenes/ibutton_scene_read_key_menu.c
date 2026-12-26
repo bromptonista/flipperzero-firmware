@@ -1,5 +1,6 @@
 #include "../ibutton_i.h"
 #include <dolphin/dolphin.h>
+#include <locale/locale.h>
 
 typedef enum {
     SubmenuIndexSave,
@@ -22,10 +23,14 @@ void ibutton_scene_read_key_menu_on_enter(void* context) {
     const uint32_t features = ibutton_protocols_get_features(ibutton->protocols, protocol_id);
 
     submenu_add_item(
-        submenu, "Save", SubmenuIndexSave, ibutton_scene_read_key_menu_submenu_callback, ibutton);
+        submenu,
+        locale_tr("Save"),
+        SubmenuIndexSave,
+        ibutton_scene_read_key_menu_submenu_callback,
+        ibutton);
     submenu_add_item(
         submenu,
-        "Emulate",
+        locale_tr("Emulate"),
         SubmenuIndexEmulate,
         ibutton_scene_read_key_menu_submenu_callback,
         ibutton);
@@ -33,7 +38,7 @@ void ibutton_scene_read_key_menu_on_enter(void* context) {
     if(features & iButtonProtocolFeatureWriteId) {
         submenu_add_item(
             submenu,
-            "Write ID",
+            locale_tr("Write ID"),
             SubmenuIndexWriteId,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);
@@ -42,7 +47,7 @@ void ibutton_scene_read_key_menu_on_enter(void* context) {
     if(features & iButtonProtocolFeatureWriteCopy) {
         submenu_add_item(
             submenu,
-            "Full Write on Same Type",
+            locale_tr("Full Write on Same Type"),
             SubmenuIndexWriteCopy,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);
@@ -51,7 +56,7 @@ void ibutton_scene_read_key_menu_on_enter(void* context) {
     if(features & iButtonProtocolFeatureExtData) {
         submenu_add_item(
             submenu,
-            "Data Info",
+            locale_tr("Data Info"),
             SubmenuIndexViewData,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);

@@ -1,5 +1,7 @@
 #include "iso15693_3_render.h"
 
+#include <locale/locale.h>
+
 #define NFC_RENDER_ISO15693_3_MAX_BYTES (128U)
 
 void nfc_render_iso15693_3_info(
@@ -31,8 +33,8 @@ void nfc_render_iso15693_3_brief(const Iso15693_3Data* data, FuriString* str) {
         const uint16_t block_count = iso15693_3_get_block_count(data);
         const uint8_t block_size = iso15693_3_get_block_size(data);
 
-        furi_string_cat_printf(str, "\nMemory: %u bytes\n", block_count * block_size);
-        furi_string_cat_printf(str, "(%u blocks x %u bytes)", block_count, block_size);
+        furi_string_cat_printf(str, locale_tr("\nMemory: %u bytes\n"), block_count * block_size);
+        furi_string_cat_printf(str, locale_tr("(%u blocks x %u bytes)"), block_count, block_size);
     }
 }
 
@@ -42,7 +44,7 @@ void nfc_render_iso15693_3_system_info(const Iso15693_3Data* data, FuriString* s
 
     if((data->system_info.flags & ISO15693_3_SYSINFO_FLAG_MEMORY) &&
        (block_count > 0 && block_size > 0)) {
-        furi_string_cat(str, "\e#Memory data\n\e*--------------------\n");
+        furi_string_cat(str, locale_tr("\e#Memory data\n\e*--------------------\n"));
 
         const uint16_t display_block_count =
             MIN(NFC_RENDER_ISO15693_3_MAX_BYTES / block_size, block_count);
@@ -62,11 +64,11 @@ void nfc_render_iso15693_3_system_info(const Iso15693_3Data* data, FuriString* s
         if(block_count != display_block_count) {
             furi_string_cat_printf(
                 str,
-                "(Data is too big. Showing only the first %u bytes.)",
+                locale_tr("(Data is too big. Showing only the first %u bytes.)"),
                 display_block_count * block_size);
         }
     } else {
-        furi_string_cat(str, "\e#No available data\n");
+        furi_string_cat(str, locale_tr("\e#No available data\n"));
     }
 }
 

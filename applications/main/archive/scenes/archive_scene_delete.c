@@ -4,6 +4,8 @@
 #include "../helpers/archive_browser.h"
 #include "toolbox/path.h"
 
+#include <locale/locale.h>
+
 #define SCENE_DELETE_CUSTOM_EVENT (0UL)
 #define MAX_TEXT_INPUT_LEN        22
 
@@ -20,9 +22,17 @@ void archive_scene_delete_on_enter(void* context) {
     ArchiveApp* app = (ArchiveApp*)context;
 
     widget_add_button_element(
-        app->widget, GuiButtonTypeLeft, "Cancel", archive_scene_delete_widget_callback, app);
+        app->widget,
+        GuiButtonTypeLeft,
+        locale_tr("Cancel"),
+        archive_scene_delete_widget_callback,
+        app);
     widget_add_button_element(
-        app->widget, GuiButtonTypeRight, "Delete", archive_scene_delete_widget_callback, app);
+        app->widget,
+        GuiButtonTypeRight,
+        locale_tr("Delete"),
+        archive_scene_delete_widget_callback,
+        app);
 
     FuriString* filename;
     filename = furi_string_alloc();
@@ -41,11 +51,20 @@ void archive_scene_delete_on_enter(void* context) {
     path_extract_filename(current_path, filename, false);
     furi_string_free(current_path);
 
-    char delete_str[64];
-    snprintf(delete_str, sizeof(delete_str), "\e#Delete %s?\e#", furi_string_get_cstr(filename));
+    FuriString* delete_str =
+        furi_string_alloc_printf(locale_tr("\e#Delete %s?\e#"), furi_string_get_cstr(filename));
     widget_add_text_box_element(
-        app->widget, 0, 0, 128, 23, AlignCenter, AlignCenter, delete_str, false);
+        app->widget,
+        0,
+        0,
+        128,
+        23,
+        AlignCenter,
+        AlignCenter,
+        furi_string_get_cstr(delete_str),
+        false);
 
+    furi_string_free(delete_str);
     furi_string_free(filename);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, ArchiveViewWidget);

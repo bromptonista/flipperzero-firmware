@@ -4,6 +4,7 @@
 #include "archive_browser.h"
 
 #include <dialogs/dialogs.h>
+#include <locale/locale.h>
 
 #define ARCHIVE_FAV_FILE_BUF_LEN 32
 
@@ -372,21 +373,24 @@ void archive_favorites_handle_setting_pin_unpin(const char* app_name, const char
     bool is_favorite = archive_is_favorite("/app:setting/%s", setting_path_str);
     dialog_message_set_header(
         message,
-        is_favorite ? "Unpin This Setting?" : "Pin This Setting?",
+        is_favorite ? locale_tr("Unpin This Setting?") : locale_tr("Pin This Setting?"),
         64,
         0,
         AlignCenter,
         AlignTop);
     dialog_message_set_text(
         message,
-        is_favorite ? "It will no longer be\naccessible from the\nFavorites menu" :
-                      "It will be accessible from the\nFavorites menu",
+        is_favorite ? locale_tr("It will no longer be\naccessible from the\nFavorites menu") :
+                      locale_tr("It will be accessible from the\nFavorites menu"),
         64,
         32,
         AlignCenter,
         AlignCenter);
     dialog_message_set_buttons(
-        message, is_favorite ? "Unpin" : "Go back", NULL, is_favorite ? "Keep pinned" : "Pin");
+        message,
+        is_favorite ? locale_tr("Unpin") : locale_tr("Go back"),
+        NULL,
+        is_favorite ? locale_tr("Keep pinned") : locale_tr("Pin"));
 
     DialogsApp* dialogs = furi_record_open(RECORD_DIALOGS);
     DialogMessageButton button = dialog_message_show(dialogs, message);

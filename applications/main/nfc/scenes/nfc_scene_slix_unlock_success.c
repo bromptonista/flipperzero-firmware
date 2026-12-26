@@ -1,5 +1,7 @@
 #include "../nfc_app_i.h"
 
+#include <locale/locale.h>
+
 static void nfc_scene_slix_unlock_success_widget_callback(
     GuiButtonType result,
     InputType type,
@@ -15,7 +17,8 @@ void nfc_scene_slix_unlock_success_on_enter(void* context) {
     NfcApp* instance = context;
 
     Widget* widget = instance->widget;
-    widget_add_string_element(widget, 0, 0, AlignLeft, AlignTop, FontPrimary, "SLIX Unlocked!");
+    widget_add_string_element(
+        widget, 0, 0, AlignLeft, AlignTop, FontPrimary, locale_tr("SLIX Unlocked!"));
 
     FuriString* temp_str = furi_string_alloc_set_str("UID:");
     size_t uid_len = 0;
@@ -23,7 +26,7 @@ void nfc_scene_slix_unlock_success_on_enter(void* context) {
     for(size_t i = 0; i < uid_len; i++) {
         furi_string_cat_printf(temp_str, " %02X", uid[i]);
     }
-    furi_string_cat_printf(temp_str, "\nPrivacy Mode: Disabled");
+    furi_string_cat_printf(temp_str, locale_tr("\nPrivacy Mode: Disabled"));
     widget_add_string_multiline_element(
         widget, 0, 12, AlignLeft, AlignTop, FontSecondary, furi_string_get_cstr(temp_str));
     furi_string_free(temp_str);
@@ -31,13 +34,13 @@ void nfc_scene_slix_unlock_success_on_enter(void* context) {
     widget_add_button_element(
         widget,
         GuiButtonTypeLeft,
-        "Retry",
+        locale_tr("Retry"),
         nfc_scene_slix_unlock_success_widget_callback,
         instance);
     widget_add_button_element(
         widget,
         GuiButtonTypeRight,
-        "More",
+        locale_tr("More"),
         nfc_scene_slix_unlock_success_widget_callback,
         instance);
 

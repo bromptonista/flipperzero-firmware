@@ -1,6 +1,7 @@
 #include "../subghz_i.h" // IWYU pragma: keep
 
 #include <furi_hal_region.h>
+#include <locale/locale.h>
 
 void subghz_scene_region_info_on_enter(void* context) {
     SubGhz* subghz = context;
@@ -8,7 +9,7 @@ void subghz_scene_region_info_on_enter(void* context) {
     FuriString* buffer = furi_string_alloc();
 
     if(region) {
-        furi_string_cat_printf(buffer, "Region: %s\nBands:\n", region->country_code);
+        furi_string_cat_printf(buffer, locale_tr("Region: %s\nBands:\n"), region->country_code);
         for(uint16_t i = 0; i < region->bands_count; ++i) {
             furi_string_cat_printf(
                 buffer,
@@ -17,11 +18,11 @@ void subghz_scene_region_info_on_enter(void* context) {
                 region->bands[i].end / 1000);
         }
     } else {
-        furi_string_cat_printf(buffer, "Region: N/A\n");
+        furi_string_cat_printf(buffer, locale_tr("Region: N/A\n"));
     }
 
     widget_add_string_multiline_element(
-        subghz->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, "Region Information");
+        subghz->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, locale_tr("Region Information"));
 
     widget_add_string_multiline_element(
         subghz->widget, 0, 13, AlignLeft, AlignTop, FontSecondary, furi_string_get_cstr(buffer));

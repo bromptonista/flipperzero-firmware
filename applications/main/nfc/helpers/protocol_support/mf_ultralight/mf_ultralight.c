@@ -10,6 +10,8 @@
 #include "../nfc_protocol_support_gui_common.h"
 #include "../nfc_protocol_support_unlock_helper.h"
 
+#include <locale/locale.h>
+
 enum {
     SubmenuIndexUnlock = SubmenuIndexCommonMax,
     SubmenuIndexUnlockByReader,
@@ -62,14 +64,14 @@ static void nfc_scene_more_info_on_enter_mf_ultralight(NfcApp* instance) {
         widget_add_button_element(
             instance->widget,
             GuiButtonTypeRight,
-            "Raw Data",
+            locale_tr("Raw Data"),
             nfc_protocol_support_common_widget_callback,
             instance);
 
         widget_add_button_element(
             instance->widget,
             GuiButtonTypeLeft,
-            "Info",
+            locale_tr("Info"),
             nfc_protocol_support_common_widget_callback,
             instance);
     } else if(scene_state == NfcSceneMoreInfoStateRawData) {
@@ -221,14 +223,14 @@ static void nfc_scene_read_and_saved_menu_on_enter_mf_ultralight(NfcApp* instanc
     if(is_locked) {
         submenu_add_item(
             submenu,
-            "Unlock",
+            locale_tr("Unlock"),
             SubmenuIndexUnlock,
             nfc_protocol_support_common_submenu_callback,
             instance);
         if(data->type == MfUltralightTypeMfulC) {
             submenu_add_item(
                 submenu,
-                "Unlock with Dictionary",
+                locale_tr("Unlock with Dictionary"),
                 SubmenuIndexDictAttack,
                 nfc_protocol_support_common_submenu_callback,
                 instance);
@@ -314,12 +316,14 @@ static NfcCommand
         mf_ultralight_event->data->write_data =
             nfc_device_get_data(instance->nfc_device, NfcProtocolMfUltralight);
     } else if(mf_ultralight_event->type == MfUltralightPollerEventTypeCardMismatch) {
-        furi_string_set(instance->text_box_store, "Card of the same\ntype should be\n presented");
+        furi_string_set(
+            instance->text_box_store, locale_tr("Card of the same\ntype should be\n presented"));
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventWrongCard);
         command = NfcCommandStop;
     } else if(mf_ultralight_event->type == MfUltralightPollerEventTypeCardLocked) {
         furi_string_set(
-            instance->text_box_store, "Card protected by\npassword, AUTH0\nor lock bits");
+            instance->text_box_store,
+            locale_tr("Card protected by\npassword, AUTH0\nor lock bits"));
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventPollerFailure);
         command = NfcCommandStop;
     } else if(mf_ultralight_event->type == MfUltralightPollerEventTypeWriteFail) {
@@ -336,7 +340,7 @@ static NfcCommand
 static void nfc_scene_write_on_enter_mf_ultralight(NfcApp* instance) {
     instance->poller = nfc_poller_alloc(instance->nfc, NfcProtocolMfUltralight);
     nfc_poller_start(instance->poller, nfc_scene_write_poller_callback_mf_ultralight, instance);
-    furi_string_set(instance->text_box_store, "Apply the initial\ncard only");
+    furi_string_set(instance->text_box_store, locale_tr("Apply the initial\ncard only"));
 }
 
 const NfcProtocolSupportBase nfc_protocol_support_mf_ultralight = {

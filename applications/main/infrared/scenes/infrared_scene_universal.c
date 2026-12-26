@@ -1,5 +1,7 @@
 #include "../infrared_app_i.h"
 
+#include <locale/locale.h>
+
 typedef enum {
     SubmenuIndexUniversalTV,
     SubmenuIndexUniversalAC,
@@ -18,25 +20,25 @@ void infrared_scene_universal_on_enter(void* context) {
 
     submenu_add_item(
         submenu,
-        "TVs",
+        locale_tr("TVs"),
         SubmenuIndexUniversalTV,
         infrared_scene_universal_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Audio Players",
+        locale_tr("Audio Players"),
         SubmenuIndexUniversalAudio,
         infrared_scene_universal_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Projectors",
+        locale_tr("Projectors"),
         SubmenuIndexUniversalProjector,
         infrared_scene_universal_submenu_callback,
         context);
     submenu_add_item(
         submenu,
-        "Air Conditioners",
+        locale_tr("Air Conditioners"),
         SubmenuIndexUniversalAC,
         infrared_scene_universal_submenu_callback,
         context);

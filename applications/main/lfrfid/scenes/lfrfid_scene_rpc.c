@@ -1,5 +1,7 @@
 #include "../lfrfid_i.h"
 
+#include <locale/locale.h>
+
 void lfrfid_scene_rpc_on_enter(void* context) {
     LfRfid* app = context;
     app->rpc_state = LfRfidRpcStateIdle;
@@ -8,7 +10,7 @@ void lfrfid_scene_rpc_on_enter(void* context) {
 static void lfrfid_rpc_start_emulation(LfRfid* app) {
     Popup* popup = app->popup;
 
-    lfrfid_text_store_set(app, "emulating\n%s", furi_string_get_cstr(app->file_name));
+    lfrfid_text_store_set(app, locale_tr("emulating\n%s"), furi_string_get_cstr(app->file_name));
 
     popup_set_header(popup, "LF RFID", 89, 42, AlignCenter, AlignBottom);
     popup_set_text(popup, app->text_store, 89, 44, AlignCenter, AlignTop);

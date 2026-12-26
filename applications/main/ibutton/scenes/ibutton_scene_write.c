@@ -1,5 +1,7 @@
 #include "../ibutton_i.h"
 
+#include <locale/locale.h>
+
 static inline iButtonCustomEvent
     ibutton_scene_write_to_custom_event(iButtonWorkerWriteResult result) {
     switch(result) {
@@ -27,7 +29,8 @@ static void ibutton_scene_write_show_error(iButton* ibutton, const char* text) {
     Widget* widget = ibutton->widget;
 
     widget_reset(widget);
-    widget_add_string_element(widget, 64, 4, AlignCenter, AlignTop, FontPrimary, "Cannot Write");
+    widget_add_string_element(
+        widget, 64, 4, AlignCenter, AlignTop, FontPrimary, locale_tr("Cannot Write"));
     widget_add_text_box_element(widget, 0, 20, 128, 44, AlignCenter, AlignTop, text, false);
 }
 
@@ -46,7 +49,9 @@ void ibutton_scene_write_on_enter(void* context) {
 
     if(furi_string_empty(ibutton->file_path)) {
         furi_string_printf(
-            tmp, "Unsaved\n%s", ibutton_protocols_get_name(ibutton->protocols, protocol_id));
+            tmp,
+            locale_tr("Unsaved\n%s"),
+            ibutton_protocols_get_name(ibutton->protocols, protocol_id));
     } else {
         furi_string_printf(tmp, "%s", ibutton->key_name);
     }
@@ -57,11 +62,11 @@ void ibutton_scene_write_on_enter(void* context) {
     ibutton_worker_write_set_callback(worker, ibutton_scene_write_callback, ibutton);
 
     if(ibutton->write_mode == iButtonWriteModeId) {
-        furi_string_set(tmp, "Writing ID");
+        furi_string_set(tmp, locale_tr("Writing ID"));
         ibutton_worker_write_id_start(worker, key);
 
     } else if(ibutton->write_mode == iButtonWriteModeCopy) {
-        furi_string_set(tmp, "Full Writing");
+        furi_string_set(tmp, locale_tr("Full Writing"));
         ibutton_worker_write_copy_start(worker, key);
     }
 
@@ -89,7 +94,8 @@ bool ibutton_scene_write_on_event(void* context, SceneManagerEvent event) {
         } else if(event.event == iButtonCustomEventWorkerWriteCannotWrite) {
             FuriString* reason = furi_string_alloc();
             ibutton_protocols_render_error(ibutton->protocols, ibutton->key, reason);
-            if(furi_string_empty(reason)) furi_string_set(reason, "This key cannot be written");
+            if(furi_string_empty(reason))
+                furi_string_set(reason, locale_tr("This key cannot be written"));
             ibutton_scene_write_show_error(ibutton, furi_string_get_cstr(reason));
             furi_string_free(reason);
 

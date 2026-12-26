@@ -1,6 +1,7 @@
 #include "../usb_uart_bridge.h"
 #include "../gpio_app_i.h"
 #include <furi_hal.h>
+#include <locale/locale.h>
 
 typedef enum {
     UsbUartLineIndexVcp,
@@ -54,7 +55,8 @@ void line_ensure_flow_invariant(GpioApp* app) {
         app->usb_uart_cfg->flow_pins = 0;
 
         variable_item_set_current_value_index(item, app->usb_uart_cfg->flow_pins);
-        variable_item_set_current_value_text(item, flow_pins[app->usb_uart_cfg->flow_pins]);
+        variable_item_set_current_value_text(
+            item, locale_tr(flow_pins[app->usb_uart_cfg->flow_pins]));
     }
 }
 
@@ -90,7 +92,7 @@ static void line_software_de_re_cb(VariableItem* item) {
     furi_assert(app);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, software_de_re[index]);
+    variable_item_set_current_value_text(item, locale_tr(software_de_re[index]));
 
     app->usb_uart_cfg->software_de_re = index;
     view_dispatcher_send_custom_event(app->view_dispatcher, GpioUsbUartEventConfigSet);
@@ -101,7 +103,7 @@ static void line_flow_cb(VariableItem* item) {
     furi_assert(app);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, flow_pins[index]);
+    variable_item_set_current_value_text(item, locale_tr(flow_pins[index]));
 
     app->usb_uart_cfg->flow_pins = index;
     view_dispatcher_send_custom_event(app->view_dispatcher, GpioUsbUartEventConfigSet);
@@ -119,7 +121,7 @@ static void line_baudrate_cb(VariableItem* item) {
         variable_item_set_current_value_text(item, br_text);
         app->usb_uart_cfg->baudrate = baudrate_list[index - 1];
     } else {
-        variable_item_set_current_value_text(item, baudrate_mode[index]);
+        variable_item_set_current_value_text(item, locale_tr(baudrate_mode[index]));
         app->usb_uart_cfg->baudrate = 0;
     }
     app->usb_uart_cfg->baudrate_mode = index;
@@ -137,7 +139,7 @@ void gpio_scene_usb_uart_cfg_on_enter(void* context) {
     VariableItem* item;
     char br_text[8];
 
-    item = variable_item_list_add(var_item_list, "USB Channel", 2, line_vcp_cb, app);
+    item = variable_item_list_add(var_item_list, locale_tr("USB Channel"), 2, line_vcp_cb, app);
     variable_item_set_current_value_index(item, app->usb_uart_cfg->vcp_ch);
     variable_item_set_current_value_text(item, vcp_ch[app->usb_uart_cfg->vcp_ch]);
 
@@ -153,24 +155,29 @@ void gpio_scene_usb_uart_cfg_on_enter(void* context) {
         variable_item_set_current_value_text(item, br_text);
     } else {
         variable_item_set_current_value_text(
-            item, baudrate_mode[app->usb_uart_cfg->baudrate_mode]);
+            item, locale_tr(baudrate_mode[app->usb_uart_cfg->baudrate_mode]));
     }
 
-    item = variable_item_list_add(var_item_list, "UART Pins", 2, line_port_cb, app);
+    item = variable_item_list_add(var_item_list, locale_tr("UART Pins"), 2, line_port_cb, app);
     variable_item_set_current_value_index(item, app->usb_uart_cfg->uart_ch);
     variable_item_set_current_value_text(item, uart_ch[app->usb_uart_cfg->uart_ch]);
 
     item = variable_item_list_add(
-        var_item_list, "RTS/DTR Pins", COUNT_OF(flow_pins), line_flow_cb, app);
+        var_item_list, locale_tr("RTS/DTR Pins"), COUNT_OF(flow_pins), line_flow_cb, app);
     variable_item_set_current_value_index(item, app->usb_uart_cfg->flow_pins);
-    variable_item_set_current_value_text(item, flow_pins[app->usb_uart_cfg->flow_pins]);
+    variable_item_set_current_value_text(item, locale_tr(flow_pins[app->usb_uart_cfg->flow_pins]));
     app->var_item_flow = item;
     line_ensure_flow_invariant(app);
 
     item = variable_item_list_add(
-        var_item_list, "DE/RE Pin", COUNT_OF(software_de_re), line_software_de_re_cb, app);
+        var_item_list,
+        locale_tr("DE/RE Pin"),
+        COUNT_OF(software_de_re),
+        line_software_de_re_cb,
+        app);
     variable_item_set_current_value_index(item, app->usb_uart_cfg->software_de_re);
-    variable_item_set_current_value_text(item, software_de_re[app->usb_uart_cfg->software_de_re]);
+    variable_item_set_current_value_text(
+        item, locale_tr(software_de_re[app->usb_uart_cfg->software_de_re]));
 
     variable_item_list_set_selected_item(
         var_item_list, scene_manager_get_scene_state(app->scene_manager, GpioAppViewUsbUartCfg));

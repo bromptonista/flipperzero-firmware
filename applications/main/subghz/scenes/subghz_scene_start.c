@@ -1,5 +1,6 @@
 #include "../subghz_i.h"
 #include <dolphin/dolphin.h>
+#include <locale/locale.h>
 
 enum SubmenuIndex {
     SubmenuIndexRead = 10,
@@ -22,36 +23,44 @@ void subghz_scene_start_on_enter(void* context) {
         subghz->state_notifications = SubGhzNotificationStateIDLE;
     }
     submenu_add_item(
-        subghz->submenu, "Read", SubmenuIndexRead, subghz_scene_start_submenu_callback, subghz);
+        subghz->submenu,
+        locale_tr("Read"),
+        SubmenuIndexRead,
+        subghz_scene_start_submenu_callback,
+        subghz);
     submenu_add_item(
         subghz->submenu,
-        "Read RAW",
+        locale_tr("Read RAW"),
         SubmenuIndexReadRAW,
         subghz_scene_start_submenu_callback,
         subghz);
     submenu_add_item(
-        subghz->submenu, "Saved", SubmenuIndexSaved, subghz_scene_start_submenu_callback, subghz);
+        subghz->submenu,
+        locale_tr_ctx("menu", "Saved"),
+        SubmenuIndexSaved,
+        subghz_scene_start_submenu_callback,
+        subghz);
     submenu_add_item(
         subghz->submenu,
-        "Add Manually",
+        locale_tr("Add Manually"),
         SubmenuIndexAddManually,
         subghz_scene_start_submenu_callback,
         subghz);
     submenu_add_item(
         subghz->submenu,
-        "Frequency Analyzer",
+        locale_tr("Frequency Analyzer"),
         SubmenuIndexFrequencyAnalyzer,
         subghz_scene_start_submenu_callback,
         subghz);
     submenu_add_item(
         subghz->submenu,
-        "Region Information",
+        locale_tr("Region Information"),
         SubmenuIndexShowRegionInfo,
         subghz_scene_start_submenu_callback,
         subghz);
     submenu_add_item(
         subghz->submenu,
-        "Radio Settings",
+        locale_tr("Radio Settings"),
         SubmenuIndexRadioSetting,
         subghz_scene_start_submenu_callback,
         subghz);

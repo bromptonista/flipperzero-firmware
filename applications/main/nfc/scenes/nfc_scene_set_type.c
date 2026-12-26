@@ -2,6 +2,8 @@
 
 #include "../helpers/protocol_support/nfc_protocol_support_gui_common.h"
 
+#include <locale/locale.h>
+
 enum SubmenuIndex {
     SubmenuIndexGeneratorsStart,
     SubmenuIndexNFCA4 = NfcDataGeneratorTypeNum,
@@ -21,13 +23,13 @@ void nfc_scene_set_type_on_enter(void* context) {
     Submenu* submenu = instance->submenu;
     submenu_add_item(
         submenu,
-        "NFC-A 7-bytes UID",
+        locale_tr("NFC-A 7-bytes UID"),
         SubmenuIndexNFCA7,
         nfc_protocol_support_common_submenu_callback,
         instance);
     submenu_add_item(
         submenu,
-        "NFC-A 4-bytes UID",
+        locale_tr("NFC-A 4-bytes UID"),
         SubmenuIndexNFCA4,
         nfc_protocol_support_common_submenu_callback,
         instance);

@@ -1,5 +1,7 @@
 #include "../lfrfid_i.h"
 
+#include <locale/locale.h>
+
 void lfrfid_scene_save_success_on_enter(void* context) {
     LfRfid* app = context;
     Popup* popup = app->popup;
@@ -8,7 +10,7 @@ void lfrfid_scene_save_success_on_enter(void* context) {
     scene_manager_set_scene_state(app->scene_manager, LfRfidSceneSaveData, 0);
 
     popup_set_icon(popup, 36, 5, &I_DolphinSaved_92x58);
-    popup_set_header(popup, "Saved", 15, 19, AlignLeft, AlignBottom);
+    popup_set_header(popup, locale_tr("Saved"), 15, 19, AlignLeft, AlignBottom);
     popup_set_context(popup, app);
     popup_set_callback(popup, lfrfid_popup_timeout_callback);
     popup_set_timeout(popup, 1500);

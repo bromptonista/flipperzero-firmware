@@ -2,6 +2,7 @@
 #include <furi_hal_power.h>
 #include <furi_hal_usb.h>
 #include <dolphin/dolphin.h>
+#include <locale/locale.h>
 
 enum GpioItem {
     GpioItemUsbUart,
@@ -34,7 +35,7 @@ static void gpio_scene_start_var_list_change_callback(VariableItem* item) {
     GpioApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, gpio_otg_text[index]);
+    variable_item_set_current_value_text(item, locale_tr(gpio_otg_text[index]));
     if(index == GpioOtgOff) {
         view_dispatcher_send_custom_event(app->view_dispatcher, GpioStartEventOtgOff);
     } else if(index == GpioOtgOn) {
@@ -50,22 +51,22 @@ void gpio_scene_start_on_enter(void* context) {
     variable_item_list_set_enter_callback(
         var_item_list, gpio_scene_start_var_list_enter_callback, app);
 
-    variable_item_list_add(var_item_list, "USB-UART Bridge", 0, NULL, NULL);
+    variable_item_list_add(var_item_list, locale_tr("USB-UART Bridge"), 0, NULL, NULL);
 
-    variable_item_list_add(var_item_list, "GPIO Manual Control", 0, NULL, NULL);
+    variable_item_list_add(var_item_list, locale_tr("GPIO Manual Control"), 0, NULL, NULL);
 
     item = variable_item_list_add(
         var_item_list,
-        "5V on GPIO",
+        locale_tr("5V on GPIO"),
         GpioOtgSettingsNum,
         gpio_scene_start_var_list_change_callback,
         app);
     if(power_is_otg_enabled(app->power)) {
         variable_item_set_current_value_index(item, GpioOtgOn);
-        variable_item_set_current_value_text(item, gpio_otg_text[GpioOtgOn]);
+        variable_item_set_current_value_text(item, locale_tr(gpio_otg_text[GpioOtgOn]));
     } else {
         variable_item_set_current_value_index(item, GpioOtgOff);
-        variable_item_set_current_value_text(item, gpio_otg_text[GpioOtgOff]);
+        variable_item_set_current_value_text(item, locale_tr(gpio_otg_text[GpioOtgOff]));
     }
 
     variable_item_list_set_selected_item(
